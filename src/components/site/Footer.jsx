@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 // (la maquette fait foi).
 export function Footer() {
   return (
-    <footer className="foot">
+    <footer className="foot" data-masque-flottant="pied">
       <div className="foot-in">
         <div className="foot-top">
           <div>
@@ -18,7 +18,7 @@ export function Footer() {
           <div className="foot-contact">
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <a href={site.telephoneHref}>Appel — {site.telephone}</a>
-            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+            <a href={site.whatsappLien} target="_blank" rel="noopener noreferrer">
               WhatsApp — {site.whatsappNumero}
             </a>
             <span className="lieu">{site.lieu}</span>

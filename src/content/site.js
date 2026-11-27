@@ -12,6 +12,13 @@ export const site = {
   // appeler. Ne pas les confondre à l'affichage.
   whatsappNumero: "06 41 97 03 83",
   whatsapp: "https://wa.me/33641970383",
+  // Lien réellement posé sur les boutons : message prérempli, utile au premier
+  // contact (d'où vient la personne et pourquoi elle écrit).
+  whatsappLien:
+    "https://wa.me/33641970383?text=" +
+    encodeURIComponent(
+      "Bonjour Killian, je vous contacte depuis killian-lecrut.com : "
+    ),
   telephone: "+590 691 24 48 57",
   telephoneHref: "tel:+590691244857",
   // Adresse d'enregistrement de la société (mentions légales). Le

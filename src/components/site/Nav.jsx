@@ -196,7 +196,13 @@ export function Nav() {
         </div>
       </header>
 
-      <div className="menu" id="menu-mobile" data-ouvert={menuOuvert} aria-hidden={!menuOuvert}>
+      <div
+        className="menu"
+        id="menu-mobile"
+        data-ouvert={menuOuvert}
+        data-masque-flottant={menuOuvert ? "menu" : undefined}
+        aria-hidden={!menuOuvert}
+      >
         <div className="menu-top">
           <span className="brand">
             <span className="seal" aria-hidden="true">
@@ -257,7 +263,7 @@ export function Nav() {
         <div className="menu-foot">
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <a href={site.telephoneHref}>Appel — {site.telephone}</a>
-          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+          <a href={site.whatsappLien} target="_blank" rel="noopener noreferrer">
             WhatsApp — {site.whatsappNumero}
           </a>
           <span>{site.lieu}</span>

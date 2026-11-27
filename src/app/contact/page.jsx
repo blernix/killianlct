@@ -54,17 +54,17 @@ export default function Page() {
           <Revele delai={80} className="carte-prix">
             <p className="label">Plus direct</p>
             <div className="coordonnees" style={{ marginTop: "14px" }}>
+              <a href={site.whatsappLien} target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M21 12a9 9 0 01-13.4 7.9L3 21l1.2-4.4A9 9 0 1121 12z" />
+                </svg>
+                WhatsApp — {site.whatsappNumero}
+              </a>
               <a href={site.telephoneHref}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                   <path d="M5 4h4l2 5-2.5 1.5a12 12 0 006 6L16 14l5 2v4a2 2 0 01-2 2A16 16 0 014 6a2 2 0 011-2z" />
                 </svg>
                 Appel — {site.telephone}
-              </a>
-              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                  <path d="M21 12a9 9 0 01-13.4 7.9L3 21l1.2-4.4A9 9 0 1121 12z" />
-                </svg>
-                WhatsApp — {site.whatsappNumero}
               </a>
               <a href={`mailto:${site.email}`}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">

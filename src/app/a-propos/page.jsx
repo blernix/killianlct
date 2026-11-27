@@ -60,7 +60,7 @@ export default function Page() {
               <dd>
                 <a href={site.telephoneHref}>Appel — {site.telephone}</a>
                 <br />
-                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+                <a href={site.whatsappLien} target="_blank" rel="noopener noreferrer">
                   WhatsApp — {site.whatsappNumero}
                 </a>
               </dd>

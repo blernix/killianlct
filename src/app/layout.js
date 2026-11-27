@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
+import { BoutonWhatsApp } from "@/components/site/BoutonWhatsApp";
 import { Animations } from "@/components/site/Animations";
 import { FiltreCrayon } from "@/components/site/FiltreCrayon";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -99,6 +100,7 @@ export default function RootLayout({ children }) {
         <Nav />
         <main id="contenu">{children}</main>
         <Footer />
+        <BoutonWhatsApp />
         <Animations />
       </body>
     </html>

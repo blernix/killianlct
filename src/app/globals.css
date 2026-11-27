@@ -16,6 +16,12 @@
   --brown-deep: #5a382e;
   --taupe: #a78d78;
   --sand: #beb5a9;
+  /* Vert WhatsApp. La teinte de marque #25D366 donne 1,98:1 avec un glyphe
+     blanc — sous le minimum de 3:1 d'un élément graphique porteur de sens
+     (WCAG 1.4.11). #1DA851, le vert des boutons WhatsApp eux-mêmes, donne
+     3,10:1 : c'est celui-là qui est utilisé. */
+  --wa-vert: #1da851;
+  --wa-vert-fonce: #128c7e;
   --line: rgba(41, 28, 14, 0.14);
   --line-soft: rgba(41, 28, 14, 0.08);
   --pad: clamp(20px, 5vw, 72px);
@@ -2396,4 +2402,94 @@ section[id] {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ==========================================================================
+   Bouton WhatsApp flottant
+   ==========================================================================
+   Fixe en bas à droite, sur toutes les pages. Invisible sur le premier écran
+   (le héros garde son CTA seul) et effacé devant tout élément marqué
+   `data-masque-flottant` (bouton d'envoi du formulaire, pied de page, menu
+   mobile ouvert) : un bouton fixe ne doit jamais recouvrir une action. */
+.wa-flottant {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 45; /* sous la barre de navigation (50) et le menu mobile (60) */
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--wa-vert);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(41, 28, 14, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.92);
+  pointer-events: none;
+  transition:
+    opacity 0.28s var(--ease),
+    transform 0.28s var(--ease),
+    visibility 0.28s var(--ease),
+    background-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+.wa-flottant[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+}
+.wa-flottant:hover {
+  background: var(--wa-vert-fonce);
+  box-shadow: 0 8px 26px rgba(41, 28, 14, 0.36);
+}
+.wa-flottant:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.wa-flottant svg {
+  width: 27px;
+  height: 27px;
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .wa-flottant {
+    width: 52px;
+    height: 52px;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .wa-flottant svg {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-flottant {
+    transition: none;
+  }
+}
+
+/* Ligne discrète du héros : « Ou directement sur WhatsApp ». */
+.hero-wa {
+  margin-top: 14px;
+  font-size: 0.92rem;
+  color: var(--brown);
+  text-align: center;
+}
+.hero-wa a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.hero-wa a:hover {
+  text-decoration-thickness: 2px;
 }

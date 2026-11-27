@@ -58,7 +58,7 @@ export default function Page() {
             </li>
             <li>
               WhatsApp :{" "}
-              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+              <a href={site.whatsappLien} target="_blank" rel="noopener noreferrer">
                 {site.whatsappNumero}
               </a>
             </li>

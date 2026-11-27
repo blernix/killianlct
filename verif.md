@@ -451,4 +451,99 @@ verifie-jsonld  → 35 blocs, 1 Person, tous parsables
   ci-dessus j'ai forcé l'état révélé dans la page. Le rendu réel a été vérifié
   séparément, sans ce forçage.
 
+---
+
+# Bouton WhatsApp (28/11)
+
+## 21. Le bouton flottant
+
+Lien posé partout (une seule source, `site.whatsappLien` dans
+`src/content/site.js`), URL réellement servie :
+
+```
+https://wa.me/33641970383?text=Bonjour%20Killian%2C%20je%20vous%20contacte%20depuis%20killian-lecrut.com%20%3A%20
+```
+
+Attributs relevés sur le site en ligne :
+
+```
+aria-label="Écrire sur WhatsApp"   title="Écrire sur WhatsApp"
+rel="noopener"                     target="_blank"
+data-umami-event="whatsapp-flottant"
+```
+
+Glyphe : SVG inline (tracé Simple Icons, CC0), `fill="currentColor"`, aucune
+image ni police d'icônes. Rond de 56 px, 52 px sous 700 px, `right/bottom` avec
+`env(safe-area-inset-*)` sur mobile.
+
+## 22. Apparition après le premier écran
+
+| Mesure | 1440 px | 390 px |
+|---|---|---|
+| En haut de page | `data-visible="false"`, `opacity: 0`, `visibility: hidden`, 56 px | idem, 52 px (boîte peinte 48 px à cause du `scale(0.92)`) |
+| Après défilement | `scrollY 424` → `opacity: 1`, `visibility: visible`, 56×56, droite 33 px, bas 18 px | `scrollY 1000` → visible, 52×52 |
+| Élément sous le curseur au centre du bouton | le bouton lui-même | le bouton lui-même |
+
+Captures : `shots-verif/1440-avant.png`, `1440-apres.png`, `390-avant.png`,
+`390-apres.png` (dossier non versionné, 4,5 Mo, chemins
+`/opt/data/projets/killianlct-refonte/shots-verif/`).
+
+Seuil : `window.scrollY > 400`. `prefers-reduced-motion: reduce` coupe la
+transition (le bouton apparaît d'un coup, sans déplacement).
+
+## 23. Il ne recouvre aucune action
+
+Trois éléments portent `data-masque-flottant` : le bouton d'envoi du formulaire,
+le pied de page, le menu mobile (uniquement quand il est ouvert). Un
+`IntersectionObserver` les surveille et le `MutationObserver` rebranche les
+cibles quand elles apparaissent ou disparaissent.
+
+| Situation (390 px) | Constat |
+|---|---|
+| Bouton « Envoyer le message » à l'écran (`y=373`, 350×52) | `data-visible="false"` — capture `390-formulaire.png` : le bouton d'envoi est net, **aucun rond vert** |
+| Pied de page visible (`Appel — +590 691 24 48 57`, `WhatsApp — 06 41 97 03 83`) | `data-visible="false"` — capture `390-pied.png` |
+| Menu mobile ouvert (`#menu-mobile` fixé 390×844, opaque, `body { overflow: hidden }`) | `data-visible="false"` — capture `390-menu.png` |
+
+Débordement horizontal à 390 px : `scrollWidth 390 = innerWidth 390`.
+
+## 24. Contraste — écart assumé sur la teinte
+
+Le vert de marque **#25D366 donne 1,98:1 avec un glyphe blanc**, sous le minimum
+de 3:1 d'un élément graphique porteur de sens (WCAG 1.4.11). Le ticket demandait
+à la fois cette teinte et un contraste conforme : les deux sont incompatibles.
+
+Mesures (blanc sur fond) :
+
+```
+#25D366 → 1,98:1   (teinte de marque, insuffisant)
+#1DA851 → 3,10:1   (vert des boutons WhatsApp, retenu)
+#128C7E → 4,14:1   (survol / focus)
+```
+
+`--wa-vert: #1da851` dans `globals.css`, avec le calcul en commentaire. Pour
+revenir à #25D366, une seule ligne à changer — mais le contraste repassera sous
+le seuil.
+
+## 25. Second point d'entrée dans le héros
+
+Sous les deux boutons, une ligne discrète (pas de second bouton plein) :
+
+```html
+<p class="reveal hero-wa">Ou directement sur
+  <a href="https://wa.me/33641970383?text=…" target="_blank" rel="noopener"
+     data-umami-event="whatsapp-heros">WhatsApp</a></p>
+```
+
+Hauteur de cible ≥ 44 px (`display: inline-flex`), souligné, couleur du texte
+courant. Le CTA plein reste « Voir mes réalisations » / « Discuter de mon
+projet ».
+
+## 26. Page contact
+
+Dans le bloc « Plus direct », ordre inversé : **WhatsApp d'abord**, puis Appel,
+puis email — vérifié dans `out/contact/index.html` (positions 399 et 692 dans le
+bloc `.coordonnees`). Chaque ligne garde son glyphe et une cible de 44 px. Le
+lien WhatsApp y porte aussi le message prérempli.
+
+
 

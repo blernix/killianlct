@@ -216,7 +216,7 @@ export function ContactForm() {
           <strong>Message envoyé.</strong>
           Je réponds moi-même, du lundi au vendredi. Si c’est plus simple pour
           vous, écrivez-moi sur{" "}
-          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+          <a href={site.whatsappLien} target="_blank" rel="noopener noreferrer">
             WhatsApp
           </a>{" "}
           ou appelez le <a href={site.telephoneHref}>{site.telephone}</a>.
@@ -243,7 +243,7 @@ export function ContactForm() {
             </a>
             <br />
             WhatsApp :{" "}
-            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+            <a href={site.whatsappLien} target="_blank" rel="noopener noreferrer">
               {site.whatsappNumero}
             </a>{" "}
             — Appel :{" "}
@@ -395,6 +395,7 @@ export function ContactForm() {
       <button
         type="submit"
         className="btn btn-solid btn--wide"
+        data-masque-flottant="envoi"
         disabled={etat === "envoi"}
         aria-busy={etat === "envoi"}
       >
@@ -404,7 +405,7 @@ export function ContactForm() {
       <p className="aide">
         Pas envie d’un formulaire ? Écrivez-moi à{" "}
         <a href={`mailto:${site.email}`}>{site.email}</a> ou sur{" "}
-        <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+        <a href={site.whatsappLien} target="_blank" rel="noopener noreferrer">
           WhatsApp
         </a>
         .

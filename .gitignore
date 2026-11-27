@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# captures de vérification locales (non versionnées, ~4,5 Mo)
+/shots-verif/

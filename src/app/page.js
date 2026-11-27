@@ -77,6 +77,18 @@ export default function Accueil() {
             </Bouton>
           </Revele>
 
+          <Revele as="p" delai={270} className="hero-wa">
+            Ou directement sur{" "}
+            <a
+              href={site.whatsappLien}
+              target="_blank"
+              rel="noopener"
+              data-umami-event="whatsapp-heros"
+            >
+              WhatsApp
+            </a>
+          </Revele>
+
           <Revele as="ul" delai={300} className="proofs">
             <li>6 sites en ligne</li>
             <li>Devis clair avant de commencer</li>
@@ -167,7 +179,7 @@ export default function Accueil() {
               </dd>
               <dt>WhatsApp</dt>
               <dd>
-                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+                <a href={site.whatsappLien} target="_blank" rel="noopener noreferrer">
                   {site.whatsappNumero}
                 </a>
               </dd>
