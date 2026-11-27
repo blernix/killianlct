@@ -1,0 +1,126 @@
+import { site } from "@/content/site";
+import { Revele } from "@/components/site/Revele";
+import { Section } from "@/components/site/Section";
+
+export const metadata = {
+  title: "Politique de confidentialité",
+  description:
+    "Quelles données ce site collecte, pourquoi, combien de temps, et comment faire valoir vos droits : mesure d’audience sans cookie, formulaire de contact, EmailJS.",
+  alternates: { canonical: "/confidentialite/" },
+};
+
+export default function Page() {
+  return (
+    <>
+      <section className="entete-page">
+        <div className="wrap">
+          <Revele as="p" className="label">
+            Confidentialité
+          </Revele>
+          <Revele as="h1" delai={60}>
+            Vos données, <span className="serif">et rien de plus.</span>
+          </Revele>
+          <Revele as="p" delai={120} className="lead">
+            Ce site ne pose aucun cookie publicitaire, n’utilise aucun outil de
+            suivi tiers, et n’enregistre pas votre visite.
+          </Revele>
+        </div>
+      </section>
+
+      <Section entete={false} serre>
+        <div className="legal">
+          <h2>Qui est responsable</h2>
+          <p>
+            Killian Lecrut, entrepreneur individuel (KIKIDEV), Cesson, France.
+            Pour toute question sur vos données :{" "}
+            <a href={`mailto:${site.email}`}>{site.email}</a>.
+          </p>
+
+          <h2>Le formulaire de contact</h2>
+          <p>
+            Les champs nom, email, activité et message servent uniquement à
+            répondre à votre demande. Ils me sont envoyés par email via le
+            service <strong>EmailJS</strong> (EmailJS SAS, société européenne),
+            qui les transmet au service de messagerie qui reçoit mon courrier.
+            Aucune inscription à une liste, aucune revente, aucun profilage.
+          </p>
+          <ul>
+            <li>Données traitées : nom, email, activité (facultatif), message</li>
+            <li>Finalité : répondre à votre demande</li>
+            <li>Base légale : votre consentement, donné par la case à cocher</li>
+            <li>
+              Conservation : le temps de l’échange, puis trois ans après le
+              dernier contact, afin de retrouver l’historique d’un projet
+            </li>
+            <li>Destinataires : Killian Lecrut, et EmailJS pour l’acheminement</li>
+          </ul>
+          <p>
+            Vous pouvez demander la suppression de votre message et de vos
+            coordonnées à tout moment : écrivez-moi, c’est fait dans les mêmes
+            délais.
+          </p>
+
+          <h2>La mesure d’audience</h2>
+          <p>
+            Le site utilise <strong>Umami</strong>, hébergé sur mon propre serveur
+            (analytique.killian-lecrut.com). Cet outil compte les visites de
+            façon agrégée : pages vues, provenance, pays, type d’appareil.
+          </p>
+          <ul>
+            <li>Aucun cookie n’est déposé.</li>
+            <li>
+              Aucune donnée n’est transmise à un tiers, ni revendue, ni croisée
+              avec un autre site.
+            </li>
+            <li>
+              Aucun enregistrement de session n’est effectué : le session replay
+              d’Umami n’est pas activé, précisément parce qu’il demanderait un
+              consentement.
+            </li>
+          </ul>
+          <p>
+            Cette mesure reste dans le cadre de l’exemption prévue par la CNIL
+            pour la mesure d’audience strictement nécessaire : elle ne nécessite
+            donc pas de bandeau de consentement.
+          </p>
+
+          <h2>Les polices et les images</h2>
+          <p>
+            Les polices d’affichage sont servies depuis ce site, pas depuis un
+            service externe : votre adresse IP n’est pas transmise à Google pour
+            afficher la page. Les captures des sites présentés sont des fichiers
+            du site.
+          </p>
+
+          <h2>Vos droits</h2>
+          <p>
+            Conformément au RGPD, vous disposez d’un droit d’accès, de
+            rectification, d’effacement, de limitation et d’opposition sur les
+            données vous concernant. Écrivez à{" "}
+            <a href={`mailto:${site.email}`}>{site.email}</a> : je réponds
+            moi-même, du lundi au vendredi.
+          </p>
+          <p>
+            Si la réponse ne vous satisfait pas, vous pouvez saisir la CNIL
+            (Commission nationale de l’informatique et des libertés), 3 place de
+            Fontenoy, TSA 80715, 75334 Paris Cedex 07 —{" "}
+            <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">
+              cnil.fr
+            </a>
+            .
+          </p>
+
+          <h2>Sécurité</h2>
+          <p>
+            Le site est servi en HTTPS. Le serveur est mis à jour
+            régulièrement, les sauvegardes sont faites côté hébergeur. Aucun
+            paiement n’est traité par ce site : les éventuels paiements des sites
+            clients passent par leurs propres prestataires.
+          </p>
+
+          <p className="maj">Dernière mise à jour : novembre 2026.</p>
+        </div>
+      </Section>
+    </>
+  );
+}

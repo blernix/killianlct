@@ -1,52 +1,51 @@
-import { Inter, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import { DM_Sans, Fraunces } from "next/font/google";
 import Script from "next/script";
-import { SmoothScroll } from "@/components/SmoothScroll";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { CustomCursor } from "@/components/ui/CustomCursor";
+import "./globals.css";
+import { Nav } from "@/components/site/Nav";
+import { Footer } from "@/components/site/Footer";
+import { Animations } from "@/components/site/Animations";
+import { FiltreCrayon } from "@/components/site/FiltreCrayon";
+import { site } from "@/content/site";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["300", "400", "500", "600"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// Deux polices, auto-hébergées au build : DM Sans pour lire, Fraunces italique
+// pour les accents. Aucun appel à Google au chargement de la page.
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
 
-// --- METADATA OPTIMISÉES ---
-// Remplacement de l'objet metadata original par la version optimisée "Agence".
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  style: ["italic"],
+  display: "swap",
+});
+
 export const metadata = {
-  metadataBase: new URL("https://killian-lecrut.com"),
-  title: 'Agence Killian Lecrut - Création de Sites Web & Applications Performants',
-  description: "Notre agence web est spécialisée dans la conception et le développement de sites et applications sur-mesure. Nous transformons vos idées en solutions digitales performantes et optimisées.",
-  // Le bloc "alternates" a été supprimé d'ici pour ne plus s'appliquer à toutes les pages.
+  metadataBase: new URL(site.url),
+  title: {
+    default: site.titre,
+    template: `%s — ${site.nom}`,
+  },
+  description: site.description,
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
+    googleBot: { index: true, follow: true },
   },
   openGraph: {
-    title: 'Killian Lecrut - Votre Partenaire Digital pour des Projets Web sur-mesure',
-    description: 'De la conception à la mise en ligne, notre agence vous accompagne dans la création de sites web et applications modernes qui répondent à vos objectifs.',
-    url: 'https://killian-lecrut.com',
-    siteName: 'Agence Killian Lecrut',
-    images: [
-      {
-        url: 'https://killian-lecrut.com/logoK.png', // URL ABSOLUE
-        width: 1200,
-        height: 630,
-        alt: "Création de sites web sur-mesure - Agence Killian Lecrut",
-      },
-    ],
-    locale: 'fr_FR',
-    type: 'website',
+    title: site.titre,
+    description: site.description,
+    url: site.url,
+    siteName: site.nom,
+    locale: "fr_FR",
+    type: "website",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Killian Lecrut - Votre Partenaire Digital pour des Projets Web sur-mesure',
-    description: 'De la conception à la mise en ligne, notre agence vous accompagne dans la création de sites web et applications modernes.',
-    images: ['https://killian-lecrut.com/logoK.png'], // URL ABSOLUE
+    card: "summary_large_image",
+    title: site.titre,
+    description: site.description,
   },
   icons: {
     icon: [
@@ -59,78 +58,71 @@ export const metadata = {
   },
 };
 
-// --- DONNÉES STRUCTURÉES (JSON-LD) ---
-// Ces données sont correctes pour le layout principal car elles décrivent ton agence.
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'Agence Killian Lecrut',
-  image: 'https://killian-lecrut.com/logoK.png',
-  '@id': 'https://killian-lecrut.com',
-  url: 'https://killian-lecrut.com',
-  telephone: '+33641970383', 
-  description: "Agence web spécialisée dans la création de sites internet et d'applications web sur-mesure, axées sur la performance et l'expérience utilisateur.",
+// Données structurées : un indépendant, pas une agence.
+const donneesStructurees = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.nom,
+  jobTitle: site.metier,
+  url: site.url,
+  email: site.email,
+  telephone: "+33641970383",
+  description: site.description,
   address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Melun',
-    postalCode: '77000',
-    addressCountry: 'FR',
+    "@type": "PostalAddress",
+    addressRegion: "Guadeloupe",
+    addressCountry: "FR",
   },
-  sameAs: [
-    'https://www.linkedin.com/in/killian-lecrut-a80336176/',
-    'https://www.malt.fr/profile/killianlecrut',
-    'https://fr.fiverr.com/sellers/killianlecrut/',
+  areaServed: ["Guadeloupe", "France"],
+  sameAs: [site.linkedin, site.malt],
+  knowsAbout: [
+    "Création de sites vitrines",
+    "Boutique en ligne",
+    "Prise de rendez-vous en ligne",
   ],
 };
 
-
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <html lang="fr" className={`${dmSans.variable} ${fraunces.variable}`}>
       <head>
-        {/* Pré-charge le thème avant le rendu pour éviter le flash */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`,
-          }}
-        />
-        {/* Umami Analytics */}
+        {/* Mesure d'audience Umami, sans cookie. Pas de session replay :
+            enregistrer une visite demande un consentement, la mesure non. */}
         <Script
           id="umami-analytics"
           src="https://analytique.killian-lecrut.com/script.js"
           data-website-id="5a20d280-097c-4c88-b6a5-614ac5fa30a1"
           strategy="afterInteractive"
         />
-
-        {/* Umami Session Replay */}
-        <Script
-          id="umami-replay"
-          src="https://analytique.killian-lecrut.com/recorder.js"
-          data-website-id="5a20d280-097c-4c88-b6a5-614ac5fa30a1"
-          data-sample-rate="1"
-          data-mask-level="moderate"
-          data-max-duration="300000"
-          strategy="lazyOnload"
-        />
-
-        {/* Injection des données structurées JSON-LD */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(donneesStructurees) }}
         />
       </head>
-
-      <body
-        className={`${inter.variable} ${geistMono.variable} bg-background text-foreground`}
-      >
-        <ScrollProgress />
-        <CustomCursor />
-        <SmoothScroll>
-          <main className="relative z-10 flex-1">{children}</main>
-        </SmoothScroll>
-        {/* <div className="fixed bottom-5 right-5 z-50">
-          <Chatbot />
-        </div> */}
+      <body>
+        {/* Sans JavaScript, les éléments révélés resteraient invisibles :
+            le contenu doit être lisible même si le script ne tourne pas. */}
+        <noscript>
+          <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
+        </noscript>
+        <FiltreCrayon />
+        <div className="grain" aria-hidden="true" />
+        <a
+          href="#contenu"
+          className="btn btn-ghost"
+          style={{
+            position: "absolute",
+            left: "-9999px",
+            top: 0,
+            zIndex: 100,
+          }}
+        >
+          Aller au contenu
+        </a>
+        <Nav />
+        <main id="contenu">{children}</main>
+        <Footer />
+        <Animations />
       </body>
     </html>
   );

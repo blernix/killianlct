@@ -1,77 +1,69 @@
-import BlogClient from './BlogClient';
-import { getAllArticles, getAllCategories, getAllTags } from '@/app/lib/articles';
+import Link from "next/link";
+import { getAllArticles } from "@/app/lib/articles";
+import { Revele } from "@/components/site/Revele";
+import { Section } from "@/components/site/Section";
 
-// Métadonnées pour la page blog
 export const metadata = {
-  title: "Blog Expert | Agence Web Killian Lecrut - Conseils SEO, Conformité, Stratégie Digitale",
-  description: "Articles experts sur la création de sites web pour professions libérales et artisans. SEO local, conformité RGPD/CNB, automatisation, développement sur-mesure. Découvrez nos conseils.",
-  keywords: [
-    "blog création site web",
-    "conseils SEO avocat",
-    "RGPD psychologue",
-    "référencement artisan",
-    "stratégie digitale",
-    "automatisation n8n",
-    "conformité CNB",
-    "Next.js développement",
-    "agence web Melun"
-  ],
-  alternates: {
-    canonical: '/blog',
-  },
-  openGraph: {
-    title: "Blog Expert | Agence Web Killian Lecrut",
-    description: "Conseils pratiques pour professions libérales et artisans qui veulent développer leur présence digitale.",
-    url: 'https://killian-lecrut.com/blog',
-    images: [
-      {
-        url: 'https://killian-lecrut.com/logoK.png',
-        width: 1200,
-        height: 630,
-        alt: "Blog Expert - Agence Web Killian Lecrut",
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: "Blog Expert | Agence Web Killian Lecrut",
-    description: "Conseils pratiques pour professions libérales et artisans qui veulent développer leur présence digitale.",
-    images: ['https://killian-lecrut.com/logoK.png'],
-  },
+  title: "Journal",
+  description:
+    "Trois articles utiles : à quoi sert un site vitrine, comment je travaille, et ce qu’un site généré par IA ne fait pas.",
+  alternates: { canonical: "/blog/" },
 };
 
-// Données structurées JSON-LD pour la page blog
-const blogJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  'name': 'Blog Expert - Agence Web Killian Lecrut',
-  'description': 'Articles experts sur la création de sites web pour professions libérales et artisans.',
-  'url': 'https://killian-lecrut.com/blog',
-  'publisher': {
-    '@type': 'ProfessionalService',
-    'name': 'Agence Killian Lecrut',
-    'url': 'https://killian-lecrut.com'
-  }
-};
+function formatDate(iso) {
+  return new Intl.DateTimeFormat("fr-FR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(iso));
+}
 
-export default async function BlogPage() {
-  // Récupérer les données côté serveur
+export default function Page() {
   const articles = getAllArticles();
-  const categories = getAllCategories();
-  const tags = getAllTags();
 
   return (
     <>
-      {/* Injection des données structurées JSON-LD */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
-      />
-      <BlogClient 
-        initialArticles={articles}
-        initialCategories={categories}
-        initialTags={tags}
-      />
+      <section className="entete-page">
+        <div className="wrap">
+          <Revele as="p" className="label">
+            Journal
+          </Revele>
+          <Revele as="h1" delai={60}>
+            Trois choses <span className="serif">à savoir avant de commander.</span>
+          </Revele>
+          <Revele as="p" delai={120} className="lead">
+            Pas d’actualité, pas de veille : trois textes qui répondent aux
+            questions qu’on me pose vraiment.
+          </Revele>
+        </div>
+      </section>
+
+      <Section entete={false} serre>
+        <div className="liste-articles">
+          {articles.map((article, index) => (
+            <Revele
+              as="article"
+              key={article.slug}
+              delai={index * 60}
+              className="article-carte"
+            >
+              <p className="meta">
+                {formatDate(article.date)} · {article.readingTime || "5 min"}
+              </p>
+              <h2>
+                <Link href={`/blog/${article.slug}`}>{article.title}</Link>
+              </h2>
+              <p>{article.excerpt}</p>
+              <Link className="lien-fleche" href={`/blog/${article.slug}`}>
+                <span>Lire</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </Link>
+            </Revele>
+          ))}
+        </div>
+      </Section>
     </>
   );
 }
