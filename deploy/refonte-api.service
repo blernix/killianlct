@@ -1,0 +1,21 @@
+[Unit]
+Description=API contact killian-lecrut.com (Brevo)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=refonte-api
+Group=refonte-api
+EnvironmentFile=/etc/refonte-api/brevo.env
+ExecStart=/usr/bin/node /opt/refonte-api/contact.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+[Install]
+WantedBy=multi-user.target
