@@ -52,3 +52,12 @@ dire : ce qui suit est soit absent, soit repris d'une source que je te signale.
 17. **Formulaire** : l'envoi réel n'a pas été testé (pas de GO). Les clés
     EmailJS sont celles du `.env`, template et variables inchangés. Le premier
     envoi de contrôle (`[TEST REFONTE]`) reste à faire avec ton accord.
+18. **Adresse du `Person` (JSON-LD)** : je mets la région (Guadeloupe) et le
+    pays, pas de localité, parce que l'adresse légale (Cesson) n'est pas en
+    Guadeloupe et qu'annoncer une ville fausse serait pire. Si tu veux une
+    localité dans le balisage, dis-moi laquelle.
+19. **« Comparer les offres »** du sous-menu pointe vers l'ancre `/#offres` : il
+    n'existe pas de page de comparatif. Si tu en veux une (tableau des trois
+    offres côte à côte), c'est une page de plus à écrire.
+20. **FAQ des pages d'offre** : il n'y en a pas, donc pas de `FAQPage` dessus.
+    Ajouter 3 questions par offre obligerait à écrire du contenu : à décider.

@@ -5,6 +5,8 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { Animations } from "@/components/site/Animations";
 import { FiltreCrayon } from "@/components/site/FiltreCrayon";
+import { JsonLd } from "@/components/site/JsonLd";
+import { grapheGlobal } from "@/content/donnees-structurees";
 import { site } from "@/content/site";
 
 // Deux polices, auto-hébergées au build : DM Sans pour lire, Fraunces italique
@@ -58,30 +60,8 @@ export const metadata = {
   },
 };
 
-// Données structurées : un indépendant, pas une agence.
-const donneesStructurees = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.nom,
-  jobTitle: site.metier,
-  url: site.url,
-  email: site.email,
-  telephone: "+33641970383",
-  description: site.description,
-  address: {
-    "@type": "PostalAddress",
-    addressRegion: "Guadeloupe",
-    addressCountry: "FR",
-  },
-  areaServed: ["Guadeloupe", "France"],
-  sameAs: [site.linkedin, site.malt],
-  knowsAbout: [
-    "Création de sites vitrines",
-    "Boutique en ligne",
-    "Prise de rendez-vous en ligne",
-  ],
-};
-
+// Données structurées : un seul Person pour tout le site, défini dans
+// src/content/donnees-structurees.js (repris en `provider` par les Service).
 export default function RootLayout({ children }) {
   return (
     <html lang="fr" className={`${dmSans.variable} ${fraunces.variable}`}>
@@ -94,10 +74,7 @@ export default function RootLayout({ children }) {
           data-website-id="5a20d280-097c-4c88-b6a5-614ac5fa30a1"
           strategy="afterInteractive"
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(donneesStructurees) }}
-        />
+        <JsonLd donnees={grapheGlobal()} />
       </head>
       <body>
         {/* Sans JavaScript, les éléments révélés resteraient invisibles :

@@ -176,3 +176,126 @@ src/components/Chatbot.jsx       (ancien, champ de saisie + onSubmit)
   commenté dans l'ancien layout), et un export statique n'a aucune route serveur
   pour répondre : le composant ne pouvait rien envoyer. Aucun autre formulaire
   n'existait dans le dépôt.
+
+---
+
+# Retouches du 28/11 (navbar, avis, hauteur mobile, GEO)
+
+## 9. Sous-menu des offres
+
+Capturé dans le navigateur, focus clavier sur « Offres » :
+
+```
+Site vitrine        dès 500 €
+Boutique en ligne   dès 800 €
+Site de réservation sur devis
+─────────────────────────────
+Comparer les offres
+```
+
+Comportement mesuré (CDP, vrai navigateur) :
+
+```
+clic sur « Offres »        → aria-expanded="true", sous-menu visible
+Escape                     → aria-expanded="false", focus rendu au bouton
+pointerdown hors de la zone → aria-expanded="false"
+Tab depuis le bouton       → focus dans « Site vitrine » (closest('.sous-menu') = true)
+survol                     → ouvert (CSS :hover)
+```
+
+Le sous-menu est une simple liste de liens (`ul/li/a`) dans un `div` qui porte
+`data-ouvert` ; le bouton porte `aria-expanded`, `aria-haspopup="true"` et
+`aria-controls`. Pas de rôle `menu` inutile : la navigation au Tab entre les liens
+reste naturelle. Mobile : les trois offres sont dans le bloc « Offres » du menu
+plein écran, sans accordéon (`.menu-sous`), avec les mêmes prix.
+
+## 10. Cartes d'avis étirées
+
+`.temoins { align-items: start }`. Hauteurs mesurées (une carte garde sa hauteur
+naturelle) :
+
+```
+1440 px : 230, 205, 180, 180, 155, 230
+ 390 px : 245, 195, 170, 195, 145, 220
+```
+
+## 11. Hauteur de l'accueil sur mobile
+
+```
+avant : 11 440 px = 13,6 écrans (844 px)
+après :  7 792 px =  9,2 écrans
+```
+
+Ce qui a changé, sans retirer de contenu :
+
+- le rail des réalisations reste un rail (défilement horizontal, cartes à 78 %) :
+  `1 748 px` de contenu sur `390 px` de large, section de 2 332 → 684 px ;
+- les avis passent en carrousel horizontal (`.temoins` en flex, cartes à 84 %) :
+  section de 1 445 → 390 px ;
+- paddings verticaux des sections 44 → 20 px, en-têtes, cartes d'offre, FAQ,
+  livrables, Ti-Boutik et pied resserrés (aucune taille de texte sous 0,89 rem).
+
+Débordement horizontal : `scrollWidth 390 = innerWidth 390` → aucun.
+Images cassées : `[...document.images].filter(i=>i.complete && i.naturalWidth===0).length` → `0`.
+
+## 12. Balisage GEO
+
+Commande de contrôle, à relancer après chaque build :
+
+```
+$ node scripts/verifie-jsonld.mjs
+/404.html                                                  Person
+/a-propos/index.html                                       Person, BreadcrumbList
+/blog/index.html                                           Person, BreadcrumbList
+/blog/methode-travail-.../index.html                       Person, BlogPosting, BreadcrumbList
+/blog/site-vitrine-2026-.../index.html                     Person, BlogPosting, BreadcrumbList
+/blog/sites-web-ia-.../index.html                          Person, BlogPosting, BreadcrumbList
+/confidentialite/index.html                                Person, BreadcrumbList
+/contact/index.html                                        Person, BreadcrumbList
+/index.html                                                Person, FAQPage
+/mentions-legales/index.html                               Person, BreadcrumbList
+/realisations/index.html                                   Person, BreadcrumbList
+/services/boutique-en-ligne/index.html                     Person, Service, BreadcrumbList
+/services/site-de-reservation/index.html                   Person, Service, BreadcrumbList
+/services/site-vitrine/index.html                          Person, Service, BreadcrumbList
+
+35 bloc(s) JSON-LD, 1 définition(s) de Person.
+✓ tous les blocs se parsent, @context présent, un seul Person
+```
+
+Exemples réellement servis (extraits de `out/index.html` et
+`out/services/site-vitrine/index.html`) :
+
+```json
+{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://killian-lecrut.com/#personne",
+"name":"Killian Lecrut","jobTitle":"Développeur web indépendant","url":"https://killian-lecrut.com",
+"areaServed":[{"@type":"AdministrativeArea","name":"Guadeloupe"},{"@type":"Country","name":"France"}],
+"knowsAbout":["Création de site vitrine","E-commerce","Prise de rendez-vous en ligne","Référencement local","Hébergement de sites"],
+"sameAs":["https://www.linkedin.com/in/killian-lecrut-a80336176/","https://www.malt.fr/profile/killianlecrut"]}]}
+```
+
+```json
+{"@context":"https://schema.org","@type":"FAQPage","@id":"https://killian-lecrut.com/#faq",
+"mainEntity":[{"@type":"Question","name":"Combien coûte un site ?",
+"acceptedAnswer":{"@type":"Answer","text":"Vitrine dès 500 €, boutique dès 800 €, la réservation sur devis après l’appel."}}, …]}
+```
+
+```json
+{"@context":"https://schema.org","@type":"Service","@id":"https://killian-lecrut.com/services/site-vitrine/#service",
+"name":"Site vitrine","serviceType":"Site vitrine","provider":{"@id":"https://killian-lecrut.com/#personne"},
+"areaServed":[{"@type":"AdministrativeArea","name":"Guadeloupe"},{"@type":"Country","name":"France"}],
+"offers":{"@type":"Offer","priceCurrency":"EUR",
+"priceSpecification":{"@type":"PriceSpecification","minPrice":500,"priceCurrency":"EUR","valueAddedTaxIncluded":true}}}
+```
+
+La page « Site de réservation » n'a **pas** de bloc `offers` : le prix est sur
+devis, et le devis est écrit dans la `description` du Service.
+
+`FAQPage` reprend l'objet `faq` de `src/content/faq.js`, le même que celui rendu
+par `BlocFaq` : les questions balisées sont identiques au texte affiché, mot pour
+mot. Pas de FAQ inventée sur les pages d'offre : il n'y a pas de FAQ locale.
+
+Pages d'offre : le premier `h2` devient « Qu'est-ce qui est compris dans le
+prix ? », suivi des puces réelles ; sur l'accueil, le `h2` des offres devient
+« Combien coûte un site ? » avec les trois prix en première phrase.
+

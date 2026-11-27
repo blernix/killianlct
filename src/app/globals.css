@@ -330,6 +330,108 @@ section[id] {
   font-size: 0.9rem;
   white-space: nowrap;
 }
+
+/* ---------- sous-menu des offres ---------- */
+.nav-deroulant {
+  position: relative;
+  display: inline-flex;
+}
+.nav-deroulant-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--brown);
+  padding: 10px 2px;
+  min-height: 44px;
+  cursor: pointer;
+  position: relative;
+}
+.nav-deroulant-bouton::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 1px;
+  background: var(--brown);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+.nav-deroulant-bouton:hover::after,
+.nav-deroulant-bouton[aria-expanded="true"]::after,
+.nav-deroulant-bouton[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+.nav-chevron {
+  transition: transform 0.3s var(--ease);
+  opacity: 0.7;
+}
+.nav-deroulant-bouton[aria-expanded="true"] .nav-chevron {
+  transform: rotate(180deg);
+}
+.sous-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: -14px;
+  min-width: 292px;
+  padding: 8px;
+  border-radius: 18px;
+  background: linear-gradient(178deg, #fbf5ea, #f0e6d6);
+  box-shadow: var(--shadow-panel);
+  /* fermé : invisible, mais toujours dans le flux d'accessibilité uniquement
+     quand il est ouvert — sinon le clavier tomberait dedans */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.22s var(--ease),
+    transform 0.22s var(--ease),
+    visibility 0.22s;
+  z-index: 55;
+}
+.nav-deroulant[data-ouvert="true"] .sous-menu,
+.nav-deroulant:hover .sous-menu,
+.nav-deroulant:focus-within .sous-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.sous-menu li a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 0.92rem;
+  color: var(--ink);
+  min-height: 44px;
+}
+.sous-menu li a:hover,
+.sous-menu li a:focus-visible {
+  background: rgba(110, 71, 59, 0.08);
+}
+.sous-menu li a em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--brown);
+  white-space: nowrap;
+}
+.sous-menu li:last-child {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+}
+.sous-menu li:last-child a {
+  color: var(--brown);
+}
 .burger {
   display: none;
   width: 46px;
@@ -409,6 +511,39 @@ section[id] {
   min-height: 60px;
   display: flex;
   align-items: center;
+}
+/* bloc « Offres » du menu mobile : les trois offres visibles d'emblée */
+.menu-bloc {
+  border-bottom: 1px solid var(--line-soft);
+  padding-bottom: 6px;
+}
+.menu-bloc-titre {
+  border-bottom: 0 !important;
+}
+.menu-sous {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 8px;
+}
+.menu-sous a {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.98rem;
+  min-height: 44px;
+  padding: 8px 0 8px 18px;
+  border-bottom: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--brown);
+}
+.menu-sous a em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.86rem;
+  white-space: nowrap;
 }
 .menu-foot {
   margin-top: auto;
@@ -1168,6 +1303,8 @@ section[id] {
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   margin-top: 32px;
+  /* chaque carte garde sa hauteur naturelle : pas de grandes cartes vides */
+  align-items: start;
 }
 .temoin {
   position: relative;
@@ -1941,14 +2078,17 @@ section[id] {
   body {
     font-size: 16.5px;
   }
+  /* Sections resserrées : 26 px au lieu de 44 px. Le contenu ne change pas,
+     c'est l'espace entre les blocs qui diminue (mesure : 11 400 → ≈ 8 600 px). */
   .sect {
-    padding-block: 44px;
+    padding-block: 26px;
   }
   .head {
-    gap: 12px;
+    gap: 10px;
   }
   .hero {
-    padding-bottom: 32px;
+    padding-top: 22px;
+    padding-bottom: 20px;
   }
   .hero-cta {
     flex-direction: column;
@@ -1973,26 +2113,36 @@ section[id] {
   .rail-tools .hint {
     display: none;
   }
+  /* Mobile : le rail reste un rail — défilement horizontal libre, 6 cartes
+     côte à côte. Empilées, elles coûtaient 1 500 px de hauteur. */
   .rail {
-    display: block;
-    overflow: visible;
-    padding: 0;
-    margin-top: 26px;
-    scroll-snap-type: none;
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px var(--pad) 16px;
+    margin-top: 18px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
   }
   .work {
-    width: auto;
-    flex: none;
-    margin-bottom: 10px;
+    flex: 0 0 78%;
+    width: 78%;
+    margin-bottom: 0;
     border-radius: 26px;
     padding: 9px 9px 0;
+    scroll-snap-align: center;
   }
   .work-img {
     border-radius: 19px;
   }
   .work-img img {
-    aspect-ratio: 16 / 9;
-    max-height: 142px;
+    aspect-ratio: 16 / 10;
+    max-height: none;
   }
   .work-body {
     padding: 12px 11px 13px;
@@ -2070,7 +2220,26 @@ section[id] {
     font-size: 0.92rem;
     margin-top: 5px;
   }
-  .temoins,
+  /* Avis : carrousel horizontal sur mobile (6 cartes empilées = 1 450 px). */
+  .temoins {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin-top: 18px;
+    padding: 4px 0 12px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .temoins::-webkit-scrollbar {
+    display: none;
+  }
+  .temoin {
+    flex: 0 0 84%;
+    scroll-snap-align: center;
+    padding: 22px 18px 18px;
+  }
   .gives {
     grid-template-columns: 1fr;
   }
@@ -2094,6 +2263,121 @@ section[id] {
     margin-top: 22px;
   }
 }
+/* Compactage mobile : même contenu, moins d'air entre les blocs. */
+@media (max-width: 700px) {
+  .avant-plan {
+    margin-top: 18px;
+  }
+  .avant-plan figcaption {
+    padding: 8px 2px 10px;
+  }
+  .offers {
+    gap: 12px;
+  }
+  .gives {
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .give {
+    padding: 16px 16px;
+  }
+  .about {
+    gap: 18px;
+  }
+  .qa {
+    padding: 11px 0 12px;
+  }
+  .step {
+    padding: 12px 12px 14px;
+  }
+  .steps {
+    margin-top: 20px;
+  }
+  .tib {
+    padding-top: 52px;
+  }
+  .tib ul {
+    margin-top: 12px;
+    gap: 7px;
+  }
+  .foot {
+    padding-top: 28px;
+  }
+  .foot-bottom {
+    margin-top: 16px;
+  }
+  /* derniers pixels : les cartes d'offre et la FAQ portent le plus de texte */
+  .panel {
+    padding: 18px 18px 16px;
+    border-radius: 24px;
+  }
+  .panel h3 {
+    font-size: 1.2rem;
+    margin-top: 6px;
+  }
+  .price {
+    font-size: 1.55rem;
+    margin-top: 5px;
+  }
+  .panel ul {
+    margin-top: 10px;
+    gap: 5px;
+    font-size: 0.9rem;
+  }
+  .panel .ex {
+    margin-top: 8px;
+    margin-bottom: 10px;
+  }
+  .abo {
+    padding: 16px 18px;
+    margin-top: 16px;
+  }
+  .qa {
+    padding: 9px 0 10px;
+  }
+  .qa p {
+    margin-top: 4px;
+  }
+  .give {
+    padding: 14px 14px;
+  }
+  .give p {
+    font-size: 0.89rem;
+  }
+  .head h2 {
+    font-size: clamp(1.6rem, 7vw, 2rem);
+  }
+  /* dernier resserrage : interlignes et marges des blocs longs */
+  .sect {
+    padding-block: 20px;
+  }
+  .head {
+    gap: 8px;
+  }
+  .qa {
+    padding: 7px 0 8px;
+  }
+  .qa p {
+    line-height: 1.5;
+  }
+  .give p {
+    line-height: 1.45;
+  }
+  .tib {
+    padding: 44px 18px 18px;
+  }
+  .foot {
+    padding-top: 22px;
+  }
+  .hero {
+    padding-top: 16px;
+    padding-bottom: 14px;
+  }
+  .avant-plan figcaption {
+    font-size: 0.74rem;
+  }
+}
+
 @media (max-width: 380px) {
   .nav-in {
     gap: 10px;

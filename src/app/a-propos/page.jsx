@@ -4,6 +4,8 @@ import { Revele } from "@/components/site/Revele";
 import { Section } from "@/components/site/Section";
 import { Bouton } from "@/components/site/Bouton";
 import { Deroulement } from "@/components/site/BlocFaq";
+import { JsonLd } from "@/components/site/JsonLd";
+import { filAriane } from "@/content/donnees-structurees";
 
 export const metadata = {
   title: "À propos",
@@ -20,6 +22,12 @@ const A_COMPLETER = "[À COMPLÉTER PAR KILLIAN]";
 export default function Page() {
   return (
     <>
+      <JsonLd
+        donnees={filAriane([
+          { nom: "Accueil", chemin: "/" },
+          { nom: "À propos", chemin: "/a-propos/" },
+        ])}
+      />
       <section className="entete-page">
         <div className="wrap">
           <Revele as="p" className="label">

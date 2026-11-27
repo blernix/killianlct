@@ -12,6 +12,8 @@ import { PanneauOffre, BlocAbonnement, LienDiscret } from "@/components/site/Pan
 import { GrilleAvis } from "@/components/site/CarteAvis";
 import { BlocFaq, Deroulement } from "@/components/site/BlocFaq";
 import { RailRealisations } from "@/components/site/RailRealisations";
+import { JsonLd } from "@/components/site/JsonLd";
+import { faqPage } from "@/content/donnees-structurees";
 
 export const metadata = {
   title: site.titre,
@@ -22,6 +24,9 @@ export const metadata = {
 export default function Accueil() {
   return (
     <>
+      {/* FAQPage : reprend mot pour mot les questions affichées plus bas
+          (même objet `faq` que le composant BlocFaq). */}
+      <JsonLd donnees={faqPage(faq, "/")} />
       {/* ---------------------------------------------------------------- héros */}
       <section className="hero">
         <div className="hero-in">
@@ -107,13 +112,8 @@ export default function Accueil() {
       <Section
         id="offres"
         label="Offres"
-        titre={
-          <>
-            Trois façons de poser{" "}
-            <span className="serif">votre adresse</span> en ligne.
-          </>
-        }
-        chapo="Un prix de départ annoncé, un devis qui le précise. Le reste, on en parle de vive voix."
+        titre={<>Combien coûte un site&nbsp;?</>}
+        chapo="Dès 500 € pour une vitrine, dès 800 € pour une boutique, et sur devis pour la prise de rendez-vous. Un devis précise le périmètre, le délai et le prix avant de commencer."
       >
         <div className="offers">
           {offres.map((offre, index) => (

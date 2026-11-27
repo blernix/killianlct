@@ -2,6 +2,8 @@ import Link from "next/link";
 import { getAllArticles } from "@/app/lib/articles";
 import { Revele } from "@/components/site/Revele";
 import { Section } from "@/components/site/Section";
+import { JsonLd } from "@/components/site/JsonLd";
+import { filAriane } from "@/content/donnees-structurees";
 
 export const metadata = {
   title: "Journal",
@@ -23,6 +25,12 @@ export default function Page() {
 
   return (
     <>
+      <JsonLd
+        donnees={filAriane([
+          { nom: "Accueil", chemin: "/" },
+          { nom: "Journal", chemin: "/blog/" },
+        ])}
+      />
       <section className="entete-page">
         <div className="wrap">
           <Revele as="p" className="label">

@@ -7,6 +7,8 @@ import { Section } from "@/components/site/Section";
 import { Bouton } from "@/components/site/Bouton";
 import { Deroulement } from "@/components/site/BlocFaq";
 import { CarteRealisation } from "@/components/site/CarteRealisation";
+import { JsonLd } from "@/components/site/JsonLd";
+import { servicePage, filAriane } from "@/content/donnees-structurees";
 
 // Gabarit commun aux trois pages d'offre. Une seule mise en page, trois
 // contenus : la donnée vient de src/content/offres.js.
@@ -19,6 +21,16 @@ export function PageService({ offreId }) {
 
   return (
     <>
+      {/* Service : provider = le Person unique du site ; prix seulement quand un
+          prix de départ est affiché (la réservation reste sur devis). */}
+      <JsonLd donnees={servicePage(offre)} />
+      <JsonLd
+        donnees={filAriane([
+          { nom: "Accueil", chemin: "/" },
+          { nom: "Offres", chemin: "/#offres" },
+          { nom: offre.nom, chemin: offre.chemin },
+        ])}
+      />
       <section className="entete-page">
         <div className="wrap">
           <Revele as="p" className="label">
@@ -45,7 +57,7 @@ export function PageService({ offreId }) {
           <div className="fiche">
             <div className="corps">
               <Revele>
-                <h2 style={{ marginTop: 0 }}>Ce qui est compris</h2>
+                <h2 style={{ marginTop: 0 }}>Qu’est-ce qui est compris dans le prix ?</h2>
                 <ul className="puces">
                   {offre.inclus.map((point) => (
                     <li key={point}>{point}</li>
@@ -54,7 +66,7 @@ export function PageService({ offreId }) {
               </Revele>
 
               <Revele delai={60}>
-                <h2>Ce que ça change pour vous</h2>
+                <h2>Qu’est-ce que ça change pour vous ?</h2>
                 <ul className="puces">
                   {offre.faits.map((point) => (
                     <li key={point}>{point}</li>
@@ -63,7 +75,7 @@ export function PageService({ offreId }) {
               </Revele>
 
               <Revele delai={120}>
-                <h2>Comment ça se passe</h2>
+                <h2>Comment ça se passe ?</h2>
               </Revele>
               <Deroulement etapes={deroule} />
             </div>

@@ -77,6 +77,8 @@ export const detailsOffres = {
   vitrine: {
     id: "vitrine",
     nom: "Site vitrine",
+    chemin: "/services/site-vitrine/",
+    minPrice: 500,
     prix: "Dès 500 €",
     chapeau:
       "Un site clair, rapide, qui répond aux questions qu’on vous pose au téléphone : ce que vous faites, où, combien, et comment vous joindre.",
@@ -100,6 +102,8 @@ export const detailsOffres = {
   boutique: {
     id: "boutique",
     nom: "Boutique en ligne",
+    chemin: "/services/boutique-en-ligne/",
+    minPrice: 800,
     prix: "Dès 800 €",
     chapeau:
       "Vos produits en ligne, un panier, et des commandes qui arrivent sans que vous ayez à recopier quoi que ce soit.",
@@ -122,7 +126,11 @@ export const detailsOffres = {
   reservation: {
     id: "reservation",
     nom: "Site de réservation",
+    chemin: "/services/site-de-reservation/",
+    // Pas de prix : la prestation est sur devis, on n'invente rien.
     prix: "Sur devis",
+    description:
+      "Site de prise de rendez-vous en ligne relié à votre agenda : créneaux, emails de confirmation et de rappel, paiement possible. Prix sur devis après un appel de 30 minutes.",
     chapeau:
       "Vos créneaux en ligne, votre agenda à jour, et des rendez-vous qui se prennent sans que vous décrochiez le téléphone.",
     inclus: [

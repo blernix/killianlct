@@ -4,6 +4,11 @@ import { getAllArticleSlugs, getArticleBySlug } from "@/app/lib/articles";
 import { Revele } from "@/components/site/Revele";
 import { Bouton } from "@/components/site/Bouton";
 import { lienContact, site } from "@/content/site";
+import { JsonLd } from "@/components/site/JsonLd";
+import {
+  article as donneesArticle,
+  filAriane,
+} from "@/content/donnees-structurees";
 
 export function generateStaticParams() {
   return getAllArticleSlugs().map((slug) => ({ slug }));
@@ -41,6 +46,16 @@ export default async function Page({ params }) {
 
   return (
     <>
+      {/* BlogPosting : datePublished et dateModified = la date affichée sous le
+          titre. Pas de date inventée pour un contenu qui n'a pas bougé. */}
+      <JsonLd donnees={donneesArticle(article, `/blog/${slug}/`)} />
+      <JsonLd
+        donnees={filAriane([
+          { nom: "Accueil", chemin: "/" },
+          { nom: "Journal", chemin: "/blog/" },
+          { nom: article.title, chemin: `/blog/${slug}/` },
+        ])}
+      />
       <section className="entete-page">
         <div className="wrap">
           <Revele as="p" className="label">

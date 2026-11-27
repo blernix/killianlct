@@ -1,27 +1,90 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navigation, site, lienContact } from "@/content/site";
+import { site, lienContact } from "@/content/site";
 import { Bouton } from "./Bouton";
 
-// Navigation : barre fixe en haut, menu plein écran sur mobile.
-// Le menu est rendu dans le HTML (pas monté à la volée) : il reste accessible
-// sans JavaScript côté client, seul le déplacement est animé.
+// Sous-menu des offres, réutilisé par le bureau et par le menu mobile.
+const entreesOffres = [
+  {
+    href: "/services/site-vitrine",
+    libelle: "Site vitrine",
+    prix: "dès 500 €",
+  },
+  {
+    href: "/services/boutique-en-ligne",
+    libelle: "Boutique en ligne",
+    prix: "dès 800 €",
+  },
+  {
+    href: "/services/site-de-reservation",
+    libelle: "Site de réservation",
+    prix: "sur devis",
+  },
+];
+
 export function Nav() {
   const chemin = usePathname() || "/";
-  const [ouvert, setOuvert] = useState(false);
+  const [menuOuvert, setMenuOuvert] = useState(false);
+  const [offresOuvertes, setOffresOuvertes] = useState(false);
+  const zoneOffres = useRef(null);
+  const boutonOffres = useRef(null);
+  const idSousMenu = useId();
 
-  /* Fermer au clic sur un lien : le menu ne doit pas rester ouvert après la
-     navigation. Pas d'effet sur le chemin (un effet qui remet l'état à zéro
-     provoque un rendu en cascade, et React le signale à raison). */
-  const fermer = () => setOuvert(false);
+  const fermer = () => setMenuOuvert(false);
 
+  /* Sous-menu des offres : Échap et clic extérieur. Le survol est géré en CSS,
+     l'état React sert au focus clavier et au tactile. */
   useEffect(() => {
-    if (!ouvert) return;
+    if (!offresOuvertes) return;
+
     const surEchap = (evenement) => {
-      if (evenement.key === "Escape") setOuvert(false);
+      if (evenement.key === "Escape") {
+        setOffresOuvertes(false);
+        boutonOffres.current?.focus();
+      }
+    };
+    const surClicExterieur = (evenement) => {
+      if (zoneOffres.current && !zoneOffres.current.contains(evenement.target)) {
+        setOffresOuvertes(false);
+      }
+    };
+
+    document.addEventListener("keydown", surEchap);
+    document.addEventListener("pointerdown", surClicExterieur);
+    return () => {
+      document.removeEventListener("keydown", surEchap);
+      document.removeEventListener("pointerdown", surClicExterieur);
+    };
+  }, [offresOuvertes]);
+
+  /* Focus clavier : le sous-menu doit être ouvert quand le focus entre dans la
+     zone, et refermé quand il en sort — sans quoi `aria-expanded` mentirait
+     pendant la navigation au Tab. */
+  useEffect(() => {
+    const zone = zoneOffres.current;
+    if (!zone) return;
+
+    const surEntree = () => setOffresOuvertes(true);
+    const surSortie = (evenement) => {
+      if (!zone.contains(evenement.relatedTarget)) setOffresOuvertes(false);
+    };
+
+    zone.addEventListener("focusin", surEntree);
+    zone.addEventListener("focusout", surSortie);
+    return () => {
+      zone.removeEventListener("focusin", surEntree);
+      zone.removeEventListener("focusout", surSortie);
+    };
+  }, []);
+
+  /* Menu mobile : Échap, verrou de défilement. */
+  useEffect(() => {
+    if (!menuOuvert) return;
+    const surEchap = (evenement) => {
+      if (evenement.key === "Escape") setMenuOuvert(false);
     };
     document.addEventListener("keydown", surEchap);
     document.body.style.overflow = "hidden";
@@ -29,12 +92,14 @@ export function Nav() {
       document.removeEventListener("keydown", surEchap);
       document.body.style.overflow = "";
     };
-  }, [ouvert]);
+  }, [menuOuvert]);
 
   const actif = (href) =>
     href === "/"
       ? chemin === "/"
       : chemin === href || chemin.startsWith(`${href}/`);
+
+  const surUneOffre = chemin.startsWith("/services/");
 
   return (
     <>
@@ -48,15 +113,70 @@ export function Nav() {
           </Link>
 
           <nav className="nav-links" aria-label="Navigation principale">
-            {navigation.map((lien) => (
-              <Link
-                key={lien.href}
-                href={lien.href}
-                aria-current={actif(lien.href) ? "page" : undefined}
+            <Link
+              href="/realisations"
+              aria-current={actif("/realisations") ? "page" : undefined}
+            >
+              Réalisations
+            </Link>
+
+            <div
+              className="nav-deroulant"
+              ref={zoneOffres}
+              data-ouvert={offresOuvertes}
+            >
+              <button
+                type="button"
+                className="nav-deroulant-bouton"
+                ref={boutonOffres}
+                aria-expanded={offresOuvertes}
+                aria-haspopup="true"
+                aria-controls={idSousMenu}
+                aria-current={surUneOffre ? "page" : undefined}
+                onClick={() => setOffresOuvertes((ouvert) => !ouvert)}
               >
-                {lien.label}
-              </Link>
-            ))}
+                Offres
+                <svg
+                  className="nav-chevron"
+                  width="10"
+                  height="10"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  aria-hidden="true"
+                >
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+
+              <ul className="sous-menu" id={idSousMenu}>
+                {entreesOffres.map((entree) => (
+                  <li key={entree.href}>
+                    <Link
+                      href={entree.href}
+                      onClick={() => setOffresOuvertes(false)}
+                      aria-current={actif(entree.href) ? "page" : undefined}
+                    >
+                      <span>{entree.libelle}</span>
+                      <em>{entree.prix}</em>
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href="/#offres" onClick={() => setOffresOuvertes(false)}>
+                    <span>Comparer les offres</span>
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <Link href="/a-propos" aria-current={actif("/a-propos") ? "page" : undefined}>
+              À propos
+            </Link>
+            <Link href="/contact" aria-current={actif("/contact") ? "page" : undefined}>
+              Contact
+            </Link>
           </nav>
 
           <Bouton href={lienContact()} variante="solid">
@@ -67,16 +187,16 @@ export function Nav() {
             type="button"
             className="burger"
             aria-label="Ouvrir le menu"
-            aria-expanded={ouvert}
+            aria-expanded={menuOuvert}
             aria-controls="menu-mobile"
-            onClick={() => setOuvert(true)}
+            onClick={() => setMenuOuvert(true)}
           >
             <span aria-hidden="true" />
           </button>
         </div>
       </header>
 
-      <div className="menu" id="menu-mobile" data-ouvert={ouvert} aria-hidden={!ouvert}>
+      <div className="menu" id="menu-mobile" data-ouvert={menuOuvert} aria-hidden={!menuOuvert}>
         <div className="menu-top">
           <span className="brand">
             <span className="seal" aria-hidden="true">
@@ -88,7 +208,7 @@ export function Nav() {
             type="button"
             className="closer"
             aria-label="Fermer le menu"
-            onClick={() => setOuvert(false)}
+            onClick={() => setMenuOuvert(false)}
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18" />
@@ -97,11 +217,38 @@ export function Nav() {
         </div>
 
         <nav className="menu-links" aria-label="Navigation mobile">
-          {navigation.map((lien) => (
-            <Link key={lien.href} href={lien.href} onClick={fermer}>
-              {lien.label}
+          <Link href="/realisations" onClick={fermer}>
+            Réalisations
+          </Link>
+
+          {/* Les trois offres sont visibles directement, sans accordéon. */}
+          <div className="menu-bloc">
+            <Link href="/#offres" onClick={fermer} className="menu-bloc-titre">
+              Offres
             </Link>
-          ))}
+            <ul className="menu-sous">
+              {entreesOffres.map((entree) => (
+                <li key={entree.href}>
+                  <Link href={entree.href} onClick={fermer}>
+                    <span>{entree.libelle}</span>
+                    <em>{entree.prix}</em>
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/#offres" onClick={fermer}>
+                  <span>Comparer les offres</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <Link href="/a-propos" onClick={fermer}>
+            À propos
+          </Link>
+          <Link href="/contact" onClick={fermer}>
+            Contact
+          </Link>
           <Link href="/blog" onClick={fermer}>
             Journal
           </Link>

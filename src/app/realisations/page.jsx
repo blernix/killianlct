@@ -6,6 +6,8 @@ import { Section } from "@/components/site/Section";
 import { BlocRealisation } from "@/components/site/CarteRealisation";
 import { GrilleAvis } from "@/components/site/CarteAvis";
 import { Bouton } from "@/components/site/Bouton";
+import { JsonLd } from "@/components/site/JsonLd";
+import { filAriane } from "@/content/donnees-structurees";
 
 export const metadata = {
   title: "Réalisations",
@@ -17,6 +19,12 @@ export const metadata = {
 export default function Page() {
   return (
     <>
+      <JsonLd
+        donnees={filAriane([
+          { nom: "Accueil", chemin: "/" },
+          { nom: "Réalisations", chemin: "/realisations/" },
+        ])}
+      />
       <section className="entete-page">
         <div className="wrap">
           <Revele as="p" className="label">
