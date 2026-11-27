@@ -79,7 +79,7 @@ export default function Accueil() {
 
           <Revele as="ul" delai={300} className="proofs">
             <li>6 sites en ligne</li>
-            <li>Vitrine livrée en 3 semaines</li>
+            <li>Devis clair avant de commencer</li>
             <li>À partir de 500 €</li>
           </Revele>
 
@@ -164,6 +164,12 @@ export default function Accueil() {
               <dt>Appeler</dt>
               <dd>
                 <a href={site.telephoneHref}>{site.telephone}</a>
+              </dd>
+              <dt>WhatsApp</dt>
+              <dd>
+                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+                  {site.whatsappNumero}
+                </a>
               </dd>
             </dl>
           </Revele>

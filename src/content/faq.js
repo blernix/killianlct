@@ -1,7 +1,7 @@
 // Questions fréquentes. Les réponses reprennent la maquette validée et le brief :
 // prix des trois offres, abonnement 150 €/an, première année incluse.
-// Les délais (3 semaines / 6 à 10 semaines) sont ceux annoncés dans la maquette
-// validée ; ils sont signalés dans DOUTES.md comme à confirmer.
+// Aucune durée n'est annoncée : Killian ne veut plus de promesse de délai (décision
+// du 28/11). La réponse à « Combien de temps ? » renvoie au calendrier du projet.
 
 export const faq = [
   {
@@ -12,7 +12,7 @@ export const faq = [
   {
     question: "Combien de temps ?",
     reponse:
-      "Environ trois semaines pour une vitrine, six à dix semaines pour une boutique.",
+      "On cale une date de livraison ensemble au démarrage du projet : elle dépend de vos textes, de vos photos et de vos retours.",
   },
   {
     question: "Je pourrai modifier mon site moi-même ?",

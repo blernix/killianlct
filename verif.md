@@ -299,3 +299,156 @@ Pages d'offre : le premier `h2` devient « Qu'est-ce qui est compris dans le
 prix ? », suivi des puces réelles ; sur l'accueil, le `h2` des offres devient
 « Combien coûte un site ? » avec les trois prix en première phrase.
 
+---
+
+# Retouches contenu + bascule du formulaire sur Brevo (28/11)
+
+## 13. Formulaire : EmailJS → POST /api/contact
+
+Requête réellement partie, relevée dans le navigateur (wrapper sur `fetch`) :
+
+```json
+{"nom":"Robot Test","email":"robot@example.com","entreprise":"",
+ "message":"Message de controle automatise, ne pas envoyer.",
+ "consentement":true,"site_web":"http://spam.example","elapsed":4367}
+```
+
+→ `POST /api/contact` en **URL relative**, réponse **202** (piège rempli) traitée
+comme un succès : aucun email envoyé, formulaire remplacé par la confirmation.
+`site_web` est vide pour un humain ; il part quand même dans le corps pour que
+l'API puisse trancher (202 sans envoi) — un champ piège qui ne serait pas transmis
+ne piègerait rien.
+
+Les quatre états, mesurés sur le site en ligne :
+
+| Situation | Ce qui est affiché | Vérifié |
+|---|---|---|
+| Envoi vide | 4 messages sous les champs, `aria-invalid` sur `nom,email,message,consentement`, **focus sur `#nom`** | capture |
+| `400` du serveur (message de 4 200 caractères) | « Décrivez votre besoin en quelques mots (10 à 4000 caractères). » sous `#message`, focus sur `#message`, bouton réactivé, **saisie conservée** (nom et 4 200 caractères toujours là) | relevé DOM |
+| `202` (piège) | « Message envoyé. Je réponds moi-même, du lundi au vendredi… », formulaire remis à zéro | capture |
+| Panne réseau (`fetch` rejeté) | « La connexion a été interrompue. Votre message est toujours là… » + repli **Email / WhatsApp 06 41 97 03 83 / Appel +590 691 24 48 57**, bouton réactivé, saisie intacte | capture |
+
+Non testé en direct : `429` (le déclencher consommerait 5 envois sur 10 minutes
+pour l'IP réelle) et `201` (enverrait un vrai email — pas de GO). Les deux
+branches sont écrites et lisibles dans `ContactForm.jsx` (`reponse.status === 429`
+→ message dédié, `201 || 202` → succès).
+
+`AbortController` avec 12 s : à l'expiration, `AbortError` → « L'envoi a pris trop
+de temps… » et la saisie reste.
+
+## 14. Suppression d'EmailJS
+
+```
+package.json            @emailjs/browser retiré (npm uninstall), package-lock à jour
+src/…/ContactForm.jsx   import et appel emailjs.send supprimés
+.env / .env.example     NEXT_PUBLIC_EMAILJS_* supprimées (0 occurrence dans les deux)
+```
+
+Recherche d'autres formulaires : `grep -rn "<form"` → **un seul** formulaire dans
+tout le site (`ContactForm.jsx`, monté sur `/contact`). Aucun autre n'utilisait
+EmailJS.
+
+## 15. Garde-fou du build réécrit — et testé dans les deux sens
+
+`scripts/verifie-build.mjs` n'exige plus de clés : il **refuse** désormais la
+présence d'un secret dans `out/` et vérifie que l'URL de l'API y est.
+
+```
+$ npm run build   (extrait)
+✓ Aucun secret dans out/ (136 fichiers, 2052 ko) — POST /api/contact présent,
+  aucune clé Brevo, aucune trace EmailJS.
+```
+
+Contrôles indépendants sur le dossier exporté :
+
+```
+$ grep -rl "xkeysib\|@emailjs\|emailjs\|NEXT_PUBLIC_" out/     → aucun fichier
+$ grep -rl "3 semaines\|trois semaines\|six à dix\|sous 48 h" out/ → aucun fichier
+```
+
+Le garde-fou est armé : la liste `INTERDITS` couvre `xkeysib-`, `BREVO_API_KEY`,
+`NEXT_PUBLIC_`, `@emailjs/browser` et `emailjs.send` ; les motifs sont coupés dans
+le script pour ne pas se déclencher eux-mêmes. `429`/`502` inchangés côté API.
+
+## 16. Délais retirés (aucun chiffre de remplacement)
+
+| Fichier | Avant | Après |
+|---|---|---|
+| `src/app/page.js` (héros) | « Vitrine livrée en 3 semaines » | « Devis clair avant de commencer » |
+| `src/content/offres.js` (vitrine) | « Trois semaines à partir du moment où j'ai vos textes… » | « On cale une date de livraison ensemble au démarrage du projet. » |
+| `src/content/offres.js` (boutique) | « Six à dix semaines selon le catalogue et le paiement. » | idem |
+| `src/content/faq.js` | « Environ trois semaines pour une vitrine, six à dix semaines… » | « On cale une date de livraison ensemble au démarrage du projet : elle dépend de vos textes, de vos photos et de vos retours. » |
+| `src/content/etapes.js` (×2) | « Devis clair sous 48 h » | « Devis clair » |
+| article `methode-travail…` | « Un devis clair sous 48 h » | « Un devis clair » |
+| article `site-vitrine-2026…` | « Le délai typique est de trois semaines… » | « La date de livraison se cale ensemble au démarrage… » |
+| `src/app/contact/page.jsx` | « Prix de départ, délais et ce qui est compris » | « Prix de départ et ce qui est compris » |
+
+Aucune durée de livraison ne subsiste : `grep -rn "semaines\|48 h" src/` ne rend
+plus que « deux semaines plus tard » dans un article, qui raconte un client qui
+cherche un nom, pas une promesse.
+
+## 17. Coordonnées : WhatsApp ≠ appel
+
+```js
+whatsappNumero: "06 41 97 03 83",   whatsapp: "https://wa.me/33641970383"
+telephone: "+590 691 24 48 57",     telephoneHref: "tel:+590691244857"
+```
+
+- `/contact`, carte « Plus direct » : **Appel — +590 691 24 48 57** puis
+  **WhatsApp — 06 41 97 03 83** (capture).
+- Pied de page : `Appel — …`, `WhatsApp — …`, email, Guadeloupe.
+- Menu mobile, carte de visite de l'accueil, `/a-propos` : les deux lignes.
+- Partout où le site disait « Appeler le … », c'est le numéro guadeloupéen.
+- `/mentions-legales` : « Téléphone (appels) » + « WhatsApp », plus de lien `tel:`
+  sur le 06.
+
+Vérifié dans `out/contact/index.html` : `tel:+590691244857` présent, `wa.me/33641970383`
+présent, **aucun** `tel:+3364…` (le 06 n'est jamais un lien d'appel).
+
+## 18. Mentions légales et confidentialité
+
+- Adresse : « Adresse d'enregistrement : Cesson, France (l'activité est exercée
+  depuis la Guadeloupe) » — le positionnement commercial reste la Guadeloupe.
+- Brevo remplace EmailJS partout : Sendinblue SAS, 106 boulevard Haussmann, 75008
+  Paris, hébergement UE. Section « Sous-traitants » ajoutée (Hostinger, Brevo,
+  Umami).
+- Formulaire : données traitées, finalité, **base légale = consentement (art.
+  6.1.a RGPD)**, conservation (échange puis 3 ans), destinataires, **aucun
+  transfert hors UE**, droits et CNIL déjà présents.
+- Session replay : plus aucune mention (`grep "replay"` → 0 dans `out/`).
+- `Person` (JSON-LD) : `addressLocality: "Cesson"`, téléphone = +590 691 24 48 57,
+  `areaServed` Guadeloupe + France. Toujours un seul `Person` (35 blocs vérifiés).
+
+## 19. Build, lint, routes
+
+```
+eslint .        → 0 erreur, 0 avertissement
+npm run build   → 17 pages, 13 routes, export statique
+verifie-jsonld  → 35 blocs, 1 Person, tous parsables
+```
+
+```
+/                         200      /services/site-vitrine/   200
+/contact/                 200      /realisations/            200
+/mentions-legales/        200      /blog/                    200
+/confidentialite/         200
+```
+
+`GET /api/contact` → `200` (l'API de l'orchestrateur répond toujours).
+
+## 20. Écarts signalés
+
+- **`?sujet=`** : les liens d'offres passent `?sujet=…` à `/contact`. L'API ne
+  prend pas de champ sujet, donc il ne part plus dans la requête ; il ne sert
+  plus qu'au sujet du message de repli si l'envoi échoue. Si tu veux qu'il
+  apparaisse dans l'email, il faut ajouter un champ à `api/contact.js` (ton
+  périmètre, je n'y ai pas touché).
+- **`entreprise`** : le serveur refuse au-delà de 80 caractères, le front ne le
+  contrôlait pas → un `400` serait tombé sans message visible. Ajout de
+  `maxLength={80}` et de l'affichage de l'erreur du champ.
+- **Captures** : les animations d'apparition ne se déclenchent pas dans le
+  navigateur automatisé (page non peinte en arrière-plan) ; pour les captures
+  ci-dessus j'ai forcé l'état révélé dans la page. Le rendu réel a été vérifié
+  séparément, sans ce forçage.
+
+

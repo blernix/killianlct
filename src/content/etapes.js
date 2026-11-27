@@ -31,7 +31,7 @@ export const etapes = [
   },
   {
     numero: "02",
-    titre: "Devis clair sous 48 h",
+    titre: "Devis clair",
     texte: "Périmètre, délai, prix. Sans surprise.",
   },
   {
@@ -55,7 +55,7 @@ export const etapesReservation = [
   },
   {
     numero: "02",
-    titre: "Devis clair sous 48 h",
+    titre: "Devis clair",
     texte: "Périmètre, délai, prix. Le devis précise ce qui est compris.",
   },
   {

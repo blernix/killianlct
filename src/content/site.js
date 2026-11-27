@@ -8,10 +8,15 @@ export const site = {
   lieu: "Guadeloupe",
   zone: "Guadeloupe et à distance, partout en France",
   email: "killian.lecrut@gmail.com",
-  telephone: "06 41 97 03 83",
-  telephoneHref: "tel:+33641970383",
-  // Même numéro que ci-dessus : aucun second numéro n'existe.
+  // Deux numéros, deux usages : WhatsApp pour écrire, le fixe guadeloupéen pour
+  // appeler. Ne pas les confondre à l'affichage.
+  whatsappNumero: "06 41 97 03 83",
   whatsapp: "https://wa.me/33641970383",
+  telephone: "+590 691 24 48 57",
+  telephoneHref: "tel:+590691244857",
+  // Adresse d'enregistrement de la société (mentions légales). Le
+  // positionnement commercial reste la Guadeloupe.
+  adresseLegale: "Cesson, France",
   linkedin: "https://www.linkedin.com/in/killian-lecrut-a80336176/",
   malt: "https://www.malt.fr/profile/killianlecrut",
   tiBoutik: "https://ti-boutik.fr",

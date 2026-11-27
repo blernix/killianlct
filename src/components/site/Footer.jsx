@@ -17,9 +17,9 @@ export function Footer() {
           </div>
           <div className="foot-contact">
             <a href={`mailto:${site.email}`}>{site.email}</a>
-            <a href={site.telephoneHref}>{site.telephone}</a>
+            <a href={site.telephoneHref}>Appel — {site.telephone}</a>
             <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
-              WhatsApp
+              WhatsApp — {site.whatsappNumero}
             </a>
             <span className="lieu">{site.lieu}</span>
           </div>

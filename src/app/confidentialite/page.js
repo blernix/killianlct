@@ -7,7 +7,7 @@ import { filAriane } from "@/content/donnees-structurees";
 export const metadata = {
   title: "Politique de confidentialité",
   description:
-    "Quelles données ce site collecte, pourquoi, combien de temps, et comment faire valoir vos droits : mesure d’audience sans cookie, formulaire de contact, EmailJS.",
+    "Quelles données ce site collecte, pourquoi, combien de temps, et comment faire valoir vos droits : mesure d’audience sans cookie, formulaire de contact transmis par Brevo.",
   alternates: { canonical: "/confidentialite/" },
 };
 
@@ -47,20 +47,32 @@ export default function Page() {
           <h2>Le formulaire de contact</h2>
           <p>
             Les champs nom, email, activité et message servent uniquement à
-            répondre à votre demande. Ils me sont envoyés par email via le
-            service <strong>EmailJS</strong> (EmailJS SAS, société européenne),
-            qui les transmet au service de messagerie qui reçoit mon courrier.
-            Aucune inscription à une liste, aucune revente, aucun profilage.
+            répondre à votre demande. Ils sont transmis à mon serveur, qui
+            m’envoie un email par l’intermédiaire de <strong>Brevo</strong>
+            (Sendinblue SAS, 106 boulevard Haussmann, 75008 Paris, France —
+            hébergement dans l’Union européenne). Brevo achemine le message et
+            n’en fait rien d’autre. Aucune inscription à une liste, aucune
+            revente, aucun profilage, aucune publicité.
           </p>
           <ul>
             <li>Données traitées : nom, email, activité (facultatif), message</li>
             <li>Finalité : répondre à votre demande</li>
-            <li>Base légale : votre consentement, donné par la case à cocher</li>
+            <li>
+              Base légale : votre consentement, donné par la case à cocher avant
+              l’envoi (article 6.1.a du RGPD)
+            </li>
             <li>
               Conservation : le temps de l’échange, puis trois ans après le
               dernier contact, afin de retrouver l’historique d’un projet
             </li>
-            <li>Destinataires : Killian Lecrut, et EmailJS pour l’acheminement</li>
+            <li>
+              Destinataires : Killian Lecrut, et Brevo pour l’acheminement du
+              courriel
+            </li>
+            <li>
+              Transfert hors Union européenne : aucun. Le serveur et Brevo sont
+              en Europe.
+            </li>
           </ul>
           <p>
             Vous pouvez demander la suppression de votre message et de vos
@@ -81,9 +93,8 @@ export default function Page() {
               avec un autre site.
             </li>
             <li>
-              Aucun enregistrement de session n’est effectué : le session replay
-              d’Umami n’est pas activé, précisément parce qu’il demanderait un
-              consentement.
+              Seuls des compteurs agrégés sont conservés : page vue, provenance,
+              pays, type d’appareil. Rien qui permette de vous identifier.
             </li>
           </ul>
           <p>

@@ -15,7 +15,7 @@ readingTime: "4 min"
 
 **1. Un appel de trente minutes.** Gratuit, sans engagement. On cadre ce dont vous avez besoin : ce que vous faites, ce qui vous manque, ce que le site doit provoquer. À la fin de l'appel, je sais si je suis la bonne personne — et je le dis quand je ne le suis pas.
 
-**2. Un devis clair sous 48 h.** Périmètre, délai, prix. Pas de fourchette floue, pas de « à partir de » sans limite : si quelque chose n'est pas dans le devis, ce n'est pas dans le prix.
+**2. Un devis clair.** Périmètre, délai, prix. Pas de fourchette floue, pas de « à partir de » sans limite : si quelque chose n'est pas dans le devis, ce n'est pas dans le prix.
 
 **3. Le développement, en lien direct.** Vous suivez l'avancement sur une adresse de préproduction que vous pouvez ouvrir à tout moment. Vous commentez, je corrige. Pas de réunion hebdomadaire, pas d'intermédiaire qui traduit vos remarques.
 

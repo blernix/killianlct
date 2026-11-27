@@ -91,7 +91,7 @@ export const detailsOffres = {
       "La première année d’hébergement",
     ],
     delai:
-      "Trois semaines à partir du moment où j’ai vos textes et vos photos.",
+      "On cale une date de livraison ensemble au démarrage du projet.",
     exemples: ["Univers Clean", "Cabinet Mérieux", "Lea Sgiaravello"],
     faits: [
       "Un seul interlocuteur, du premier appel à la mise en ligne",
@@ -115,7 +115,7 @@ export const detailsOffres = {
       "Retrait sur place ou livraison",
       "Espace commerçant pour ouvrir et fermer les produits",
     ],
-    delai: "Six à dix semaines selon le catalogue et le paiement.",
+    delai: "On cale une date de livraison ensemble au démarrage du projet.",
     exemples: ["Mimosa", "Ti-Boutik"],
     faits: [
       "Vous gardez la main sur vos prix et vos disponibilités",

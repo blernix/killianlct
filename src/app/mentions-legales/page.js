@@ -45,12 +45,22 @@ export default function Page() {
             <li>SIRET : 922 893 169 00016</li>
             <li>N° TVA : FR80922893169</li>
             <li>Code APE : 62.01Z — programmation informatique</li>
-            <li>Adresse : Cesson, France</li>
+            <li>
+              Adresse d’enregistrement : Cesson, France (l’activité est exercée
+              depuis la Guadeloupe)
+            </li>
             <li>
               Email : <a href={`mailto:${site.email}`}>{site.email}</a>
             </li>
             <li>
-              Téléphone : <a href={site.telephoneHref}>{site.telephone}</a>
+              Téléphone (appels) :{" "}
+              <a href={site.telephoneHref}>{site.telephone}</a>
+            </li>
+            <li>
+              WhatsApp :{" "}
+              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+                {site.whatsappNumero}
+              </a>
             </li>
           </ul>
 
@@ -97,6 +107,22 @@ export default function Page() {
             Le traitement des données est décrit dans la{" "}
             <a href="/confidentialite">politique de confidentialité</a>.
           </p>
+
+          <h2>Sous-traitants</h2>
+          <ul>
+            <li>
+              <strong>Hostinger International Ltd.</strong> — hébergement du site
+              et du serveur, données dans l’Union européenne.
+            </li>
+            <li>
+              <strong>Brevo (Sendinblue SAS)</strong> — acheminement des emails
+              du formulaire de contact, hébergement dans l’Union européenne.
+            </li>
+            <li>
+              <strong>Umami</strong> — mesure d’audience auto-hébergée sur mon
+              serveur, sans cookie.
+            </li>
+          </ul>
 
           <p className="maj">Dernière mise à jour : novembre 2026.</p>
         </div>

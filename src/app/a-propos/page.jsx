@@ -58,7 +58,11 @@ export default function Page() {
               </dd>
               <dt>Appeler</dt>
               <dd>
-                <a href={site.telephoneHref}>{site.telephone}</a>
+                <a href={site.telephoneHref}>Appel — {site.telephone}</a>
+                <br />
+                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+                  WhatsApp — {site.whatsappNumero}
+                </a>
               </dd>
             </dl>
           </Revele>

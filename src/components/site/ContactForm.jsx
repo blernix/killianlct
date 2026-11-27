@@ -1,30 +1,43 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
 import { site } from "@/content/site";
 
 /* Formulaire de contact.
  *
- * EmailJS côté navigateur (export statique : aucune route serveur).
- * Service, template et noms de variables sont INCHANGÉS par rapport à la version
- * précédente : name, email, subject, message, company, budget, selectedOffer.
- * Les clés viennent de .env.local (NEXT_PUBLIC_EMAILJS_*), jamais du code.
+ * Envoi vers l'API du site : POST /api/contact (Brevo côté serveur). Aucune clé
+ * dans le front, aucune variable NEXT_PUBLIC_* : le navigateur ne connaît que
+ * l'URL relative. Le site reste un export statique.
  *
- * Améliorations : validation par champ, aria-invalid/aria-describedby, quatre
- * états (idle / envoi / succès / erreur), saisie conservée en cas d'erreur,
- * repli mailto visible, anti-spam sans captcha (champ piège + délai minimal),
- * consentement explicite.
+ * Codes de l'API (api/README.md) :
+ *   201 envoyé · 202 accepté sans envoi (piège ou délai trop court)
+ *   400 validation, `fields` par champ · 413 trop gros · 429 trop de messages
+ *   502 Brevo en échec
+ *
+ * États : idle / envoi / succes / erreur. En cas d'échec la saisie reste dans
+ * les champs et le repli (email + WhatsApp + appel) est affiché.
  */
 
-const DELAI_MINIMAL_MS = 2500;
+const DELAI_TIMEOUT_MS = 12000;
 
 const CHAMPS_VIDES = {
   nom: "",
   email: "",
   entreprise: "",
-  sujet: "",
   message: "",
+};
+
+/* Messages du serveur, traduits pour un visiteur. Les erreurs par champ
+   arrivent dans `fields` et s'affichent sous le champ concerné. */
+const MESSAGES = {
+  trop: `Trop de messages envoyés. Réessayez dans quelques minutes ou écrivez directement à ${site.email}`,
+  gros: "Votre message est trop long. Raccourcissez-le ou écrivez-moi par email.",
+  serveur:
+    "Le service d’envoi ne répond pas pour le moment. Votre message est toujours là : réessayez, ou écrivez-moi directement.",
+  reseau:
+    "La connexion a été interrompue. Votre message est toujours là : réessayez, ou écrivez-moi directement.",
+  lente:
+    "L’envoi a pris trop de temps et a été interrompu. Votre message est toujours là : réessayez, ou écrivez-moi directement.",
 };
 
 function valider(champs, consentement) {
@@ -64,15 +77,16 @@ export function ContactForm() {
   const [erreurs, setErreurs] = useState({});
   const [touches, setTouches] = useState({});
   const [etat, setEtat] = useState("idle"); // idle | envoi | succes | erreur
-  const [erreurGlobale, setErreurGlobale] = useState("");
-  const [sujet, setSujet] = useState("");
+  const [messageEchec, setMessageEchec] = useState("");
   const debut = useRef(0);
   const piege = useRef(null);
-  const premierChamp = useRef(null);
+  const [sujet, setSujet] = useState("");
 
   /* Le sujet peut arriver par l'URL (?sujet=…), posé par les liens des offres.
      Lu après le montage : l'export statique n'a pas de serveur pour le faire, et
-     l'état ne peut pas dépendre de window au premier rendu (hydratation). */
+     l'état ne peut pas dépendre de window au premier rendu (hydratation).
+     Il ne part pas dans la requête (l'API n'a pas de champ sujet) : il sert de
+     sujet au message de repli si l'envoi échoue. */
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const sujetUrl = params.get("sujet");
@@ -95,6 +109,18 @@ export function ContactForm() {
 
   const sortir = (nom) => () => setTouches((actuel) => ({ ...actuel, [nom]: true }));
 
+  /* Le focus ne peut pas etre pose dans le gestionnaire de submit : React n'a
+     pas encore peint les messages d'erreur a cet instant. On leve un drapeau,
+     et l'effet ci-dessous vise le premier champ fautif une fois le rendu fait. */
+  const aFocaliser = useRef(false);
+
+  useEffect(() => {
+    if (!aFocaliser.current) return;
+    aFocaliser.current = false;
+    const premier = document.querySelector('#contact [aria-invalid="true"]');
+    if (premier) premier.focus();
+  }, [erreurs, etat]);
+
   const envoyer = async (evenement) => {
     evenement.preventDefault();
     if (etat === "envoi") return;
@@ -102,48 +128,84 @@ export function ContactForm() {
     const erreursTrouvees = valider(champs, consentement);
     setErreurs(erreursTrouvees);
     setTouches({ nom: true, email: true, message: true, consentement: true });
-    setErreurGlobale("");
+    setMessageEchec("");
 
     if (Object.keys(erreursTrouvees).length > 0) {
-      const premier = document.querySelector('[aria-invalid="true"]');
-      if (premier) premier.focus();
-      return;
-    }
-
-    /* Anti-spam sans captcha : un champ piège qu'aucun humain ne voit, et un
-       délai minimal entre l'arrivée sur la page et l'envoi. */
-    const tropRapide = Date.now() - debut.current < DELAI_MINIMAL_MS;
-    if (piege.current?.value || tropRapide) {
-      setEtat("erreur");
-      setErreurGlobale(
-        "L’envoi n’a pas abouti. Réessayez dans un instant, ou écrivez-moi directement."
-      );
+      setEtat("idle");
+      aFocaliser.current = true;
       return;
     }
 
     setEtat("envoi");
+    const controleur = new AbortController();
+    const minuterie = setTimeout(() => controleur.abort(), DELAI_TIMEOUT_MS);
+
     try {
-      await emailjs.send(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
-        {
-          name: champs.nom.trim(),
+      const reponse = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        signal: controleur.signal,
+        body: JSON.stringify({
+          nom: champs.nom.trim(),
           email: champs.email.trim(),
-          company: champs.entreprise.trim() || "Non spécifié",
-          subject: sujet || "Contact depuis killian-lecrut.com",
+          entreprise: champs.entreprise.trim(),
           message: champs.message.trim(),
-          budget: "Non spécifié",
-          selectedOffer: "Non spécifié",
-        },
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
-      );
-      setEtat("succes");
-    } catch {
-      /* La saisie reste dans le formulaire : rien n'est effacé. */
+          consentement,
+          /* Champ piège : vide pour un humain (il est hors écran et hors Tab).
+             Rempli par un robot, il part quand même et l'API répond 202 sans
+             rien envoyer. */
+          site_web: piege.current ? piege.current.value : "",
+          elapsed: Date.now() - debut.current,
+        }),
+      });
+
+      /* 201 = envoyé. 202 = accepté sans envoi (piège, ou message arrivé trop
+         vite pour un humain) : même retour au visiteur, rien à lui expliquer. */
+      if (reponse.status === 201 || reponse.status === 202) {
+        setChamps(CHAMPS_VIDES);
+        setConsentement(false);
+        setErreurs({});
+        setTouches({});
+        setEtat("succes");
+        return;
+      }
+
+      if (reponse.status === 400) {
+        const donnees = await reponse.json().catch(() => null);
+        const parChamp = donnees && donnees.fields ? donnees.fields : {};
+        setErreurs(parChamp);
+        setTouches({
+          nom: true,
+          email: true,
+          entreprise: true,
+          message: true,
+          consentement: true,
+        });
+        setEtat("idle");
+        aFocaliser.current = true;
+        return;
+      }
+
+      if (reponse.status === 429) {
+        setMessageEchec(MESSAGES.trop);
+        setEtat("erreur");
+        return;
+      }
+
+      if (reponse.status === 413) {
+        setMessageEchec(MESSAGES.gros);
+        setEtat("erreur");
+        return;
+      }
+
+      setMessageEchec(MESSAGES.serveur);
       setEtat("erreur");
-      setErreurGlobale(
-        "L’envoi n’a pas abouti. Votre message est toujours là : réessayez, ou écrivez-moi directement."
-      );
+    } catch (erreur) {
+      const interrompu = erreur && erreur.name === "AbortError";
+      setMessageEchec(interrompu ? MESSAGES.lente : MESSAGES.reseau);
+      setEtat("erreur");
+    } finally {
+      clearTimeout(minuterie);
     }
   };
 
@@ -152,8 +214,12 @@ export function ContactForm() {
       <div className="retour retour--succes" role="status">
         <div>
           <strong>Message envoyé.</strong>
-          Je réponds moi-même, du lundi au vendredi. Si c’est urgent, vous pouvez
-          aussi m’appeler au {site.telephone}.
+          Je réponds moi-même, du lundi au vendredi. Si c’est plus simple pour
+          vous, écrivez-moi sur{" "}
+          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+            WhatsApp
+          </a>{" "}
+          ou appelez le <a href={site.telephoneHref}>{site.telephone}</a>.
         </div>
       </div>
     );
@@ -162,17 +228,26 @@ export function ContactForm() {
   const champErreur = (nom) => touches[nom] && erreurs[nom];
 
   return (
-    <form className="formulaire" onSubmit={envoyer} noValidate>
-      {etat === "erreur" && erreurGlobale && (
+    <form id="contact" className="formulaire" onSubmit={envoyer} noValidate>
+      {etat === "erreur" && messageEchec && (
         <div className="retour retour--erreur" role="alert">
           <div>
             <strong>L’envoi n’a pas abouti.</strong>
-            {erreurGlobale.replace("L’envoi n’a pas abouti. ", "")}{" "}
-            <a href={`mailto:${site.email}?subject=${encodeURIComponent(sujet || "Mon site — prise de contact")}`}>
+            {messageEchec}{" "}
+            <br />
+            Email :{" "}
+            <a
+              href={`mailto:${site.email}?subject=${encodeURIComponent(sujet || "Mon site — prise de contact")}`}
+            >
               {site.email}
             </a>
             <br />
-            Ou par téléphone : <a href={site.telephoneHref}>{site.telephone}</a>.
+            WhatsApp :{" "}
+            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+              {site.whatsappNumero}
+            </a>{" "}
+            — Appel :{" "}
+            <a href={site.telephoneHref}>{site.telephone}</a>
           </div>
         </div>
       )}
@@ -184,7 +259,6 @@ export function ContactForm() {
         <input
           id="nom"
           name="nom"
-          ref={premierChamp}
           type="text"
           autoComplete="name"
           value={champs.nom}
@@ -236,9 +310,19 @@ export function ContactForm() {
           name="entreprise"
           type="text"
           autoComplete="organization"
+          maxLength={80}
           value={champs.entreprise}
           onChange={modifier("entreprise")}
+          aria-invalid={champErreur("entreprise") ? "true" : undefined}
+          aria-describedby={
+            champErreur("entreprise") ? "erreur-entreprise" : undefined
+          }
         />
+        {champErreur("entreprise") && (
+          <p className="erreur" id="erreur-entreprise">
+            {erreurs.entreprise}
+          </p>
+        )}
       </div>
 
       <div className="champ">
@@ -263,7 +347,8 @@ export function ContactForm() {
         )}
       </div>
 
-      {/* champ piège : invisible pour les humains, ignoré au clavier */}
+      {/* Champ piège : hors écran, hors Tab, masqué aux lecteurs d'écran.
+          Un humain ne le voit ni ne le remplit ; un robot le remplit. */}
       <div className="piege" aria-hidden="true">
         <label htmlFor="site_web">Ne remplissez pas ce champ</label>
         <input
@@ -291,7 +376,9 @@ export function ContactForm() {
             });
           }}
           aria-invalid={champErreur("consentement") ? "true" : undefined}
-          aria-describedby={champErreur("consentement") ? "erreur-consentement" : undefined}
+          aria-describedby={
+            champErreur("consentement") ? "erreur-consentement" : undefined
+          }
           required
         />
         <label htmlFor="consentement">
@@ -311,12 +398,16 @@ export function ContactForm() {
         disabled={etat === "envoi"}
         aria-busy={etat === "envoi"}
       >
-        {etat === "envoi" ? "Envoi en cours…" : "Envoyer le message"}
+        {etat === "envoi" ? "Envoi…" : "Envoyer le message"}
       </button>
 
       <p className="aide">
-        Pas envie d’un formulaire ? Écrivez-moi directement à{" "}
-        <a href={`mailto:${site.email}`}>{site.email}</a>.
+        Pas envie d’un formulaire ? Écrivez-moi à{" "}
+        <a href={`mailto:${site.email}`}>{site.email}</a> ou sur{" "}
+        <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+          WhatsApp
+        </a>
+        .
       </p>
     </form>
   );

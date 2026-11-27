@@ -18,10 +18,12 @@ export const personne = {
   description: site.description,
   url: BASE,
   email: site.email,
-  telephone: "+33641970383",
+  telephone: "+590 691 24 48 57",
+  // Siège de l'entreprise (Cesson) ; la zone d'activité est la Guadeloupe et la
+  // France, déclarée séparément dans areaServed.
   address: {
     "@type": "PostalAddress",
-    addressRegion: "Guadeloupe",
+    addressLocality: "Cesson",
     addressCountry: "FR",
   },
   areaServed: [
