@@ -14,4 +14,4 @@ Codes de réponse : `201` envoyé · `202` accepté sans envoi (piège ou délai
 `502` Brevo en échec.
 
 Installation : `deploy/api-email.service` → `/etc/systemd/system/`, code → `/opt/api-email/`,
-puis `systemctl daemon-reload && systemctl enable --now refonte-api`.
+puis `systemctl daemon-reload && systemctl enable --now api-email`.

@@ -2,7 +2,7 @@
 // API de contact de killian-lecrut.com — envoi transactionnel via Brevo.
 // Volontairement sans dépendance : node:http + fetch (Node >= 22).
 // La clé Brevo et les adresses viennent de l'environnement
-// (/etc/refonte-api/brevo.env, chargé par systemd) : jamais dans le dépôt.
+// (/etc/api-email/brevo.env, chargé par systemd) : jamais dans le dépôt.
 
 'use strict';
 
