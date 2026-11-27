@@ -20,7 +20,7 @@ const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 5;
 const MIN_ELAPSED_MS = 3000;
 
-if (!BREVO_KEY || !TO || !FROM_EMAIL) {
+if (require.main === module && (!BREVO_KEY || !TO || !FROM_EMAIL)) {
   console.error('Configuration incomplete : BREVO_API_KEY, CONTACT_TO, CONTACT_FROM_EMAIL requis.');
   process.exit(1);
 }
@@ -83,22 +83,82 @@ function emailContent(d) {
     ['Nom', d.nom],
     ['Email', d.email],
     ['Entreprise', d.entreprise || '—'],
-    ['Message', d.message],
   ];
-  const html = `<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:15px;line-height:1.55;color:#291C0E">
-  <h2 style="margin:0 0 16px;font-size:18px">Nouveau message depuis killian-lecrut.com</h2>
-  <table cellpadding="0" cellspacing="0" style="border-collapse:collapse">
-  ${rows
-    .map(
-      ([k, v]) =>
-        `<tr><td style="padding:6px 18px 6px 0;vertical-align:top;color:#6E473B">${esc(k)}</td><td style="padding:6px 0;white-space:pre-wrap">${esc(v)}</td></tr>`
-    )
-    .join('\n')}
-  </table>
-  <p style="margin:18px 0 0;font-size:12px;color:#8A7361">Répondre à ce message écrit directement au visiteur.</p>
-</div>`;
-  const text = rows.map(([k, v]) => `${k} : ${v}`).join('\n');
-  return { html, text };
+  const replyHref =
+    'mailto:' + d.email + '?subject=' + encodeURIComponent('Re: votre message sur killian-lecrut.com');
+  const teaser = d.message.length > 120 ? d.message.slice(0, 120) + '…' : d.message;
+
+  const html = [
+    '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width,initial-scale=1">',
+    '<meta name="color-scheme" content="light only">',
+    '<title>Nouveau message</title></head>',
+    '<body style="margin:0;padding:0;background:#EFE3D2;">',
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EFE3D2;padding:28px 12px;">',
+    '<tr><td align="center">',
+    '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:100%;background:#FBF5EA;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(41,28,14,.9);">',
+
+    // en-tête
+    '<tr><td style="padding:26px 32px 18px;border-bottom:1px solid #E3D5C1;">',
+    '<div style="font-family:Georgia,\'Times New Roman\',serif;font-size:21px;color:#291C0E;">Killian <em>Lecrut</em></div>',
+    '<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8A7361;margin-top:6px;">Développeur web indépendant · Guadeloupe</div>',
+    '</td></tr>',
+
+    // bandeau
+    '<tr><td style="padding:22px 32px 0;">',
+    '<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6E473B;">Nouveau message depuis le site</div>',
+    '<div style="font-family:Georgia,\'Times New Roman\',serif;font-size:25px;line-height:1.25;color:#291C0E;margin:8px 0 0;">' +
+      esc(d.nom) +
+      '</div>',
+    '<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#6A5340;margin-top:4px;">' +
+      '<a href="mailto:' + esc(d.email) + '" style="color:#6E473B;text-decoration:none;">' + esc(d.email) + '</a>' +
+      (d.entreprise ? ' · ' + esc(d.entreprise) : '') +
+      '</div>',
+    '</td></tr>',
+
+    // message
+    '<tr><td style="padding:20px 32px 0;">',
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;border-radius:14px;border:1px solid #E7DACA;">',
+    '<tr><td style="padding:18px 20px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#291C0E;white-space:pre-wrap;">' +
+      esc(d.message) +
+      '</td></tr></table>',
+    '</td></tr>',
+
+    // bouton
+    '<tr><td style="padding:24px 32px 0;">',
+    '<table role="presentation" cellpadding="0" cellspacing="0"><tr>',
+    '<td style="background:#6E473B;border-radius:999px;">',
+    '<a href="' + replyHref + '" style="display:inline-block;padding:13px 24px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#FBF5EA;text-decoration:none;">Répondre à ' + esc(d.nom.split(' ')[0]) + '</a>',
+    '</td></tr></table>',
+    '<div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#8A7361;margin-top:10px;">La réponse part directement au visiteur, pas à toi.</div>',
+    '</td></tr>',
+
+    // pied
+    '<tr><td style="padding:22px 32px 26px;">',
+    '<div style="border-top:1px solid #E3D5C1;padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.7;color:#8A7361;">',
+    'killian-lecrut.com · WhatsApp 06 41 97 03 83 · Appel +590 691 24 48 57',
+    '</div>',
+    '</td></tr>',
+
+    '</table>',
+    '<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#9A8571;padding:14px 8px 0;">Reçu via le formulaire de contact du site.</div>',
+    '</td></tr></table></body></html>',
+  ].join('');
+
+  const text = [
+    'Nouveau message depuis killian-lecrut.com',
+    '',
+    ...rows.map(([k, v]) => `${k} : ${v}`),
+    '',
+    'Message :',
+    d.message,
+    '',
+    `Répondre : ${replyHref}`,
+    '',
+    '— Formulaire de killian-lecrut.com',
+  ].join('\n');
+
+  return { html, text, teaser };
 }
 
 async function sendBrevo(d) {
@@ -195,10 +255,15 @@ const server = http.createServer(async (req, res) => {
 
 server.requestTimeout = 15000;
 server.headersTimeout = 10000;
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(JSON.stringify({ ts: new Date().toISOString(), event: 'listen', port: PORT }));
-});
+
+if (require.main === module) {
+  server.listen(PORT, '127.0.0.1', () => {
+    console.log(JSON.stringify({ ts: new Date().toISOString(), event: 'listen', port: PORT }));
+  });
+}
 
 for (const sig of ['SIGTERM', 'SIGINT']) {
   process.on(sig, () => server.close(() => process.exit(0)));
 }
+
+module.exports = { emailContent, validate, server, esc };
