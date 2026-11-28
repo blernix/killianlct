@@ -84,7 +84,7 @@ export const realisations = [
     numero: "05",
     nom: "Univers Clean",
     metier: "Nettoyage",
-    ville: "Guadeloupe",
+    ville: "Seine-et-Marne",
     url: "https://univers-clean77.fr",
     domaine: "univers-clean77.fr",
     image: "/shots/universclean.webp",

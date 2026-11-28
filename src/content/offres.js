@@ -1,5 +1,8 @@
-// Les trois offres et l'abonnement. Prix et contenus : brief validé du 27/11.
-// Rien d'autre n'est annoncé ici.
+// Les trois offres, l'abonnement, et le détail des pages /services/*.
+// Situations "avant" fournies par Killian le 28/11 — on ne décrit que ce qui a existé.
+// Aucune promesse de position, de délai, ni de résultat chiffré.
+// `faits` et `delai` restent pour compatibilité avec le gabarit actuel ; les nouveaux
+// blocs (situation, changement, cas, pourQui, pasPourQui, attendus) attendent leur rendu.
 
 export const offres = [
   {
@@ -9,12 +12,12 @@ export const offres = [
     nom: "Site vitrine",
     prixPrefixe: "Dès",
     prix: "500 €",
-    accroche: "Pour un métier, un cabinet, un atelier.",
+    accroche: "Pour être trouvé, et répondre avant le premier appel.",
     inclus: [
-      "5 pages sur-mesure",
-      "Vous êtes trouvé sur Google",
-      "Contact direct",
-      "Vous modifiez vous-même ? 2 h de formation en option",
+      "5 pages, écrites avec vous",
+      "Lisible et rapide sur téléphone",
+      "Vos pages et votre fiche Google prêtes à être trouvées",
+      "Formulaire de contact qui arrive dans votre boîte",
     ],
     exemple: null,
     href: "/services/site-vitrine",
@@ -28,11 +31,11 @@ export const offres = [
     nom: "Site de réservation",
     prixPrefixe: null,
     prix: "Sur devis",
-    accroche: "L’exemple : Terrasigne.",
+    accroche: "Vos rendez-vous se prennent sans que vous décrochiez.",
     inclus: [
       "Prise de rendez-vous en ligne",
       "Agenda synchronisé avec le vôtre",
-      "Emails de confirmation et de rappel",
+      "Emails de confirmation, rappel et annulation",
       "Paiement en ligne possible",
     ],
     exemple: "terrasigne.fr",
@@ -47,12 +50,12 @@ export const offres = [
     nom: "Boutique en ligne",
     prixPrefixe: "Dès",
     prix: "800 €",
-    accroche: "L’exemple : Mimosa. Acompte à la commande.",
+    accroche: "Les commandes arrivent écrites, pas au téléphone.",
     inclus: [
-      "Catalogue",
-      "Panier",
+      "Catalogue avec photos et disponibilités",
+      "Panier et commande",
       "Paiement en ligne ou commande WhatsApp",
-      "Retrait ou livraison",
+      "Acompte possible à la commande",
     ],
     exemple: "mim0sa.fr",
     href: "/services/boutique-en-ligne",
@@ -81,24 +84,71 @@ export const detailsOffres = {
     minPrice: 500,
     prix: "Dès 500 €",
     chapeau:
-      "Un site clair, rapide, qui répond aux questions qu’on vous pose au téléphone : ce que vous faites, où, combien, et comment vous joindre.",
+      "Le site qui répond aux questions qu’on vous pose vingt fois par semaine : ce que vous faites, où, combien, et comment vous joindre. Sur un téléphone, en trois secondes.",
+    situation: {
+      titre: "Ce qui se passe aujourd’hui",
+      texte:
+        "Vous êtes recommandé de bouche à oreille, et la personne qui vous cherche tombe sur une page Facebook à moitié remplie, sur un site fait il y a huit ans, ou sur rien du tout. Elle appelle pour poser des questions auxquelles une page aurait répondu.",
+      signes: [
+        "Votre site ne s’affiche pas correctement sur un téléphone",
+        "Vous n’apparaissez pas quand on cherche votre métier et votre ville",
+        "Vous répétez les mêmes informations au téléphone, chaque jour",
+      ],
+    },
+    changement: [
+      {
+        titre: "On vous trouve, et on comprend en dix secondes",
+        texte:
+          "Vos pages disent ce que vous faites, pour qui, à quel prix et où vous êtes. Une personne pressée comprend sans vous appeler.",
+      },
+      {
+        titre: "Vous envoyez un lien au lieu d’expliquer",
+        texte:
+          "Un nouveau client demande des détails : vous envoyez l’adresse du site. Les photos, les tarifs et les horaires y sont déjà.",
+      },
+      {
+        titre: "Le site est à vous",
+        texte:
+          "Le code et le nom de domaine sont à votre nom. Si un jour vous partez, vous partez avec tout.",
+      },
+    ],
     inclus: [
-      "5 pages : accueil, ce que vous faites, à propos, contact, mentions légales",
-      "Mobile d’abord : la majorité des visites viennent du téléphone",
-      "Référencement local de base : titres, descriptions, fiche Google, plan du site",
+      "5 pages : accueil, ce que vous proposez, à propos, contact, mentions légales",
+      "Mise en page pensée pour le téléphone, pas seulement réduite à l’écran",
+      "Bases de référencement local : titres, descriptions, fiche Google, plan du site",
       "Formulaire de contact qui arrive dans votre boîte mail",
-      "Mise en ligne, nom de domaine et HTTPS",
+      "Mise en ligne, nom de domaine et certificat HTTPS",
       "La première année d’hébergement",
     ],
-    delai:
-      "On cale une date de livraison ensemble au démarrage du projet.",
+    cas: {
+      client: "Univers Clean",
+      avant:
+        "Un site Wix fait maison, pensé sur ordinateur, illisible sur téléphone. Aucune base technique, aucun référencement.",
+      fait: "Refonte complète : structure lisible, version mobile soignée, bases propres pour être trouvé.",
+      apres:
+        "Un site qu’il peut envoyer à un client, qui se lit sur un téléphone et qui tient debout sans être retouché.",
+    },
     exemples: ["Univers Clean", "Cabinet Mérieux", "Lea Sgiaravello"],
+    pourQui: [
+      "Vous démarrez une activité et vous n’avez rien en ligne",
+      "Vous reprenez une entreprise et son ancien site",
+      "Votre site date et ne se lit pas sur un téléphone",
+    ],
+    pasPourQui:
+      "Vous voulez juste une page de présentation pour exister ? Ti-Boutik, mon propre outil, le fait à 39 €/mois. Et si vous vendez des produits, c’est la boutique qu’il vous faut.",
+    attendus: [
+      "Vos prestations, vos tarifs, vos horaires",
+      "Quelques photos — je vous dis comment les prendre si besoin",
+      "Deux ou trois échanges pour valider les textes",
+    ],
+    delai: "Vous validez la maquette avant que je code.",
     faits: [
       "Un seul interlocuteur, du premier appel à la mise en ligne",
       "Les textes sont écrits avec vous, à partir de vos informations",
       "Le code et le nom de domaine sont à votre nom",
     ],
   },
+
   boutique: {
     id: "boutique",
     nom: "Boutique en ligne",
@@ -106,23 +156,72 @@ export const detailsOffres = {
     minPrice: 800,
     prix: "Dès 800 €",
     chapeau:
-      "Vos produits en ligne, un panier, et des commandes qui arrivent sans que vous ayez à recopier quoi que ce soit.",
+      "Vos produits en ligne, un panier, et des commandes qui arrivent déjà écrites — avec l’acompte si vous en demandez un.",
+    situation: {
+      titre: "Ce qui se passe aujourd’hui",
+      texte:
+        "Les commandes arrivent par téléphone, par message, en vrac. Vous les notez sur un carnet, vous rappelez pour confirmer, et il arrive qu’une commande se perde dans le fil.",
+      signes: [
+        "Vous recopiez des commandes depuis WhatsApp ou le téléphone",
+        "Vous ne savez pas toujours ce qui est encore disponible",
+        "Vous demandez un acompte à la main, quand vous y pensez",
+      ],
+    },
+    changement: [
+      {
+        titre: "Le client commande seul",
+        texte:
+          "Il compose son panier, choisit le retrait ou la livraison, et paie ou envoie sa commande. Vous ne prenez plus la commande, vous la préparez.",
+      },
+      {
+        titre: "Zéro recopie",
+        texte:
+          "La commande arrive rédigée, avec les produits, les quantités et le nom. C’est la même information, sans intermédiaire.",
+      },
+      {
+        titre: "Vous gardez la main sur vos prix",
+        texte:
+          "Un produit n’est plus disponible ? Vous le désactivez en deux clics. Le prix change ? Vous le changez, le site suit.",
+      },
+    ],
     inclus: [
       "Catalogue avec photos, prix et disponibilités",
       "Panier et commande",
       "Paiement en ligne (Stripe) ou commande envoyée sur WhatsApp",
       "Acompte possible à la commande",
       "Retrait sur place ou livraison",
-      "Espace commerçant pour ouvrir et fermer les produits",
+      "Espace commerçant pour ajouter, retirer ou désactiver un produit",
     ],
-    delai: "On cale une date de livraison ensemble au démarrage du projet.",
+    cas: {
+      client: "Mimosa",
+      avant:
+        "Pas de site, et pas envie d’en avoir un. Ce qui manquait, c’était de pouvoir prendre les commandes à l’avance.",
+      fait:
+        "Une boutique avec la carte, le panier, l’acompte, et la commande qui part sur WhatsApp déjà rédigée.",
+      apres:
+        "Les clients commandent avant de venir, sans passer par un appel, et l’acompte est demandé par le site, pas à la main.",
+    },
     exemples: ["Mimosa", "Ti-Boutik"],
+    pourQui: [
+      "Vous vendez des produits à emporter ou sur commande",
+      "Vous prenez vos commandes par téléphone et les notez à la main",
+      "Vous voulez demander un acompte sans avoir à le réclamer",
+    ],
+    pasPourQui:
+      "Vous vendez trois références, une fois par an ? Un simple catalogue dans le site vitrine suffit, et coûte moins cher.",
+    attendus: [
+      "La liste des produits, avec les prix",
+      "Des photos — je vous dis comment les prendre",
+      "Vos règles : retrait, livraison, acompte",
+    ],
+    delai: "Vous validez la maquette avant que je code.",
     faits: [
       "Vous gardez la main sur vos prix et vos disponibilités",
-      "Un espace simple pour ajouter, retirer ou épuiser un produit",
+      "Un espace simple pour ajouter, retirer ou désactiver un produit",
       "Les commandes arrivent avec leur récapitulatif, sans recopie",
     ],
   },
+
   reservation: {
     id: "reservation",
     nom: "Site de réservation",
@@ -132,16 +231,64 @@ export const detailsOffres = {
     description:
       "Site de prise de rendez-vous en ligne relié à votre agenda : créneaux, emails de confirmation et de rappel, paiement possible. Prix sur devis après un appel de 30 minutes.",
     chapeau:
-      "Vos créneaux en ligne, votre agenda à jour, et des rendez-vous qui se prennent sans que vous décrochiez le téléphone.",
+      "Vos créneaux en ligne, votre agenda toujours juste, et des rendez-vous qui se prennent sans que vous décrochiez le téléphone.",
+    situation: {
+      titre: "Ce qui se passe aujourd’hui",
+      texte:
+        "Chaque rendez-vous passe par vous. Vous interrompez une séance ou une coupe pour répondre, noter un nom, et rappeler le lendemain pour confirmer.",
+      signes: [
+        "Vos rendez-vous se prennent uniquement par téléphone ou message",
+        "Vous notez des rendez-vous sur deux supports différents",
+        "Vous rappelez pour confirmer, puis encore pour rappeler le rendez-vous",
+      ],
+    },
+    changement: [
+      {
+        titre: "La personne choisit son créneau elle-même",
+        texte:
+          "Elle voit ce qui est libre, choisit sa prestation et sa durée, et réserve. Vous le découvrez dans votre agenda, déjà à jour.",
+      },
+      {
+        titre: "Plus de double réservation",
+        texte:
+          "La disponibilité est lue dans votre agenda : deux personnes ne peuvent pas prendre le même créneau.",
+      },
+      {
+        titre: "Les rappels partent seuls",
+        texte:
+          "Confirmation, rappel, annulation : les emails partent sans vous. Un rendez-vous déplacé prévient la personne concernée.",
+      },
+    ],
     inclus: [
       "Choix de la prestation, de la durée et du créneau",
       "Synchronisation avec votre agenda existant",
-      "Emails de confirmation, de rappel, de déplacement et d’annulation",
-      "Page praticienne pour déplacer ou annuler un rendez-vous",
+      "Emails de confirmation, de rappel et d’annulation",
+      "La page où votre client déplace ou annule son rendez-vous lui-même",
       "Paiement en ligne ou acompte, selon votre activité",
     ],
-    delai: "À cadrer ensemble : tout dépend de votre agenda et de vos règles.",
+    cas: {
+      client: "Terrasigne",
+      avant:
+        "Lancement d’activité : pas de site, et pas encore de façon de prendre les rendez-vous autrement qu’au message.",
+      fait:
+        "Un site avec réservation en ligne reliée à l’agenda, paiement, et les contenus modifiables sans développeur.",
+      apres:
+        "Les rendez-vous se prennent seuls, l’agenda suit, et les confirmations ne dépendent plus de personne.",
+    },
     exemples: ["Terrasigne"],
+    pourQui: [
+      "Vos rendez-vous se prennent par téléphone et vous interrompent",
+      "Vous notez vos rendez-vous à deux endroits différents",
+      "Vous voulez demander un acompte à la réservation",
+    ],
+    pasPourQui:
+      "Vous recevez deux rendez-vous par semaine ? Un agenda partagé suffit, un site serait disproportionné.",
+    attendus: [
+      "Vos prestations, leurs durées, vos tarifs",
+      "Vos règles : délai d’annulation, acompte, empêchements",
+      "Un accès en lecture à votre agenda actuel",
+    ],
+    delai: "Tout dépend de votre agenda et de vos règles : on cadre ensemble.",
     faits: [
       "Vous gardez la main : les règles de délai et d’annulation sont les vôtres",
       "Aucun double rendez-vous : la disponibilité est lue dans votre agenda",

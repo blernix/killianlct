@@ -12,7 +12,7 @@ export const avis = [
     texte:
       "Un site remis au goût du jour après lui avoir exposé mes attentes en design. Il est simple et efficace — mes clients adorent.",
     nom: "Univers Clean",
-    contexte: "nettoyage · Guadeloupe",
+    contexte: "nettoyage · Seine-et-Marne",
   },
   {
     texte:
