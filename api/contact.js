@@ -7,6 +7,7 @@
 'use strict';
 
 const http = require('node:http');
+const { handleChat } = require('./chat.js');
 const crypto = require('node:crypto');
 
 const PORT = Number(process.env.HTTP_PORT || 4311);
@@ -321,6 +322,9 @@ const server = http.createServer(async (req, res) => {
     .toString()
     .split(',')[0]
     .trim();
+
+  // Assistant du site : route distincte, son propre quota et son propre modèle.
+  if (req.url === '/api/chat' || req.url === '/api/chat/') return handleChat(req, res, ip);
 
   if (req.method === 'GET') return send(res, 200, { ok: true });
   if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'method_not_allowed' });
