@@ -1112,3 +1112,59 @@ que les `padding` de `section.sect`, la taille du `h1` du héros et les classes 
 fichiers, 2 210 ko, aucun secret) · **35 blocs JSON-LD, 1 `Person`** · contrastes relevés avec
 composition des transparences : deux paires marginales subsistent, antérieures à cette passe
 (pastille d'étape 4,09:1, exemple de carte de prix 4,15:1), signalées dans `DECISIONS.md` §5.
+
+---
+
+# Marque, rythme mobile, contrastes (29/11)
+
+## 59. La marque
+
+`favicon.svg`, `favicon-sombre.svg`, `avatar.svg`, `favicon-32/180/192/512.png` copiés dans
+`public/`. Onglets clairs : SVG moka. Onglets sombres : variante crème, déclarée dans les
+`metadata` **et** par un `<link media="(prefers-color-scheme: dark)">` dans le `<head>`. Android :
+192/512 ; iOS : 180 en `apple-touch-icon`. `theme-color` ajouté (crème / nuit). Aucun `manifest`
+n'existait.
+
+Vérifié en ligne : `/favicon.svg` **200 image/svg+xml (2 552 o)**, `/favicon-sombre.svg` 200,
+`/favicon-32.png` **200 image/png (457 o)**, 180/192/512 200, `/avatar.svg` 200. Dans le `<head>` de
+l'accueil : `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`, la variante sombre avec son
+`media`, `sizes="32x32"`, `192x192`, `512x512`, `apple-touch-icon` 180, et les deux `theme-color`.
+
+Les six anciennes icônes ne sont plus référencées : supprimées du dépôt et de `/var/www/refonte`
+(elles répondaient encore en 200 et servaient l'ancienne marque — le déploiement extrait une archive,
+il ne supprime rien). Contrôle : `/favicon.ico`, `/favicon-16x16.png`, `/apple-touch-icon.png`,
+`/android-chrome-192x192.png` → **404**.
+
+## 60. Avatar de l'assistant
+
+`avatar.svg` remplace les initiales : 40 px dans l'en-tête de la fenêtre, 28 px dans les bulles,
+32 px dans l'invitation, même place, même point vert. Mesuré au navigateur : image chargée
+(`naturalWidth 64`), cercle 40 × 40 et 28 × 28, `.asst-en-ligne` présent. Captures :
+`shots-verif/avatar-fenetre.png` et `avatar-invitation.png`. Le composant n'a plus d'état ni de repli
+sur les initiales ; `.asst-avatar-initiales` supprimée. Sceau de l'en-tête du site : non touché.
+
+## 61. Rythme mobile
+
+`--rythme-section`: **56 px au-dessus de 700 px, 40 px en dessous** (80 px entre sections sur
+téléphone). Un seul point de changement, dans le `:root` de la requête média.
+
+| Page (390 px) | 56 px | **40 px** | Écrans |
+|---|---|---|---|
+| site-vitrine | 4 922 | **4 762** | 5,64 |
+| boutique-en-ligne | 4 945 | **4 785** | 5,67 |
+| site-de-reservation | 5 076 | **4 916** | 5,82 |
+
+**La cible de 5,5 écrans n'est pas atteinte** : 5 intervalles entre sections ne rendent que 160 px
+avec 40 px ; il faudrait 28 px (vitrine, boutique) et 13 px (réservation). Détail et options dans
+`DECISIONS.md` §2.
+
+## 62. Contrastes
+
+| Paire | Avant | Après |
+|---|---|---|
+| Étiquette de palier + « Dès » (`.panel-dark`) | 4,09 | **4,66** |
+| Exemple de la carte sombre (`.panel-dark .ex`) | 4,15 | **4,66** |
+
+`--brun-haut` `#7e5446` → **`#744c3e`** (fond seulement, deux usages : `.tib`, `.panel-dark`) ;
+`#dfccb7` → `var(--sur-sombre-faible)`. `.tib .label`, qui partageait le défaut, passe aussi à 4,66.
+Contrôle : aucune paire texte/fond sous son seuil sur les 7 pages, aux deux largeurs.

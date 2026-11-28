@@ -42,24 +42,32 @@ Deux sections voisines laissent donc 112 px.**
 - Aucune marge interne n'a été gonflée pour compenser sur l'accueil : les sections respirent
   désormais par leur contenu, et le rythme reste la valeur unique.
 
-**Conséquence assumée, mesurée** : les pages d'offre grandissent de 130 px à 1440 et de 436 px à
-390 px. `site-de-reservation` à 390 px passe de 5,50 à **6,01 écrans** — l'ancienne barre des
-« ~5,5 écrans » n'est plus tenue sur mobile pour cette page. C'est l'effet direct du rythme unique
-demandé : 112 px entre sections sur sept sections ne se paie pas autrement. Pour revenir sous
-5,5 écrans il faudrait soit une valeur mobile plus faible (deux rythmes), soit retirer du contenu.
-Je n'ai fait ni l'un ni l'autre sans ton accord.
+**Palier mobile (29/11)** : `--rythme-section` vaut **56 px au-dessus de 700 px et 40 px en dessous**
+(80 px entre deux sections sur téléphone). Le rythme reste unique *par palier* — un seul point de
+changement, dans le `:root` de la requête média.
+
+Conséquence mesurée à 390 px, trois pages d'offre : **4 762 / 4 785 / 4 916 px**, soit
+**5,64 / 5,67 / 5,82 écrans**. Pour situer : 5,83 / 5,86 / 6,01 avec 56 px, et 5,32 / 5,34 / 5,50
+avec l'ancien rythme mobile de 20 px — que la consigne de rythme unique avait supprimé.
+
+**La cible de 5,5 écrans n'est pas atteinte.** L'arithmétique, mesurée : les pages d'offre comptent
+5 intervalles entre sections, donc 56 → 40 px ne rend que 160 px. Pour repasser sous 4 642 px il
+faudrait **28 px** sur la vitrine et la boutique, et **13 px** sur la réservation (la plus longue).
+13 px de respiration entre deux sections n'est pas un rythme : c'est un empilement. Trois issues :
+descendre à 28 px et retirer ~150 px de contenu sur la réservation, accepter 5,64–5,82, ou resserrer
+les marges internes de la page réservation. Je n'ai fait aucun des trois sans ton accord.
 
 Hauteurs avant → après :
 
-| Page | 1440 avant | 1440 après | 390 avant | 390 après |
-|---|---|---|---|---|
-| Accueil | 8 565 | **7 521** | 7 993 | **8 671** |
-| site-vitrine | 3 997 | **4 127** | 4 486 | **4 922** |
-| boutique-en-ligne | 3 748 | **3 878** | 4 509 | **4 945** |
-| site-de-reservation | 3 929 | **4 059** | 4 640 | **5 076** |
-| réalisations | 4 394 | **4 298** | 5 713 | **5 957** |
-| à-propos | 2 774 | **2 542** | 2 882 | **3 198** |
-| contact | 1 758 | **1 778** | 2 396 | **2 482** |
+| Page | 1440 avant | 1440 après | 390 avant | 390 à 56 px | **390 à 40 px** |
+|---|---|---|---|---|---|
+| Accueil | 8 565 | **7 521** | 7 993 | 8 671 | **8 383** |
+| site-vitrine | 3 997 | **4 127** | 4 486 | 4 922 | **4 762** |
+| boutique-en-ligne | 3 748 | **3 878** | 4 509 | 4 945 | **4 785** |
+| site-de-reservation | 3 929 | **4 059** | 4 640 | 5 076 | **4 916** |
+| réalisations | 4 394 | **4 298** | 5 713 | 5 957 | **5 861** |
+| à-propos | 2 774 | **2 542** | 2 882 | 3 198 | **3 070** |
+| contact | 1 758 | **1 778** | 2 396 | 2 482 | **2 450** |
 
 ---
 
@@ -86,6 +94,29 @@ En tête de `globals.css`, chacune avec son intention :
   valeur « nuit » de servir dans un bandeau.
 
 ---
+
+## 3 bis. La marque (favicon et avatar de l'assistant)
+
+Fichiers fournis dans `/opt/data/projets/refonte-killian/logos5/`, copiés tels quels dans `public/`
+(tracés purs, aucune police, palette du site) : `favicon.svg`, `favicon-sombre.svg`, `avatar.svg`,
+`favicon-32.png`, `favicon-180.png`, `favicon-192.png`, `favicon-512.png`. Aucun nom n'entrait en
+collision avec l'existant.
+
+- Onglets clairs : `favicon.svg` (anneau moka, « kl » moka). Onglets sombres : `favicon-sombre.svg`,
+  déclaré **deux fois** — par les `metadata` et par un `<link media="(prefers-color-scheme: dark)">`
+  explicite dans le `<head>`, pour ne pas dépendre du rendu des métadonnées.
+- Android : `favicon-192.png` et `favicon-512.png` ; iOS : `favicon-180.png` en `apple-touch-icon`.
+- `theme-color` ajouté (il n'y en avait pas) : crème `#e1d4c2` en thème clair, nuit `#1d1307` en
+  thème sombre. Pas de `manifest` : il n'en existait aucun, rien à mettre à jour.
+- Avatar de l'assistant : `avatar.svg` (disque moka, « kl » crème) remplace les initiales, à la même
+  taille et à la même place — 40 px dans l'en-tête de la fenêtre, 28 px dans les bulles, 32 px dans
+  l'invitation — avec le même point vert. Le composant ne dépend plus d'une photo absente : plus de
+  `useState`, plus de repli sur des initiales, plus de classe CSS morte (`.asst-avatar-initiales`).
+- **Sceau de l'en-tête du site : non touché**, il reste celui en place.
+- Les six anciennes icônes (`favicon.ico`, `favicon-16x16`, `favicon-32x32`, `android-chrome-*`,
+  `apple-touch-icon`) ne sont plus référencées : supprimées du dépôt **et** de la cible de
+  déploiement (le déploiement extrait une archive, il ne supprime rien — elles répondaient encore
+  en 200 et servaient l'ancienne marque).
 
 ## 4. Nettoyage
 
@@ -134,23 +165,34 @@ style clair sur les bandeaux sombres. Bug antérieur à cette passe, trouvé par
 | JSON-LD | **35 blocs, 1 seul `Person`**, tous parsables |
 | Contrastes | relevé complet des paires texte/fond (alpha composité) sur les 7 pages aux 2 largeurs |
 
-Contrastes — paires **encore** sous le seuil, toutes antérieures à cette passe (aucune n'est un
-élément touché ici) :
+Contrastes — **les deux paires sous le seuil sont corrigées (29/11)** :
 
-| Élément | Couleur / fond | Ratio | Seuil |
+| Élément | Avant | Après | Seuil |
 |---|---|---|---|
-| Pastille numérotée d'une étape (`.etapes .step .n`), accueil | `#dccbb6` sur `#7e5446` | 4,09 | 4,5 |
-| Exemple de la carte de prix (`.ex`) sur bandeau sombre | `#dfccb7` sur `#7e5446` | 4,15 | 4,5 |
+| Étiquette de palier et « Dès » de la carte sombre (`.panel-dark .tier`, `.price small`) | `#dccbb6` sur `#7e5446` → **4,09** | `#dccbb6` sur `#744c3e` → **4,66** | 4,5 |
+| Exemple de la carte sombre (`.panel-dark .ex`) | `#dfccb7` sur `#7e5446` → **4,15** | `#dccbb6` sur `#744c3e` → **4,66** | 4,5 |
 
-Deux corrections d'un token suffiraient (`--sur-sombre` au lieu de `--sur-sombre-faible`). Je ne les
-ai pas faites : elles changent des couleurs que cette passe n'avait pas à toucher.
+Deux corrections, un seul levier de fond : `--brun-haut` passe de `#7e5446` à **`#744c3e`** (le haut
+du dégradé brun, la partie la plus claire donc la plus défavorable au texte crème). Ce token n'est
+que du **fond** — deux usages, `.tib` et `.panel-dark` — donc l'assombrir ne dégrade aucun texte
+ailleurs : `.tib .label`, qui partageait la même teinte et le même défaut, passe aussi de 4,09 à
+**4,66**. Le second correctif supprime le dernier ton crème saisi à la main : `#dfccb7` devient
+`var(--sur-sombre-faible)`, une seule définition pour les deux textes.
+
+Contrôle après coup : aucun texte clair n'utilise `--brun-haut` comme couleur (il n'apparaît que
+dans deux `background`), et les 12 paires texte/fond relevées sur les 7 pages aux deux largeurs ne
+redescendent pas sous leur seuil.
 
 ---
 
 ## 6. Ce qui reste ouvert
 
-1. **Mobile des pages d'offre** : 6,01 écrans sur `site-de-reservation` (voir §2). Deux rythmes, ou
-   moins de contenu — à trancher.
-2. **Les deux paires de contraste** ci-dessus (§5), si tu veux qu'elles passent l'AA.
-3. `.hero .lead` reste à 54ch (le titre est à 30ch) : deux largeurs de texte dans le héros. Ça se
+1. **Cible mobile des pages d'offre** : 5,64 / 5,67 / 5,82 écrans à 390 px, la cible de 5,5 n'est pas
+   atteinte et ne peut pas l'être par le rythme seul (§2). Trois issues possibles, aucune appliquée.
+2. `.hero .lead` reste à 54ch (le titre est à 30ch) : deux largeurs de texte dans le héros. Ça se
    voit peu, la mesure de lecture restant dans la fourchette, mais ce n'est pas une valeur unique.
+3. `.tib--clair` et `.tib` restent deux variantes du même bloc (clair / sombre) : c'est voulu, mais
+   c'est la seule famille de composant à deux habillages.
+
+Les deux paires de contraste du §5 sont réglées : plus aucune paire texte/fond sous son seuil sur
+les 7 pages, aux deux largeurs.

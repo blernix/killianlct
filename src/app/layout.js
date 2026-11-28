@@ -51,15 +51,28 @@ export const metadata = {
     title: site.titre,
     description: site.description,
   },
+  // Marque : anneau moka + « kl » (tracés purs, aucune police). L'anneau est moka
+  // sur les onglets clairs, tout crème sur les onglets sombres ; les bitmap sont
+  // les replis pour les navigateurs qui n'affichent pas le SVG.
   icons: {
     icon: [
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicon-512.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: "/apple-touch-icon.png",
-    shortcut: "/favicon-16x16.png",
+    apple: [{ url: "/favicon-180.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/favicon.svg",
   },
+};
+
+// Couleur de la barre du navigateur mobile : crème du site en thème clair,
+// nuit du pied de page en thème sombre — les deux tons de la marque.
+export const viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#e1d4c2" },
+    { media: "(prefers-color-scheme: dark)", color: "#1d1307" },
+  ],
 };
 
 // Données structurées : un seul Person pour tout le site, défini dans
@@ -68,6 +81,14 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fr" className={`${dmSans.variable} ${fraunces.variable}`}>
       <head>
+        {/* Favicon d'onglet sombre : la variante crème, quand le navigateur est en
+            thème sombre. Déclarée à la main, media inclus, pour être sûre d'être là. */}
+        <link
+          rel="icon"
+          href="/favicon-sombre.svg"
+          type="image/svg+xml"
+          media="(prefers-color-scheme: dark)"
+        />
         {/* Mesure d'audience Umami, sans cookie. Pas de session replay :
             enregistrer une visite demande un consentement, la mesure non. */}
         <Script

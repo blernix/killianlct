@@ -80,7 +80,10 @@
   --nuit-haut: #33230f;
   --nuit-bas: #241809;
   --nuit: #1d1307;
-  --brun-haut: #7e5446;
+  /* #7e5446 donnait 4,09:1 au texte le plus discret posé dessus (#dccbb6) :
+     trop juste sous 4,5. #744c3e remonte la paire à 4,66:1 et ne sert que de
+     fond (bandeaux), jamais de couleur de texte. */
+  --brun-haut: #744c3e;
   --brun-fonce: #7c5145;
   --sur-sombre: #eaddcb;
   --sur-sombre-doux: #a9927e;
@@ -1120,7 +1123,7 @@ section[id] {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 .panel-dark .ex {
-  color: #dfccb7;
+  color: var(--sur-sombre-faible);
 }
 .panel-dark .btn {
   color: var(--ink);
@@ -2932,13 +2935,6 @@ section[id] {
   display: block;
   background: var(--brown);
 }
-.asst-avatar-initiales {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: calc(var(--avatar-taille, 40px) * 0.36);
-  letter-spacing: 0.01em;
-  line-height: 1;
-}
 /* Point « en ligne » : vert WhatsApp, cerné de crème pour se détacher du moka. */
 .asst-en-ligne {
   position: absolute;
@@ -3384,6 +3380,9 @@ ul.changements p {
 @media (max-width: 700px) {
   :root {
     --titre-2: clamp(1.6rem, 7vw, 2rem);
+    /* Un rythme plus serré sur petit écran : 40 px par section au lieu de 56,
+       soit 80 px entre deux sections. Unique par palier, pas une exception. */
+    --rythme-section: 40px;
   }
 }
 
