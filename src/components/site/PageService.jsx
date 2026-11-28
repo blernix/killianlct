@@ -205,7 +205,7 @@ export function PageService({ offreId }) {
                 variante="solid"
                 large
               >
-                Discuter de mon projet
+                Demander un devis
               </Bouton>
               <Bouton href={site.telephoneHref} variante="ghost" large>
                 Appeler le {site.telephone}

@@ -160,7 +160,7 @@ export default function Page() {
           </p>
           <div className="btn-row">
             <Bouton href={lienContact("Mon site — à propos")} variante="solid">
-              Écrire un message
+              Me dire ce qu’il me faut
             </Bouton>
             <Bouton href={site.telephoneHref} variante="ghost">
               Appeler le {site.telephone}

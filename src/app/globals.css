@@ -664,18 +664,6 @@ section[id] {
   flex-direction: column;
   align-items: flex-start;
 }
-.wordmark {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(2.7rem, 8.4vw, 5.4rem);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
-  margin: 8px 0 0;
-  color: var(--ink);
-  position: relative;
-  display: inline-block;
-}
 /* Titre principal : la même échelle que les pages intérieures (--titre-1).
    L'accueil élargit sa colonne de texte à 30ch pour que le titre tienne en
    deux lignes malgré le corps plus grand : c'est la composition qui s'adapte,
@@ -1646,10 +1634,12 @@ section[id] {
 }
 .cercle {
   position: absolute;
-  left: -9%;
-  top: -24%;
-  width: 118%;
-  height: 148%;
+  /* le cercle entoure deux mots au milieu d'une ligne : il ne doit pas
+     mordre la ligne du dessus. */
+  left: -5%;
+  top: -6%;
+  width: 110%;
+  height: 116%;
   overflow: visible;
   pointer-events: none;
   stroke: currentColor;
@@ -3542,17 +3532,13 @@ ul.changements p {
 
 /* Le geste du crayon, joué une fois à l'arrivée : le soulignement se trace,
    puis le cercle entoure « commandes ». Un seul point focal, un seul geste. */
-.wordmark path,
 .cercle ellipse {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation: trace-crayon 1.05s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
-.wordmark path {
-  animation-delay: 0.55s;
-}
 .cercle ellipse {
-  animation-delay: 1.15s;
+  animation-delay: 0.5s;
 }
 @keyframes trace-crayon {
   to {
@@ -3560,7 +3546,6 @@ ul.changements p {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wordmark path,
   .cercle ellipse {
     animation: none;
     stroke-dashoffset: 0;
@@ -3643,4 +3628,11 @@ ul.changements p {
     width: fit-content;
     margin: 0 0 16px auto;
   }
+}
+
+/* Les trois prix s'alignent en bas de carte, quelle que soit la longueur du
+   texte au-dessus. */
+.situation .situation-lien {
+  margin-top: auto;
+  align-self: flex-start;
 }

@@ -21,7 +21,7 @@ export const offres = [
     ],
     exemple: null,
     href: "/services/site-vitrine",
-    cta: "Voir le détail",
+    cta: "Voir ce qui est compris",
     sombre: false,
   },
   {
@@ -40,7 +40,7 @@ export const offres = [
     ],
     exemple: "terrasigne.fr",
     href: "/services/site-de-reservation",
-    cta: "Voir le détail",
+    cta: "Voir ce qui est compris",
     sombre: true,
   },
   {
@@ -59,7 +59,7 @@ export const offres = [
     ],
     exemple: "mim0sa.fr",
     href: "/services/boutique-en-ligne",
-    cta: "Voir le détail",
+    cta: "Voir ce qui est compris",
     sombre: false,
   },
 ];
@@ -84,7 +84,7 @@ export const detailsOffres = {
     minPrice: 500,
     prix: "Dès 500 €",
     chapeau:
-      "Le site qui répond aux questions qu’on vous pose vingt fois par semaine : ce que vous faites, où, combien, et comment vous joindre. Sur un téléphone, en trois secondes.",
+      "Le site qui répond aux questions qu’on vous pose vingt fois par semaine : ce que vous faites, où, combien, et comment vous joindre. Sur un téléphone, sans zoomer.",
     situation: {
       titre: "Ce qui se passe aujourd’hui",
       texte:

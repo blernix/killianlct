@@ -7,25 +7,25 @@ import { Section } from "./Section";
    l'accueil : le portfolio vit sur /realisations, pas ici. */
 const situations = [
   {
-    titre: "Rien en ligne, ou un site qui date",
+    titre: "Vous n’avez rien en ligne, ou un site que personne ne trouve",
     texte:
-      "On repart de zéro, ou on refait ce qui existe. Cinq pages, lisibles sur un téléphone, prêtes à être trouvées.",
+      "Cinq pages : ce que vous faites, vos horaires, vos tarifs, comment vous joindre. On vous trouve, on comprend en dix secondes, et on vous appelle sans poser dix questions.",
     offre: "Site vitrine",
-    prix: "dès 500 €",
+    prix: "dès 500 € · 1re année comprise",
     href: "/services/site-vitrine",
   },
   {
-    titre: "Vos commandes passent par le téléphone",
+    titre: "Vous prenez vos commandes au téléphone, entre deux clients",
     texte:
-      "Vos clients composent leur panier, l’acompte est demandé par le site, et la commande arrive déjà écrite.",
+      "Votre client choisit, voit ce qui reste et envoie sa commande. Elle arrive écrite : les produits, les quantités, son nom, et l’acompte s’il en faut un. Vous ne la recopiez plus.",
     offre: "Boutique en ligne",
-    prix: "dès 800 €",
+    prix: "dès 800 € · 1re année comprise",
     href: "/services/boutique-en-ligne",
   },
   {
-    titre: "Vos rendez-vous vous interrompent",
+    titre: "Vous arrêtez une coupe ou une séance pour noter un rendez-vous",
     texte:
-      "Les créneaux se prennent seuls, dans votre agenda, avec les confirmations et les rappels qui partent sans vous.",
+      "Votre client voit vos vrais créneaux et prend le sien. Votre agenda se met à jour, les confirmations partent sans vous, et deux personnes ne tombent pas sur le même créneau.",
     offre: "Site de réservation",
     prix: "sur devis",
     href: "/services/site-de-reservation",
@@ -39,10 +39,10 @@ export function BlocSituations() {
       label="Votre situation"
       titre={
         <>
-          Trois cas, <span className="serif">trois réponses.</span>
+          Trois situations. <span className="serif">Laquelle est la vôtre ?</span>
         </>
       }
-      chapo="Dites-moi où vous en êtes : je vous dis ce qui sert, et ce qui ne sert pas."
+      chapo="Dites-moi où vous en êtes. Je vous réponds ce qui vous sert, ce que ça coûte, et ce qui ne vous servira à rien."
     >
       <div className="situations">
         {situations.map((s, i) => (

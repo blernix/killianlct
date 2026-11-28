@@ -30,26 +30,13 @@ export default function Accueil() {
       <section className="hero">
         <div className="hero-in">
           <Revele as="p" className="label">
-            Développeur web indépendant · Guadeloupe
-          </Revele>
-
-          <Revele as="p" delai={60} className="wordmark">
-            {site.nom}
-            <svg
-              className="souligne filtre-crayon"
-              viewBox="0 0 600 18"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path d="M6 12C90 4 210 3 300 8s210 7 294 1" pathLength="1" />
-            </svg>
+            Killian Lecrut · développeur web indépendant · Guadeloupe
           </Revele>
 
           <Revele as="h1" delai={120}>
-            Je fais des sites qui prennent vos{" "}
-            <span className="serif">rendez-vous</span> et vos{" "}
+            Votre{" "}
             <span className="serif">
-              commandes.
+              identité digitale
               <svg
                 className="cercle filtre-crayon"
                 viewBox="0 0 300 100"
@@ -58,26 +45,27 @@ export default function Accueil() {
               >
                 <ellipse cx="150" cy="50" rx="145" ry="43" pathLength="1" />
               </svg>
-            </span>
+            </span>{" "}
+            : être trouvé, réserver et commander.
           </Revele>
 
           <Revele as="p" delai={180} className="lead">
-            Sites vitrines, réservation en ligne et boutiques pour les
-            indépendants et les petites structures. Vous parlez directement à
-            celui qui code.
+            Sites pour artisans, commerçants et indépendants. Je vous dis ce
+            qu’il vous faut, et ce dont vous n’avez pas besoin. Vous parlez à la
+            même personne du premier message à la mise en ligne.
           </Revele>
 
           <Revele delai={240} className="hero-cta">
-            <Bouton href="/realisations" variante="solid">
-              Voir mes réalisations
+            <Bouton href={lienContact("Me dire ce qu’il me faut")} variante="solid">
+              Me dire ce qu’il me faut
             </Bouton>
-            <Bouton href={lienContact("Discuter de mon projet")} variante="ghost">
-              Discuter de mon projet
+            <Bouton href="/realisations" variante="ghost">
+              Voir 6 sites en ligne
             </Bouton>
           </Revele>
 
           <Revele as="p" delai={270} className="hero-wa">
-            Ou directement sur{" "}
+            Ou écrivez-moi sur{" "}
             <a
               href={site.whatsappLien}
               target="_blank"
@@ -86,6 +74,7 @@ export default function Accueil() {
             >
               WhatsApp
             </a>
+            {" "}: pas de formulaire, je réponds moi-même.
           </Revele>
 
         </div>
@@ -98,7 +87,6 @@ export default function Accueil() {
 
       <div className="wrap section-preuves">
         <Revele as="ul" className="proofs">
-          <li>6 sites en ligne</li>
           <li>Devis clair avant de commencer</li>
           <li>À partir de 500 €</li>
         </Revele>
@@ -109,7 +97,7 @@ export default function Accueil() {
         id="offres"
         label="Offres"
         titre={<>Combien coûte un site&nbsp;?</>}
-        chapo="Dès 500 € pour une vitrine, dès 800 € pour une boutique, et sur devis pour la prise de rendez-vous. Un devis précise le périmètre, le délai et le prix avant de commencer."
+        chapo="Une vitrine, dès 500 €. Une boutique, dès 800 €. La réservation, sur devis. Vous recevez un devis écrit avant de commencer : ce qui est compris, ce qui ne l’est pas, et le prix. Parler ne coûte rien."
       >
         <div className="offers">
           {offres.map((offre, index) => (
@@ -129,7 +117,7 @@ export default function Accueil() {
             <span className="serif">pas un dossier en attente.</span>
           </>
         }
-        chapo="Ce qui est compris dans le prix, noir sur blanc. Le reste, c’est ce dont vous n’avez pas besoin."
+        chapo="Voilà ce qu’il y a dans le prix. Le devis le dit aussi, écrit, avant de commencer."
       >
         <div className="gives">
           {livrables.map((item, index) => (
@@ -288,15 +276,18 @@ export default function Accueil() {
         <Revele className="tib tib--clair">
           <p className="label">Contact</p>
           <h2>
-            Un projet ? <span className="serif">Parlons-en.</span>
+            Vous ne savez pas encore ce qu’il vous faut ?{" "}
+            <span className="serif">C’est normal.</span>
           </h2>
           <p>
-            Un appel de 30 minutes suffit pour savoir si je suis la bonne
-            personne : ce que vous faites, ce qu’il vous manque, et pour quand.
+            Racontez-moi votre activité en deux lignes : ce que vous faites, ce
+            qui vous prend du temps, ce que vous voudriez arrêter de faire à la
+            main. Je vous réponds ce qui vous servirait, et ce qui ne servirait à
+            rien. Un appel de 30 minutes suffit, et il est gratuit.
           </p>
           <div className="btn-row">
             <Bouton href={lienContact("Mon site — prise de contact")} variante="solid">
-              Écrire un message
+              Me dire ce qu’il me faut
             </Bouton>
             <Bouton href={site.telephoneHref} variante="ghost">
               Appeler le {site.telephone}
