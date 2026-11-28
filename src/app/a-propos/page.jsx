@@ -1,9 +1,8 @@
 import { site, lienContact } from "@/content/site";
-import { etapes } from "@/content/etapes";
 import { Revele } from "@/components/site/Revele";
 import { Section } from "@/components/site/Section";
 import { Bouton } from "@/components/site/Bouton";
-import { Deroulement } from "@/components/site/BlocFaq";
+import { LienDiscret } from "@/components/site/PanneauOffre";
 import { JsonLd } from "@/components/site/JsonLd";
 import { filAriane } from "@/content/donnees-structurees";
 
@@ -89,9 +88,7 @@ export default function Page() {
               aujourd&rsquo;hui tourner des commandes, des réservations et des locations.
             </Revele>
             <Revele as="p" delai={160} className="body">
-              Ce qui ne change pas&nbsp;: je travaille seul, je code moi-même, et
-              vous parlez à la même personne du premier message à la mise en
-              ligne.
+              Ce qui ne change pas&nbsp;: vous parlez toujours à la même personne.
             </Revele>
           </div>
 
@@ -127,7 +124,11 @@ export default function Page() {
         }
         chapo="La même méthode pour une vitrine, une boutique ou un site de réservation."
       >
-        <Deroulement etapes={etapes} />
+        <p className="nuance">
+          Un appel de 30 minutes, un devis écrit, une maquette que vous validez,
+          puis la mise en ligne.{" "}
+          <LienDiscret href="/#deroulement">Le détail des quatre étapes</LienDiscret>
+        </p>
       </Section>
 
       <Section

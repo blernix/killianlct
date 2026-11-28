@@ -1,10 +1,8 @@
 import { realisations } from "@/content/realisations";
 import { site, lienContact } from "@/content/site";
-import { avis } from "@/content/avis";
 import { Revele } from "@/components/site/Revele";
 import { Section } from "@/components/site/Section";
 import { BlocRealisation } from "@/components/site/CarteRealisation";
-import { GrilleAvis } from "@/components/site/CarteAvis";
 import { Bouton } from "@/components/site/Bouton";
 import { JsonLd } from "@/components/site/JsonLd";
 import { filAriane } from "@/content/donnees-structurees";
@@ -58,20 +56,8 @@ export default function Page() {
           style={{ marginTop: "22px", maxWidth: "60ch" }}
         >
           Une adresse morte est retirée de cette page : elle ne s’invente pas. Si
-          un lien ne répond pas, dites-le moi.
+          un lien ne répond pas, dites-le-moi.
         </Revele>
-      </Section>
-
-      <Section
-        label="Avis"
-        titre={
-          <>
-            Ce qu’en disent{" "}
-            <span className="serif">les propriétaires.</span>
-          </>
-        }
-      >
-        <GrilleAvis avis={avis} />
       </Section>
 
       <Section entete={false}>

@@ -5,7 +5,7 @@ import { etapes, etapesReservation } from "@/content/etapes";
 import { Revele } from "@/components/site/Revele";
 import { Section } from "@/components/site/Section";
 import { Bouton } from "@/components/site/Bouton";
-import { Deroulement } from "@/components/site/BlocFaq";
+import { LienDiscret } from "@/components/site/PanneauOffre";
 import {
   BlocRealisation,
   CarteRealisation,
@@ -171,7 +171,15 @@ export function PageService({ offreId }) {
 
               <Revele delai={30} className="etapes">
                 <h2>Comment ça se passe <span className="serif">?</span></h2>
-                <Deroulement etapes={deroule} />
+                {/* Le déroulé complet vit sur l'accueil : ici, le résumé et le lien.
+                    Recopier les quatre étapes sur chaque page d'offre faisait lire
+                    quatre fois la même chose à qui en ouvre deux. */}
+                <p className="nuance">
+                  Un appel de 30 minutes, un devis écrit, une maquette que vous
+                  validez avant que je code, puis la mise en ligne — trois jours à
+                  deux semaines selon vos textes et vos photos.{" "}
+                  <LienDiscret href="/#deroulement">Le détail des quatre étapes</LienDiscret>
+                </p>
               </Revele>
 
               <Revele delai={60} id="pour-qui">

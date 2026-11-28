@@ -3636,3 +3636,16 @@ ul.changements p {
   margin-top: auto;
   align-self: flex-start;
 }
+
+/* Le lien de renvoi vit dans une phrase : il ne prend ni hauteur de cible
+   tactile ni marge de carte. */
+.nuance .more {
+  display: inline;
+  margin-top: 0;
+  min-height: 0;
+  font-size: inherit;
+  border-bottom: 1px solid var(--relief);
+}
+.nuance .more svg {
+  display: none;
+}

@@ -11,8 +11,8 @@ export function Footer() {
           <div>
             <p className="foot-name">{site.nom}</p>
             <p className="foot-tag">
-              {site.metier}. Des sites qui prennent vos rendez-vous et vos
-              commandes.
+              {site.metier}. Des sites qu’on trouve, où l’on réserve et où
+              l’on commande.
             </p>
           </div>
           <div className="foot-contact">

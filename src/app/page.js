@@ -167,10 +167,9 @@ export default function Accueil() {
               </h2>
             </Revele>
             <Revele as="p" delai={120} className="body">
-              Je m’appelle Killian Lecrut. Je conçois et je code moi-même chaque
-              site, seul, depuis la Guadeloupe. Pas d’intermédiaire, pas de
-              sous-traitance : le même interlocuteur du premier appel à la mise
-              en ligne.
+              Je m’appelle Killian Lecrut. Je conçois et je code chaque site
+              moi-même, depuis la Guadeloupe. Vous n’avez pas d’intermédiaire à
+              convaincre : ce que vous demandez, c’est moi qui le fais.
             </Revele>
             <LienDiscret href="/a-propos">En savoir plus sur moi</LienDiscret>
           </div>
