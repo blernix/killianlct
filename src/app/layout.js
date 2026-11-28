@@ -103,7 +103,7 @@ export default function RootLayout({ children }) {
         {/* Sans JavaScript, les éléments révélés resteraient invisibles :
             le contenu doit être lisible même si le script ne tourne pas. */}
         <noscript>
-          <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
+          <style>{`.reveal{opacity:1 !important;transform:none !important;clip-path:none !important}`}</style>
         </noscript>
         <FiltreCrayon />
         <div className="grain" aria-hidden="true" />

@@ -88,17 +88,21 @@ export default function Accueil() {
             </a>
           </Revele>
 
-          <Revele as="ul" delai={300} className="proofs">
-            <li>6 sites en ligne</li>
-            <li>Devis clair avant de commencer</li>
-            <li>À partir de 500 €</li>
-          </Revele>
         </div>
 
       </section>
 
+
       {/* ---------------------------------------------------------- situations */}
       <BlocSituations />
+
+      <div className="wrap section-preuves">
+        <Revele as="ul" className="proofs">
+          <li>6 sites en ligne</li>
+          <li>Devis clair avant de commencer</li>
+          <li>À partir de 500 €</li>
+        </Revele>
+      </div>
 
       {/* -------------------------------------------------------------- offres */}
       <Section
