@@ -96,6 +96,7 @@ export default function Accueil() {
       <Section
         id="offres"
         label="Offres"
+        teinte
         titre={<>Combien coûte un site&nbsp;?</>}
         chapo="Une vitrine, dès 500 €. Une boutique, dès 800 €. La réservation, sur devis. Vous recevez un devis écrit avant de commencer : ce qui est compris, ce qui ne l’est pas, le prix et la date. Comptez trois jours à deux semaines, selon ce que vous fournissez. Parler ne coûte rien."
       >
@@ -193,6 +194,7 @@ export default function Accueil() {
       <Section
         id="avis"
         label="Ils ont fait le pas"
+        teinte
         titre={
           <>
             Six clients, <span className="serif">six métiers.</span>
