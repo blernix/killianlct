@@ -547,3 +547,136 @@ lien WhatsApp y porte aussi le message prérempli.
 
 
 
+
+---
+
+# Assistant (28/11)
+
+## 27. Conversation réelle de bout en bout — un récapitulatif est parti
+
+Trois messages envoyés depuis la fenêtre sur le site en ligne, avec la session
+`5beb4a94-3065-49a2-a2e6-6bfeb6329895` (créée par `crypto.randomUUID()` et gardée
+dans `sessionStorage['chat-session']`, réutilisée pour les trois appels) :
+
+```json
+[
+ {"statut":200,
+  "envoi":"{\"session\":\"5beb4a94-…\",\"message\":\"Un site vitrine\"}",
+  "reply":"Très bien, un site vitrine. C'est un bon point de départ.\n\nQuel est votre métier, et dans quelle ville exercez-vous ?",
+  "turnsLeft":11,"recapSent":false},
+ {"statut":200,
+  "envoi":"{\"session\":\"5beb4a94-…\",\"message\":\"Je suis ostéopathe à Pointe-à-Pitre. Je m'appelle Test Assistant et mon email est test@example.com.\"}",
+  "reply":"Merci, c'est noté. Je transmets tout ça à Killian, il revient vers vous rapidement.",
+  "turnsLeft":10,"recapSent":true},
+ {"statut":200,
+  "envoi":"{\"session\":\"5beb4a94-…\",\"message\":\"Oui, un site vitrine pour présenter mes soins et permettre de prendre rendez-vous.\"}",
+  "reply":"C'est bien noté : un site vitrine avec prise de rendez-vous, pour vos soins d'ostéopathe à Pointe-à-Pitre.\n\nJe transmets tout ça à Killian, il revient vers vous rapidement.",
+  "turnsLeft":9,"recapSent":false}
+]
+```
+
+`recapSent: true` au deuxième message → la ligne verte apparaît dans la fenêtre :
+
+```
+C'est transmis à Killian.   WhatsApp   Appeler le +590 691 24 48 57
+```
+
+**Un vrai récapitulatif est donc parti** (email Brevo + Telegram) vers Killian,
+avec l'adresse de test `test@example.com` et le nom « Test Assistant ». À
+ignorer côté commercial : c'était le test demandé, aucune adresse réelle.
+
+## 28. Bouton et fenêtre
+
+Mesures sur le site en ligne :
+
+| Élément | 1440 px | 390 px |
+|---|---|---|
+| WhatsApp | 56 px, à 18 px du bas | 52 px, à 16 px du bas |
+| Assistant | 56 px, à 86 px du bas | 52 px, à 80 px du bas |
+| Écart entre les deux | **12 px** | **12 px** |
+| Fenêtre | 380 px de large, 424 px de haut (max 560), à 33 px du bord droit, 18 px du bas, coins 24 px | feuille `0,0 → 390×844`, coins 0, `env(safe-area-inset-*)` en haut et en bas |
+
+Les deux boutons portent la même règle d'apparition (`useFlottantVisible`) :
+absents au chargement, présents après 400 px de défilement. Quand le bouton
+« Envoyer » du formulaire est à l'écran (390 px, `/contact`) :
+
+```
+envoi visible : true
+assistant data-visible : false
+whatsapp  data-visible : false
+```
+
+Quand la fenêtre est ouverte, elle porte `data-masque-flottant="assistant"` :
+les deux boutons s'effacent, il n'y a jamais plus de deux contrôles flottants.
+
+## 29. Clavier
+
+| Action | Résultat mesuré |
+|---|---|
+| Ouverture au clic (desktop) | `role="dialog"`, `aria-modal="true"`, `aria-labelledby="asst-titre"`, focus dans `#asst-message` |
+| Ouverture (390 px) | focus **pas** dans le champ (`BODY`) : pas de clavier qui surgit |
+| `Escape` | fenêtre fermée, `aria-expanded="false"`, **focus rendu à `.asst-bouton`** (vérifié desktop et mobile) |
+| `Tab` | piège de focus sur les éléments de la fenêtre (premier ↔ dernier), `Shift+Tab` inclus |
+| Envoi | `Entrée` envoie, `Maj+Entrée` retourne à la ligne |
+
+Premier essai : le focus revenait sur `BODY`, parce qu'un bouton en
+`visibility: hidden` refuse le focus — corrigé par une reprise (6 tentatives à
+70 ms), vérifiée sur les deux tailles.
+
+## 30. Erreurs — cinq cas, réponses simulées
+
+Aucune requête réelle : `fetch` remplacé dans la page par une réponse fixe.
+
+```
+429 too_many_messages  → « Vous avez envoyé beaucoup de messages. Écrivez-moi plutôt
+                          sur WhatsApp. » + lien WhatsApp
+413                    → « Votre message est trop long, résumez-le en quelques lignes. »
+502 assistant_unavailable → « L'assistant est indisponible pour le moment. Écrivez-moi à
+                          killian.lecrut@gmail.com ou sur WhatsApp. » + WhatsApp + Appel
+429 conversation_over  → « On a fait le tour ici. Le plus simple : WhatsApp ou le
+                          téléphone. » + les deux liens, saisie ET bouton désactivés
+410 session_expired    → nouvelle session silencieuse (sessionStorage change de valeur)
+                          + bulle « La conversation a expiré, on reprend ? »
+```
+
+La fenêtre au repos affiche l'accueil, les trois suggestions
+(« Un site vitrine », « Vendre en ligne », « Prendre des rendez-vous ») et la
+mention de bas de fenêtre : « Réponses automatiques. Vos coordonnées sont
+transmises à Killian · Politique de confidentialité ».
+
+## 31. Analytique
+
+Les trois événements partent bien vers Umami, et le premier a été observé en
+vraie requête (`POST https://analytique.killian-lecrut.com/api/send`, 200) :
+
+```json
+{"website":"5a20d280-097c-4c88-b6a5-614ac5fa30a1","name":"assistant-ouvert"}
+```
+
+`assistant-message` (à chaque envoi) et `assistant-recap` (à la première
+réponse qui porte `recapSent: true`) sont présents dans le bundle :
+`out/_next/static/chunks/3tl-tmlsav788.js`.
+
+## 32. Confidentialité et écarts
+
+`/confidentialite` porte la nouvelle section « L'assistant du site » :
+messages envoyés à **DeepSeek** (sous-traitant, hors UE) pour rédiger la réponse,
+coordonnées transmises à **Brevo** puis à Killian, finalité = répondre à la
+demande, conservation **12 mois**, base légale = consentement matérialisé par le
+fait d'écrire dans la fenêtre.
+
+Écarts et points à savoir :
+
+- **`MAX_CHARS` = 600 côté serveur**, alors que le ticket parlait de textes plus
+  longs : la zone de saisie est plafonnée à 600 pour que le refus arrive avant
+  l'envoi (le `413` reste géré pour les autres clients).
+- **`403 session_ip_mismatch`** n'était pas listé dans les états d'erreur : il est
+  traité comme une session expirée (nouvelle session + « La conversation a
+  expiré, on reprend ? »), sinon un changement d'IP laissait la fenêtre muette.
+- **Pas de prix ni de délai** dans les textes de la fenêtre : l'accueil, les
+  suggestions et les messages d'erreur n'en contiennent aucun ; les seules
+  données chiffrées viennent des réponses du modèle, qui s'appuie sur la fiche
+  de faits du serveur.
+- Captures : `shots-verif/asst-desktop-ferme.png`, `-ouvert.png`, `-attente.png`,
+  `-recap.png`, `-boutons.png`, `-erreur.png`, `asst-mobile-ferme.png`,
+  `-ouvert.png`, `-formulaire.png` (dossier non versionné).

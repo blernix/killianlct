@@ -4,6 +4,7 @@ import "./globals.css";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { BoutonWhatsApp } from "@/components/site/BoutonWhatsApp";
+import { Assistant } from "@/components/site/Assistant";
 import { Animations } from "@/components/site/Animations";
 import { FiltreCrayon } from "@/components/site/FiltreCrayon";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -101,6 +102,7 @@ export default function RootLayout({ children }) {
         <main id="contenu">{children}</main>
         <Footer />
         <BoutonWhatsApp />
+        <Assistant />
         <Animations />
       </body>
     </html>

@@ -2493,3 +2493,372 @@ section[id] {
 .hero-wa a:hover {
   text-decoration-thickness: 2px;
 }
+
+/* ==========================================================================
+   Assistant — bouton et fenêtre
+   ==========================================================================
+   Deux contrôles flottants au maximum : WhatsApp en bas (18 px), l'assistant
+   au-dessus (12 px d'écart). Couleur moka pour l'assistant, le vert reste
+   réservé à WhatsApp — on ne confond pas les deux canaux. */
+.asst-bouton {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(86px + env(safe-area-inset-bottom));
+  z-index: 46;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--brown);
+  color: var(--cream-hi);
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(41, 28, 14, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.92);
+  pointer-events: none;
+  transition:
+    opacity 0.28s var(--ease),
+    transform 0.28s var(--ease),
+    visibility 0.28s var(--ease),
+    background-color 0.2s var(--ease);
+}
+.asst-bouton[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+}
+.asst-bouton:hover {
+  background: var(--brown-deep);
+}
+.asst-bouton:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.asst-bouton svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+/* En-tête, fil, saisie : trois zones, seule celle du milieu défile. */
+.asst-panneau {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 58;
+  width: 380px;
+  max-height: 560px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: 0 24px 60px rgba(41, 28, 14, 0.32);
+  animation: asst-monte 0.28s var(--ease);
+}
+@keyframes asst-monte {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.asst-entete {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--card);
+}
+.asst-titre {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+.asst-sous-titre {
+  margin: 2px 0 0;
+  font-size: 0.76rem;
+  color: var(--brown);
+}
+.asst-fermer {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.asst-fermer:hover {
+  background: var(--surface);
+}
+.asst-fermer:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.asst-fil {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 8px;
+}
+.asst-bulle {
+  margin: 0;
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 16px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.asst-bulle--assistant {
+  align-self: flex-start;
+  background: var(--cream-hi);
+  border: 1px solid var(--line-soft);
+  color: var(--ink);
+  border-bottom-left-radius: 6px;
+}
+.asst-bulle--visiteur {
+  align-self: flex-end;
+  background: var(--brown);
+  color: var(--cream-hi);
+  border-bottom-right-radius: 6px;
+}
+
+.asst-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.asst-suggestion {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.asst-suggestion:hover {
+  background: var(--surface);
+}
+.asst-suggestion:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Trois points pendant l'attente. */
+.asst-attente {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 5px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border-bottom-left-radius: 6px;
+  background: var(--cream-hi);
+  border: 1px solid var(--line-soft);
+}
+.asst-attente span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--taupe);
+  animation: asst-points 1.1s infinite ease-in-out;
+}
+.asst-attente span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.asst-attente span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes asst-points {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  35% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.asst-erreur,
+.asst-recap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.asst-erreur {
+  background: rgba(110, 71, 59, 0.09);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.asst-erreur p,
+.asst-recap p {
+  margin: 0;
+  flex: 1 1 100%;
+}
+.asst-recap {
+  background: rgba(29, 168, 81, 0.1);
+  border: 1px solid rgba(29, 168, 81, 0.35);
+  color: var(--ink);
+}
+.asst-erreur a,
+.asst-recap a {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--brown-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.asst-saisie {
+  position: sticky;
+  bottom: 0;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line-soft);
+  background: var(--card);
+}
+.asst-champ {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 6px 6px 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--cream-hi);
+}
+.asst-champ:focus-within {
+  border-color: var(--brown);
+}
+.asst-champ textarea {
+  flex: 1 1 auto;
+  min-height: 38px;
+  max-height: 110px;
+  padding: 9px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  resize: none;
+  outline: none;
+}
+.asst-envoyer {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brown);
+  color: var(--cream-hi);
+  cursor: pointer;
+}
+.asst-envoyer:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.asst-envoyer:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.asst-note {
+  margin: 8px 2px 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--brown);
+}
+.asst-note a {
+  color: var(--brown-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.asst-vr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .asst-bouton {
+    width: 52px;
+    height: 52px;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  .asst-bouton svg {
+    width: 24px;
+    height: 24px;
+  }
+  /* Feuille plein écran qui monte du bas. */
+  .asst-panneau {
+    inset: 0;
+    width: auto;
+    max-height: none;
+    height: 100%;
+    border-radius: 0;
+    right: 0;
+    bottom: 0;
+  }
+  .asst-entete {
+    padding-top: calc(12px + env(safe-area-inset-top));
+  }
+  .asst-fil {
+    padding-bottom: 12px;
+  }
+  .asst-saisie {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asst-bouton {
+    transition: none;
+  }
+  .asst-panneau {
+    animation: none;
+  }
+  .asst-attente span {
+    animation: none;
+    opacity: 0.7;
+  }
+}

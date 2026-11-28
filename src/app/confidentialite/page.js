@@ -103,6 +103,17 @@ export default function Page() {
             donc pas de bandeau de consentement.
           </p>
 
+          <h2>L’assistant du site</h2>
+          <p>
+            La fenêtre « Assistant » envoie vos messages à <strong>DeepSeek</strong>
+            (sous-traitant, serveurs hors Union européenne) pour rédiger la
+            réponse, et les coordonnées que vous laissez (nom, email, besoin) sont
+            transmises à <strong>Brevo</strong> puis à Killian. Finalité : répondre
+            à votre demande. Conservation : 12 mois. Base légale : votre
+            consentement, matérialisé par le fait d’écrire dans la fenêtre. Ces
+            messages ne servent à rien d’autre : pas de profilage, pas de revente.
+          </p>
+
           <h2>Les polices et les images</h2>
           <p>
             Les polices d’affichage sont servies depuis ce site, pas depuis un
