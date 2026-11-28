@@ -1,23 +1,57 @@
 import { detailsOffres } from "@/content/offres";
 import { site, lienContact } from "@/content/site";
 import { realisations } from "@/content/realisations";
-import { etapes, etapesReservation } from "@/content/etapes";
 import { Revele } from "@/components/site/Revele";
 import { Section } from "@/components/site/Section";
 import { Bouton } from "@/components/site/Bouton";
-import { Deroulement } from "@/components/site/BlocFaq";
 import { CarteRealisation } from "@/components/site/CarteRealisation";
 import { JsonLd } from "@/components/site/JsonLd";
 import { servicePage, filAriane } from "@/content/donnees-structurees";
 
+/* Mention à rendre cliquable dans un texte fourni par le contenu.
+   Le texte n'est pas réécrit : on ne remplace qu'un nom de produit par un lien
+   vers sa page, en gardant les mots exacts. */
+const LIENS_CONNUS = [{ nom: "Ti-Boutik", href: "https://ti-boutik.fr" }];
+
+function TexteLie({ texte }) {
+  const trouve = LIENS_CONNUS.filter((lien) => texte.includes(lien.nom));
+  if (trouve.length === 0) return texte;
+
+  /* Un seul lien connu par phrase aujourd'hui ; le découpage reste générique
+     pour que l'ajout d'un deuxième nom ne demande pas de code. */
+  let morceaux = [texte];
+  for (const lien of trouve) {
+    morceaux = morceaux.flatMap((morceau, index) => {
+      if (typeof morceau !== "string" || !morceau.includes(lien.nom)) return [morceau];
+      const [avant, ...reste] = morceau.split(lien.nom);
+      return [
+        avant,
+        <a
+          key={`${lien.nom}-${index}`}
+          href={lien.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {lien.nom}
+        </a>,
+        reste.join(lien.nom),
+      ];
+    });
+  }
+  return morceaux;
+}
+
 // Gabarit commun aux trois pages d'offre. Une seule mise en page, trois
 // contenus : la donnée vient de src/content/offres.js.
+//
+// Ordre des sections : en-tête, situation, ce que ça change, cas réel,
+// ce qui est compris, pour qui / pas pour qui, ce qu'il faut fournir,
+// carte de prix et exemples.
 export function PageService({ offreId }) {
   const offre = detailsOffres[offreId];
   const exemples = realisations.filter((realisation) =>
     offre.exemples.includes(realisation.nom)
   );
-  const deroule = offreId === "reservation" ? etapesReservation : etapes;
 
   return (
     <>
@@ -31,6 +65,8 @@ export function PageService({ offreId }) {
           { nom: offre.nom, chemin: offre.chemin },
         ])}
       />
+
+      {/* 1. En-tête */}
       <section className="entete-page">
         <div className="wrap">
           <Revele as="p" className="label">
@@ -52,12 +88,73 @@ export function PageService({ offreId }) {
         </div>
       </section>
 
+      {/* 2. Ce qui se passe aujourd'hui */}
+      <Section id="aujourdhui" titre={offre.situation.titre} serre>
+        <Revele className="situation">
+          <p>{offre.situation.texte}</p>
+          <ul className="signes">
+            {offre.situation.signes.map((signe) => (
+              <li key={signe}>{signe}</li>
+            ))}
+          </ul>
+        </Revele>
+      </Section>
+
+      {/* 3. Ce que ça change — remplace l'ancien bloc qui affichait `faits` */}
+      <Section
+        id="changement"
+        titre={
+          <>
+            Ce que ça change, <span className="serif">pour vous.</span>
+          </>
+        }
+        serre
+      >
+        <ul className="changements">
+          {offre.changement.map((point) => (
+            <li key={point.titre}>
+              <h3>{point.titre}</h3>
+              <p>{point.texte}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* 4. Un cas réel — encart, pas une citation */}
+      <Section
+        id="cas"
+        titre={
+          <>
+            Un cas réel : <span className="serif">{offre.cas.client}.</span>
+          </>
+        }
+        serre
+      >
+        <Revele className="cas">
+          <dl>
+            <div>
+              <dt>Avant</dt>
+              <dd>{offre.cas.avant}</dd>
+            </div>
+            <div>
+              <dt>Ce qui a été fait</dt>
+              <dd>{offre.cas.fait}</dd>
+            </div>
+            <div>
+              <dt>Aujourd’hui</dt>
+              <dd>{offre.cas.apres}</dd>
+            </div>
+          </dl>
+        </Revele>
+      </Section>
+
+      {/* 5 à 7 + carte de prix */}
       <section className="sect" style={{ paddingTop: "18px" }}>
         <div className="wrap">
           <div className="fiche">
             <div className="corps">
               <Revele>
-                <h2 style={{ marginTop: 0 }}>Qu’est-ce qui est compris dans le prix ?</h2>
+                <h2 style={{ marginTop: 0 }}>Ce qui est compris dans le prix</h2>
                 <ul className="puces">
                   {offre.inclus.map((point) => (
                     <li key={point}>{point}</li>
@@ -65,19 +162,26 @@ export function PageService({ offreId }) {
                 </ul>
               </Revele>
 
-              <Revele delai={60}>
-                <h2>Qu’est-ce que ça change pour vous ?</h2>
+              <Revele delai={60} id="pour-qui">
+                <h2>Pour qui, et <span className="serif">pas pour qui.</span></h2>
                 <ul className="puces">
-                  {offre.faits.map((point) => (
+                  {offre.pourQui.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+                <p className="nuance">
+                  <TexteLie texte={offre.pasPourQui} />
+                </p>
+              </Revele>
+
+              <Revele delai={120}>
+                <h2>Ce qu’il me faut <span className="serif">de vous.</span></h2>
+                <ul className="puces">
+                  {offre.attendus.map((point) => (
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
               </Revele>
-
-              <Revele delai={120}>
-                <h2>Comment ça se passe ?</h2>
-              </Revele>
-              <Deroulement etapes={deroule} />
             </div>
 
             <Revele delai={80} className="carte-prix">
@@ -115,6 +219,7 @@ export function PageService({ offreId }) {
         </div>
       </section>
 
+      {/* 8. Exemples */}
       {exemples.length > 0 && (
         <Section
           id="exemples"

@@ -813,3 +813,116 @@ volontairement avec des adresses de test :
 - Captures : `shots-verif/asst-invitation.png`, `asst-invitation-accueil.png`,
   `asst-attente-reduced.png`, `asst-desktop-avatars.png`, `asst-desktop-fil-recap.png`,
   `asst-mobile-fil.png` (dossier non versionné).
+
+---
+
+# Pages d'offre : situation, changement, cas réel (29/11)
+
+## 40. Ordre des sections — relevé sur le HTML servi
+
+Les trois pages, dans l'ordre exact du DOM :
+
+```
+entete-page > aujourdhui > changement > cas > sect (inclus, pour qui, attendus + carte prix) > exemples
+```
+
+Titres rendus (relevés dans `out/services/*/index.html`, puis sur le site) :
+
+| # | Vitrine | Boutique | Réservation |
+|---|---|---|---|
+| 1 | Site vitrine, à partir de 500 €. | Boutique en ligne, à partir de 800 €. | Site de réservation, sur devis. |
+| 2 | Ce qui se passe aujourd’hui | Ce qui se passe aujourd’hui | Ce qui se passe aujourd’hui |
+| 3 | Ce que ça change, *pour vous.* | idem | idem |
+| 4 | Un cas réel : *Univers Clean.* | Un cas réel : *Mimosa.* | Un cas réel : *Terrasigne.* |
+| 5 | Ce qui est compris dans le prix | idem | idem |
+| 6 | Pour qui, et *pas pour qui.* | idem | idem |
+| 7 | Ce qu’il me faut *de vous.* | idem | idem |
+| 8 | Un site qui fait ça, *en ligne aujourd’hui.* + carte de prix | idem | idem |
+
+Contenu effectivement présent sur les trois pages :
+`signes 3 | changements 3 | cas 3 (Avant / Ce qui a été fait / Aujourd’hui) | inclus 6,6,5 | attendus 3`.
+Aucune section vide (hauteurs mesurées toutes > 0), aucun texte coupé
+(`scrollWidth > clientWidth` : 0 élément fautif), aucun débordement
+(`scrollWidth = innerWidth` aux deux largeurs).
+
+## 41. Hauteurs mesurées, avant / après
+
+À 390 px (écran de 844 px) :
+
+| Page | Avant | Après | Écrans |
+|---|---|---|---|
+| /services/site-vitrine/ | 3 237 px | **4 303 px** | 3,84 → **5,10** |
+| /services/boutique-en-ligne/ | 3 122 px | **4 153 px** | 3,70 → **4,92** |
+| /services/site-de-reservation/ | 3 194 px | **4 100 px** | 3,78 → **4,86** |
+
+Sous les ~7 écrans demandés sans rien supprimer : les cinq blocs ajoutés tiennent
+en 1,1 à 1,3 écran de plus. Compactage appliqué sur mobile uniquement :
+`.sect--serre` à 22 px, changement en une colonne avec filets resserrés, encart du
+cas à 18 px de padding, `.nuance` à 0,88 rem, puces des listes à 8 px d'écart.
+
+À 1440 px : 3 689 / 3 660 / 3 602 px, `scrollWidth 1425` (largeur de fenêtre moins
+la barre de défilement).
+
+## 42. Contraste
+
+Les étiquettes *Avant / Ce qui a été fait / Aujourd’hui* étaient en taupe sur
+crème : **2,67:1**, sous le seuil de 4,5:1 pour un texte de 11,5 px. Passées en
+moka : **6,82:1** (vérifié en ligne, `rgb(110, 71, 59)`).
+
+Repères mesurés sur le fond de l'encart (`#f5ecdd`) : taupe 2,67 · moka 6,82 ·
+moka profond 8,79 · encre 14,15. Le texte des signes et des changements est en
+moka sur crème (6,8:1), les traits de puce en taupe sont décoratifs.
+
+## 43. Cartes de l’accueil avec les nouvelles accroches
+
+| Largeur | Hauteur de chaque carte | Haut de carte | Bouton |
+|---|---|---|---|
+| 1440 px | 487 / 487 / 487 | 2 503 / 2 503 / 2 503 | y = 409 dans les trois |
+| 390 px | 314 / 341 / 312 | empilées | — |
+
+À 1440 les trois cartes sont à la même hauteur et les boutons à la même
+ordonnée : les accroches plus longues n'ont pas cassé l'alignement. À 390 elles
+s'empilent (une par ligne), donc les hauteurs diffèrent par nature — vérifié
+visuellement, aucun débordement.
+
+## 44. Le lien Ti-Boutik a changé de page en cours de route
+
+Le ticket demandait de rendre « Ti-Boutik » cliquable dans `pasPourQui` de
+**l'offre vitrine**. Entre ma lecture du contenu et le build, `src/content/offres.js`
+a été modifié (par un autre intervenant : le fichier est modifié mais **non
+commité**, HEAD est resté `d85ffe9`). Résultat :
+
+- **vitrine** : le texte ne mentionne plus Ti-Boutik — « Vous vendez des produits ?
+  Il vous faut la boutique en ligne, pas une vitrine… ». Aucun lien, et c'est
+  cohérent.
+- **boutique** : la mention est là, et elle est cliquable. Vérifié sur le site :
+
+```html
+Prenez <a href="https://ti-boutik.fr" target="_blank" rel="noopener noreferrer">Ti-Boutik</a>,
+mon propre outil : 39 €/mois sans engagement…
+```
+
+Le mécanisme (`TexteLie`) ne réécrit rien : il repère le nom connu dans la phrase
+fournie et l'entoure d'un lien. Si la mention revient sur la vitrine, le lien
+apparaîtra sans toucher au code.
+
+**À savoir** : ce déploiement a embarqué trois fichiers modifiés par un autre
+intervenant et non commités (`src/app/page.js`, `src/content/offres.js`,
+`api/chat.js`). Je ne les ai **pas** commités — `api/` est hors de mon périmètre
+et les deux autres ne sont pas mon travail. Le site en ligne les contient donc
+déjà ; c'est à leur auteur de les commiter.
+
+## 45. Écarts à valider
+
+- **« Comment ça se passe ? » (les étapes) a disparu de ces pages.** L'ordre
+  demandé ne le mentionne pas, et il faisait doublon avec « Ce qu’il me faut de
+  vous » et la mention *Vous validez la maquette avant que je code* de la carte de
+  prix. La donnée (`etapes.js`) est intacte : si tu le veux de retour, je le
+  remets en quatre lignes compactes.
+- **Le champ `alternative` apparu dans l'offre boutique** n'est pas affiché : il
+  n'était pas dans la liste des blocs à rendre. Dis-moi s'il doit l'être.
+- `faits` n'est plus affiché (remplacé par `changement`), comme demandé ; la
+  donnée reste dans `offres.js`.
+- Captures : `shots-verif/svc-1440-{vitrine,boutique,reservation}-full.png`,
+  `shots-verif/svc-390-{…}-full.png`, `accueil-cartes-1440-full.png`,
+  `accueil-cartes-390-full.png` (dossier non versionné).
