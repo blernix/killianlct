@@ -926,3 +926,91 @@ déjà ; c'est à leur auteur de les commiter.
 - Captures : `shots-verif/svc-1440-{vitrine,boutique,reservation}-full.png`,
   `shots-verif/svc-390-{…}-full.png`, `accueil-cartes-1440-full.png`,
   `accueil-cartes-390-full.png` (dossier non versionné).
+
+---
+
+# Pages d'offre : étapes et réalisation unique (29/11, seconde passe)
+
+## 46. « Comment ça se passe ? » est revenu, compact
+
+Réutilise `etapes.js` / `etapesReservation.js` via le composant `Deroulement`
+existant : aucun texte réécrit. Placé **dans la fiche, après « Ce qui est
+compris dans le prix » et avant « Pour qui, et pas pour qui »**.
+
+| Largeur | Disposition | Hauteur du bloc |
+|---|---|---|
+| 1440 px | une ligne de 4 colonnes (138 à 151 px chacune) | ≈ 215 px |
+| 390 px | grille 2 × 2 (171 px par case) | 276 px (325 pour la réservation) |
+
+À 1440 la grille reste dans la colonne de contenu, la carte de prix glisse à
+droite comme avant. Resserrage appliqué : `margin-top` 24 px, cases à 18 px de
+padding, numéros à 32 px ; sur mobile, cases à 8/9 px et textes à 0,86 / 0,78 rem
+(tous les mots sont là, seules les respirations changent).
+
+## 47. Réalisation unique : carte large au lieu d'une carte orpheline
+
+| Page | Exemples | Rendu |
+|---|---|---|
+| /services/site-vitrine | 3 | rail, titre « **Des** sites qui font ça » |
+| /services/boutique-en-ligne | 1 (Mimosa) | carte large 900 × 392 px, `flex-direction: row`, centrée, titre « **Un** site qui fait ça » |
+| /services/site-de-reservation | 1 (Terrasigne) | carte large 900 × 434 px, titre au singulier |
+
+Capture à gauche (52 %), texte à droite : secteur, nom, ce qui a été fait, la
+liste du travail, le lien. Sur mobile elle repasse en colonne (350 px de large).
+La pastille de numéro a été retirée de cette carte : le numéro figurait déjà dans
+la ligne « 02 · Bar crêperie · Saint-Claude ».
+
+`BlocRealisation` a gagné deux options **facultatives** (`niveau`, `numero`), par
+défaut identiques à l'existant : la page /realisations n'a pas changé.
+
+## 48. Vides entre sections à 1440 px
+
+Bande mesurée du dernier élément visible d'une section au premier de la suivante
+(étiquettes comprises) :
+
+```
+vitrine      : 75 · 88 · 112 · 95 · 90   → max 112 px
+boutique     : 75 · 88 · 112 · 95 · 90   → max 112 px
+réservation  : 75 · 88 · 112 · 95 · 90   → max 112 px
+```
+
+Aucun vide de plus de 120 px. Avant cette passe, la bande avant les exemples
+faisait **248 px** (`sect--serre` et `sect--fiche` resserrés, section exemples en
+`serre`).
+
+## 49. Hauteurs
+
+| Page | 1440 px | 390 px | Écrans à 390 |
+|---|---|---|---|
+| /services/site-vitrine | 3 782 px | **4 494 px** | **5,32** |
+| /services/boutique-en-ligne | 3 590 px | **4 528 px** | **5,36** |
+| /services/site-de-reservation | 3 765 px | **4 634 px** | **5,49** |
+
+Les trois passent sous les ~5,5 écrans demandés, sans rien supprimer. Aucun
+débordement (`scrollWidth 390 = innerWidth`), aucun texte coupé
+(`scrollWidth > clientWidth` : 0 élément sur les trois pages).
+
+Détail du chemin : la première version avec les étapes sortait à 4 810 / 4 875 /
+4 953 px (5,7 à 5,9 écrans) ; le passage des étapes en 2 × 2 et un resserrage des
+encarts (cas, nuance, listes, carte large) ont ramené 300 à 320 px.
+
+## 50. Ordre des `h2`, relevé sur le site
+
+Identique sur les trois pages :
+
+```
+1. Ce qui se passe aujourd’hui
+2. Ce que ça change, pour vous.
+3. Un cas réel : Univers Clean. / Mimosa. / Terrasigne.
+4. Ce qui est compris dans le prix
+5. Comment ça se passe ?
+6. Pour qui, et pas pour qui.
+7. Ce qu’il me faut de vous.
+8. Des sites qui font ça / Un site qui fait ça, en ligne aujourd’hui.
+```
+
+En-tête (`h1`) puis CTA dans la carte de prix, comme demandé.
+
+Captures : `shots-verif/svc-1440-{vitrine,boutique,reservation}-full.png` (page
+entière, échelle 0,45), `svc-390-{…}-full.png`, `etapes-1440.png`,
+`etapes-390-{…}.png`, `carte-large-boutique.png` (dossier non versionné).

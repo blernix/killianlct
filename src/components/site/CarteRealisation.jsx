@@ -44,16 +44,19 @@ export function CarteRealisation({ realisation }) {
   );
 }
 
-// Bloc complet pour la page /realisations (grille).
-export function BlocRealisation({ realisation, delai = 0 }) {
+// Bloc complet pour la page /realisations (grille), et pour la mise en avant
+// d'une réalisation unique sur une page d'offre — où le titre de la carte doit
+// descendre d'un niveau sous le titre de section.
+export function BlocRealisation({ realisation, delai = 0, niveau = 2, numero = true }) {
+  const Titre = niveau === 3 ? "h3" : "h2";
   return (
     <Revele as="article" delai={delai} className="real">
-      <CaptureRealisation realisation={realisation} />
+      <CaptureRealisation realisation={realisation} numero={numero} />
       <div className="real-corps">
         <p className="sector">
           {realisation.numero} · {realisation.metier} · {realisation.ville}
         </p>
-        <h2>{realisation.nom}</h2>
+        <Titre>{realisation.nom}</Titre>
         <p className="fait">{realisation.fait}</p>
         <ul className="quoi">
           {realisation.quoi.map((point) => (

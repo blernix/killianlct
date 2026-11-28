@@ -1,10 +1,15 @@
 import { detailsOffres } from "@/content/offres";
 import { site, lienContact } from "@/content/site";
 import { realisations } from "@/content/realisations";
+import { etapes, etapesReservation } from "@/content/etapes";
 import { Revele } from "@/components/site/Revele";
 import { Section } from "@/components/site/Section";
 import { Bouton } from "@/components/site/Bouton";
-import { CarteRealisation } from "@/components/site/CarteRealisation";
+import { Deroulement } from "@/components/site/BlocFaq";
+import {
+  BlocRealisation,
+  CarteRealisation,
+} from "@/components/site/CarteRealisation";
 import { JsonLd } from "@/components/site/JsonLd";
 import { servicePage, filAriane } from "@/content/donnees-structurees";
 
@@ -52,6 +57,8 @@ export function PageService({ offreId }) {
   const exemples = realisations.filter((realisation) =>
     offre.exemples.includes(realisation.nom)
   );
+  const deroule = offreId === "reservation" ? etapesReservation : etapes;
+  const unSeulExemple = exemples.length === 1;
 
   return (
     <>
@@ -149,7 +156,7 @@ export function PageService({ offreId }) {
       </Section>
 
       {/* 5 à 7 + carte de prix */}
-      <section className="sect" style={{ paddingTop: "18px" }}>
+      <section className="sect sect--fiche">
         <div className="wrap">
           <div className="fiche">
             <div className="corps">
@@ -160,6 +167,11 @@ export function PageService({ offreId }) {
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
+              </Revele>
+
+              <Revele delai={30} className="etapes">
+                <h2>Comment ça se passe <span className="serif">?</span></h2>
+                <Deroulement etapes={deroule} />
               </Revele>
 
               <Revele delai={60} id="pour-qui">
@@ -224,18 +236,28 @@ export function PageService({ offreId }) {
         <Section
           id="exemples"
           label="Exemples"
+          serre
           titre={
             <>
-              Un site qui fait ça,{" "}
+              {unSeulExemple ? "Un site qui fait ça," : "Des sites qui font ça,"}{" "}
               <span className="serif">en ligne aujourd’hui.</span>
             </>
           }
         >
-          <ul className="rail" style={{ paddingLeft: 0, paddingRight: 0 }}>
-            {exemples.map((realisation) => (
-              <CarteRealisation key={realisation.slug} realisation={realisation} />
-            ))}
-          </ul>
+          {unSeulExemple ? (
+            /* Une seule réalisation : une carte posée seule dans un rail se lit
+               comme un portfolio incomplet. On en fait une mise en avant
+               horizontale, centrée. */
+            <div className="exemple-large">
+              <BlocRealisation realisation={exemples[0]} niveau={3} numero={false} />
+            </div>
+          ) : (
+            <ul className="rail" style={{ paddingLeft: 0, paddingRight: 0 }}>
+              {exemples.map((realisation) => (
+                <CarteRealisation key={realisation.slug} realisation={realisation} />
+              ))}
+            </ul>
+          )}
         </Section>
       )}
     </>

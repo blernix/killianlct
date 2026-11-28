@@ -3025,8 +3025,14 @@ section[id] {
    signes sont des symptômes, pas des promesses : un trait discret, pas une
    coche verte. Le cas réel est un encart, pas une citation : on ne fait pas
    parler le client, donc pas de guillemets. */
+/* Rythme resserré sur les pages d'offre : deux sections voisines ne doivent pas
+   laisser une bande vide de plus de 120 px à 1440 px. */
 .sect--serre {
-  padding-block: clamp(30px, 4vw, 52px);
+  padding-block: clamp(26px, 3.2vw, 46px);
+}
+/* La fiche (prix + puces) porte déjà sa propre respiration : peu en haut. */
+.sect--fiche {
+  padding-block: 18px 44px;
 }
 .situation p {
   margin-top: 14px;
@@ -3132,6 +3138,32 @@ ul.changements p {
 }
 
 @media (max-width: 700px) {
+  /* Les quatre étapes passent en 2 × 2 : quatre lignes pleine largeur coûtent
+     430 px, la grille 2 × 2 environ 240 px. */
+  .etapes .steps {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 14px;
+  }
+  .etapes .step {
+    display: block;
+    padding: 10px 10px 12px;
+  }
+  .etapes .step .n {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+  }
+  .etapes .step h3 {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    line-height: 1.25;
+  }
+  .etapes .step p {
+    margin-top: 4px;
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
   ul.changements {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -3153,7 +3185,10 @@ ul.changements p {
     gap: 13px;
   }
   .sect--serre {
-    padding-block: 22px;
+    padding-block: 18px;
+  }
+  .sect--fiche {
+    padding-block: 8px 18px;
   }
   .nuance {
     margin-top: 16px;
@@ -3166,5 +3201,137 @@ ul.changements p {
   .fiche ul.puces {
     gap: 8px;
     margin-top: 12px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Pages d'offre : les quatre étapes, et la réalisation unique
+   -------------------------------------------------------------------------- */
+/* Les étapes tiennent sur une ligne (grille de 4 posée dans .steps) : c'est une
+   réponse courte à « et concrètement, on fait comment ? », pas un chapitre. */
+.etapes .steps {
+  margin-top: 24px;
+}
+.etapes .step {
+  padding: 18px 18px 20px;
+}
+.etapes .step .n {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+.etapes .step h3 {
+  margin-top: 12px;
+  font-size: 1rem;
+}
+.etapes .step p {
+  margin-top: 6px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+/* Une seule réalisation : carte large, capture à gauche, texte à droite,
+   centrée. Deux cartes ou plus : le rail habituel. */
+.exemple-large {
+  max-width: 900px;
+  margin-inline: auto;
+}
+.exemple-large .real {
+  flex-direction: row;
+  align-items: stretch;
+  padding: 12px;
+}
+.exemple-large .work-img {
+  flex: 0 0 52%;
+  align-self: stretch;
+}
+.exemple-large .work-img img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+.exemple-large .real-corps {
+  justify-content: center;
+  padding: 20px 26px;
+}
+
+@media (max-width: 700px) {
+  .etapes .steps {
+    margin-top: 18px;
+  }
+  .etapes .step {
+    padding: 12px 12px 14px;
+  }
+  .exemple-large .real {
+    flex-direction: column;
+    padding: 10px;
+  }
+  .exemple-large .work-img {
+    flex: none;
+  }
+  .exemple-large .work-img img {
+    aspect-ratio: 16 / 10;
+    height: auto;
+  }
+  .exemple-large .real-corps {
+    padding: 12px 10px 14px;
+    gap: 6px;
+  }
+  .exemple-large .real-corps .quoi {
+    gap: 4px;
+    font-size: 0.85rem;
+  }
+  /* Deuxième resserrage : les quatre étapes et les encarts coûtent cher sur un
+     écran de 390 px. On garde tous les textes, on réduit les respirations. */
+  .etapes .step {
+    padding: 8px 9px 10px;
+  }
+  .etapes .step .n {
+    width: 24px;
+    height: 24px;
+    font-size: 0.76rem;
+  }
+  .etapes .step h3 {
+    margin-top: 6px;
+    font-size: 0.86rem;
+  }
+  .etapes .step p {
+    margin-top: 3px;
+    font-size: 0.78rem;
+    line-height: 1.3;
+  }
+  .cas {
+    margin-top: 12px;
+    padding: 14px 12px;
+  }
+  .cas dl {
+    gap: 10px;
+  }
+  .cas dd {
+    line-height: 1.45;
+  }
+  .nuance {
+    margin-top: 12px;
+    padding: 10px 11px;
+    font-size: 0.86rem;
+  }
+  .fiche h2 {
+    margin-top: 20px;
+  }
+  .fiche ul.puces {
+    gap: 6px;
+    margin-top: 10px;
+  }
+  ul.changements {
+    gap: 10px;
+  }
+  ul.changements p {
+    line-height: 1.45;
+    font-size: 0.9rem;
+  }
+  ul.signes {
+    gap: 7px;
   }
 }
