@@ -3676,3 +3676,29 @@ ul.changements p {
 .entete-actions {
   margin-top: 26px;
 }
+
+/* Situation d'une page d'offre : le constat à gauche, les signes à droite.
+   Sans grille, la carte blanche laissait une moitié vide et personne ne
+   savait de quoi elle parlait. */
+.duo-situation {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.signes-bloc .label {
+  margin-bottom: 12px;
+}
+@media (max-width: 860px) {
+  .duo-situation {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+/* Qui est ce client, où, et ce qu'il avait avant : sans ça, « Avant » ne
+   veut rien dire pour quelqu'un qui n'a pas suivi le projet. */
+.cas-contexte {
+  max-width: var(--mesure);
+  margin-bottom: 20px;
+  color: var(--brown);
+}

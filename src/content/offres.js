@@ -122,6 +122,8 @@ export const detailsOffres = {
     ],
     cas: {
       client: "Univers Clean",
+      contexte:
+        "Univers Clean, entreprise de nettoyage en Seine-et-Marne. Son site, il l’avait fait lui-même sur Wix quelques années plus tôt : il ne s’affichait pas sur un téléphone, et personne ne le trouvait.",
       avant:
         "Un site Wix fait maison, pensé sur ordinateur, illisible sur téléphone. Aucune base technique, aucun référencement.",
       fait: "Refonte complète : structure lisible, version mobile soignée, bases propres pour être trouvé.",
@@ -136,6 +138,10 @@ export const detailsOffres = {
     ],
     pasPourQui:
       "Vous vendez des produits ? Il vous faut la boutique en ligne, pas une vitrine. Et si votre site actuel est récent et vous convient, une refonte n’a pas d’intérêt.",
+    pasPourQuiLien: {
+      href: "/services/boutique-en-ligne",
+      libelle: "Voir la boutique en ligne",
+    },
     attendus: [
       "Vos prestations, vos tarifs, vos horaires",
       "Quelques photos — je vous dis comment les prendre si besoin",
@@ -195,6 +201,8 @@ export const detailsOffres = {
     ],
     cas: {
       client: "Mimosa",
+      contexte:
+        "Mimosa, bar crêperie à Saint-Claude. Elle n’avait pas de site et n’en voulait pas ; ce qui lui manquait, c’était de prendre les commandes à l’avance, sans passer par un appel.",
       avant:
         "Pas de site, et pas envie d’en avoir un. Ce qui manquait, c’était de pouvoir prendre les commandes à l’avance.",
       fait:
@@ -269,6 +277,8 @@ export const detailsOffres = {
     ],
     cas: {
       client: "Terrasigne",
+      contexte:
+        "Terrasigne, soins holistiques en Guadeloupe. Elle venait de se lancer : pas de site, et les rendez-vous se prenaient au message, un par un.",
       avant:
         "Lancement d’activité : pas de site, et pas encore de façon de prendre les rendez-vous autrement qu’au message.",
       fait:

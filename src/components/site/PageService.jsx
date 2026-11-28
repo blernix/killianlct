@@ -108,14 +108,21 @@ export function PageService({ offreId }) {
 
       {/* 2. Ce qui se passe aujourd'hui */}
       <Section id="aujourdhui" titre={offre.situation.titre}>
-        <Revele className="situation">
-          <p>{offre.situation.texte}</p>
-          <ul className="signes">
-            {offre.situation.signes.map((signe) => (
-              <li key={signe}>{signe}</li>
-            ))}
-          </ul>
-        </Revele>
+        {/* Pas de carte : le texte se lit à taille de lecture, et la liste des
+            signes occupe la colonne de droite au lieu de laisser un vide. */}
+        <div className="duo-situation">
+          <Revele as="p" className="lead">
+            {offre.situation.texte}
+          </Revele>
+          <Revele delai={80} className="signes-bloc">
+            <p className="label">Ça se voit comme ça</p>
+            <ul className="signes">
+              {offre.situation.signes.map((signe) => (
+                <li key={signe}>{signe}</li>
+              ))}
+            </ul>
+          </Revele>
+        </div>
       </Section>
 
       {/* 3. Ce que ça change — remplace l'ancien bloc qui affichait `faits` */}
@@ -126,7 +133,7 @@ export function PageService({ offreId }) {
             Ce que ça change, <span className="serif">pour vous.</span>
           </>
         }
-        
+        chapo="Trois choses que votre site fait à votre place, une fois en ligne. Rien de plus."
       >
         <ul className="changements">
           {offre.changement.map((point) => (
@@ -149,6 +156,7 @@ export function PageService({ offreId }) {
         
       >
         <Revele className="cas">
+          {offre.cas.contexte && <p className="cas-contexte">{offre.cas.contexte}</p>}
           <dl>
             <div>
               <dt>Avant</dt>
@@ -203,16 +211,13 @@ export function PageService({ offreId }) {
                 <p className="nuance">
                   <TexteLie texte={offre.pasPourQui} />
                 </p>
+                {offre.pasPourQuiLien && (
+                  <Bouton href={offre.pasPourQuiLien.href} variante="ghost">
+                    {offre.pasPourQuiLien.libelle}
+                  </Bouton>
+                )}
               </Revele>
 
-              <Revele delai={120}>
-                <h2>Ce qu’il me faut <span className="serif">de vous.</span></h2>
-                <ul className="puces">
-                  {offre.attendus.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </Revele>
             </div>
 
             <Revele delai={80} className="carte-prix">
