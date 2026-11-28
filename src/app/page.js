@@ -151,22 +151,6 @@ export default function Accueil() {
       <Section id="apropos" entete={false}>
         <div className="about">
           <Revele className="card-visite">
-            <picture className="cv-avatar">
-              <source
-                type="image/webp"
-                srcSet="/avatars/killian-portrait-256.webp 256w, /avatars/killian-portrait-512.webp 512w"
-                sizes="180px"
-              />
-              <img
-                src="/avatars/killian-portrait-256.webp"
-                alt="Avatar de Killian Lecrut."
-                width="256"
-                height="315"
-                sizes="180px"
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
             <p className="cv-name">{site.nom}</p>
             <p className="cv-role">{site.metier}</p>
             <dl>

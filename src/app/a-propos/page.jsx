@@ -51,21 +51,15 @@ export default function Page() {
 
         <div className="about about--portrait">
           <Revele as="figure" className="portrait">
-            <picture>
-              <source
-                type="image/webp"
-                srcSet="/avatars/killian-a-propos-720.webp 720w, /avatars/killian-a-propos-1440.webp 1440w"
-                sizes="(max-width: 760px) 100vw, 380px"
-              />
-              <img
-                src="/avatars/killian-a-propos-720.webp"
-                alt="Killian Lecrut, développeur web indépendant — avatar généré d'après ses photos."
-                width="720"
-                height="886"
-                sizes="(max-width: 760px) 100vw, 380px"
-                decoding="async"
-              />
-            </picture>
+            <img
+              src="/avatars/killian-buste-420.webp"
+              srcSet="/avatars/killian-buste-420.webp 420w, /avatars/killian-buste-647.webp 647w"
+              sizes="(max-width: 760px) 100vw, 420px"
+              alt="Killian Lecrut, développeur web indépendant — avatar généré d'après ses photos."
+              width="647"
+              height="479"
+              decoding="async"
+            />
             <figcaption className="portrait-legende">
               Avatar généré d&rsquo;après mes photos.
             </figcaption>

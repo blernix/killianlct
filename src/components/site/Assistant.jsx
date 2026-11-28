@@ -442,7 +442,7 @@ export function Assistant() {
 
       {invitation && !masque && (
         <div className="asst-invitation" role="status">
-          <Avatar taille={32} />
+          <Avatar taille={32} tete />
           <p>{INVITATION_TEXTE}</p>
           <div className="asst-invitation-actions">
             <button
@@ -477,7 +477,7 @@ export function Assistant() {
           data-masque-flottant="assistant"
         >
           <header className="asst-entete">
-            <Avatar />
+            <Avatar tete />
             <div className="asst-entete-texte">
               <p className="asst-titre" id="asst-titre">
                 Assistant

@@ -1290,3 +1290,49 @@ pose donc bien sans ombre ni bordure ajoutée.
 7 pages en 200 · `/avatars/*.webp` : 200 et `image/webp` pour les quatre · `scrollWidth = innerWidth`
 à 390 sur les 7 pages · `eslint` 0 · build vert (136 fichiers, 2 243 ko, aucun secret) · 35 blocs
 JSON-LD, 1 `Person`.
+
+---
+
+# Avatar : buste détouré + tête dans l'assistant (29/11)
+
+## 73. La version carte est annulée
+
+`public/avatars/killian-a-propos-1440.webp`, `-720.webp`, `killian-portrait-512.webp` et
+`-256.webp` sont supprimés du dépôt **et de la cible de déploiement** (le `tar` n'efface rien) :
+`/avatars/killian-a-propos-720.webp` et `/avatars/killian-portrait-512.webp` répondent **404**.
+`grep` de `killian-a-propos`, `killian-portrait`, `cv-avatar` dans `src/` : **aucune occurrence**.
+Le portrait de la carte de visite de l'accueil est retiré (HTML et CSS `.cv-avatar`) : deux
+apparitions suffisent.
+
+## 74. Le buste, page à propos
+
+`killian-buste-647.webp` (647x479, 24 782 o) et `-420.webp` (15 376 o), RGBA, alpha 0 a 255,
+**coins réellement transparents** (premier pixel `(0,0,0,0)`).
+
+`<img>` simple : `src` 420, `srcSet` 420w/647w, `sizes="(max-width: 760px) 100vw, 420px"`,
+`width="647" height="479"`. Mesuré à 1440 : image **420 x 311**, styles calculés
+`border-radius: 0px`, `box-shadow: none`, `border: 0`, `background: rgba(0,0,0,0)` — **le
+détourage est le cadre**. Colonne passée de 380 à **420 px** ; alignement sur le premier paragraphe
+toujours exact (image y=554, paragraphe y=554). Légende 13,44 px en `--brown-mid`, sous l'image.
+A 390 : **320 x 237**, centrée (x=35, centre 195 sur 390), puis le texte.
+
+## 75. La tête dans l'assistant
+
+`Avatar` gagne une variante `tete` : la marque `avatar.svg` reste dans les bulles de conversation,
+la tête `killian-tete-128.png` prend l'en-tête et la bulle d'invitation. `.asst-avatar--tete` retire
+la pastille moka et le `border-radius` (le PNG est rond, un rayon rognerait le visage) ; le point
+vert reste. Mesuré : en-tête **40 x 40**, `width`/`height` 40, image chargée (128x128 naturels),
+fond transparent sur le conteneur et sur l'image, `border-radius: 0`, point `rgb(29,168,81)`.
+Invitation : **32 x 32**, même source, point présent, apparue à 74 s. Favicon et marque inchangés.
+
+Le PNG n'est transparent qu'en dehors du cercle (21 % de pixels à alpha 0) : l'intérieur du rond est
+un fond crème opaque, comportement attendu d'une pastille de profil. A l'écran la tête tourne
+proprement dans le rond, sans carré.
+
+## 76. Vérifications
+
+7 pages en 200 · buste et tête servis en **200** (`image/webp`, `image/png`), 420/64/40 aussi ·
+anciennes cartes **404** · `scrollWidth = innerWidth` à 390 sur les 7 pages (`/a-propos` 3 393 px,
+accueil 8 114) · `eslint` 0 · build vert (136 fichiers, 2 241 ko, aucun secret) · 35 blocs JSON-LD,
+1 `Person`. Captures : `shots-verif/avatar2-apropos-1440.png`, `-390.png`,
+`avatar2-assistant-entete.png`, `avatar2-assistant-invitation.png`.

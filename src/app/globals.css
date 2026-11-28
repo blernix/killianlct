@@ -1211,7 +1211,7 @@ section[id] {
    déjà dans l'image, on ne les redouble pas. */
 .about--portrait {
   margin-top: var(--para-espace);
-  grid-template-columns: 380px minmax(0, 1fr);
+  grid-template-columns: 420px minmax(0, 1fr);
   grid-template-rows: auto auto;
   align-items: start;
   row-gap: clamp(28px, 3vw, 40px);
@@ -1235,6 +1235,7 @@ section[id] {
   margin: var(--para-espace) 0 0;
   width: 100%;
 }
+/* Le détourage EST le cadre : ni rayon, ni ombre, ni bordure, ni fond. */
 .portrait img {
   display: block;
   width: 100%;
@@ -1244,20 +1245,6 @@ section[id] {
   margin-top: 10px;
   font-size: 0.84rem;
   color: var(--brown-mid);
-}
-
-/* Avatar de la carte de visite (accueil) : 168 px, posé sur le fond de la carte,
-   sans ombre ni bordure. La légende n'existe qu'à un seul endroit du site, sous
-   la grande version. */
-.cv-avatar {
-  display: block;
-  width: 168px;
-  margin: 0 auto 16px;
-}
-.cv-avatar img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .card-visite {
@@ -2142,7 +2129,7 @@ section[id] {
     justify-self: center;
   }
   .portrait {
-    width: min(340px, 100%);
+    width: min(420px, 100%);
   }
   .card-visite {
     max-width: 100%;
@@ -2378,7 +2365,7 @@ section[id] {
     padding: 16px 16px;
   }
   .portrait {
-    width: min(300px, 100%);
+    width: min(320px, 100%);
   }
   .about {
     gap: 18px;
@@ -2961,6 +2948,15 @@ section[id] {
   background: var(--brown);
   color: var(--cream-hi);
   overflow: visible;
+}
+/* Variante « tête » : le PNG est déjà rond et transparent, donc pas de pastille
+   moka derrière ni de rayon qui rognerait le visage. Le point vert reste. */
+.asst-avatar--tete {
+  background: transparent;
+}
+.asst-avatar--tete .asst-avatar-photo {
+  background: transparent;
+  border-radius: 0;
 }
 .asst-avatar-photo {
   position: absolute;
