@@ -3523,19 +3523,16 @@ ul.changements p {
 /* Guirlande de plantes en bandeau de séparation : image détourée, posée plein
    cadre, rognée en hauteur pour rester un liseré et pas une section. */
 .bandeau-plantes {
-  width: 100%;
-  overflow: hidden;
-  line-height: 0;
-  margin: 8px 0 -18px;
+  display: flex;
+  justify-content: center;
+  padding: 10px var(--pad) 0;
 }
 .bandeau-plantes img {
-  width: 100%;
-  height: clamp(120px, 13.5vw, 200px);
-  object-fit: cover;
-  object-position: center 42%;
+  width: min(100%, 720px);
+  height: auto;
   display: block;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 92%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
 }
 
 
