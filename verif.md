@@ -1039,7 +1039,7 @@ Ti-Boutik). Aucun objet `alternative` réintroduit côté composant.
 
 | Famille | Avant | Après |
 |---|---|---|
-| Teintes | 58 valeurs hexadécimales hors `:root` | **29**, dont 11 `#fff` de rehaut ; 14 tokens ajoutés |
+| Teintes | 58 valeurs hexadécimales hors `:root` | **29**, dont 11 `#fff` de rehaut ; 27 tokens ajoutés |
 | Rouges d'erreur | `#8c2f22`, `#8c3b34`, `#a13c2e` | un seul `--erreur` |
 | h2 de section | 43,2 / 38,4 / 30,4 px selon le bloc | **43,2 px partout** (`--titre-2`, valeur mobile comprise) |
 | h3 | 16 / 16,96 / 17 / 17,92 / 18,24 px | **18,24 px partout** |

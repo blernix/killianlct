@@ -11,7 +11,7 @@ page n'a été redessinée : uniquement des valeurs ramenées sur celles du syst
 
 ## 1. Ce qui était incohérent, et ce qui a été aligné
 
-### 1.1 Teintes hors palette — 34 valeurs saisies à la main → 14 tokens
+### 1.1 Teintes hors palette — 58 occurrences saisies à la main → 27 tokens
 
 Le relevé des couleurs de texte rendues donnait **11 couleurs distinctes** sur l'accueil, dont six
 absentes des tokens. Le CSS contenait **58 valeurs hexadécimales** hors `:root`.
@@ -31,7 +31,7 @@ absentes des tokens. Le CSS contenait **58 valeurs hexadécimales** hors `:root`
 | `#e7efe4`, `#b9cfb2`, `#2f4a28`, `#fbeeec`, `#eed3ce` | `--succes*`, `--erreur-fond`, `--erreur-bord` | 5 |
 | `#8c2f22`, `#8c3b34`, `#a13c2e` (trois rouges différents) | `--erreur` (un seul) | 4 |
 
-Résultat mesuré : **58 → 29 occurrences**, dont **11 `#fff`** (rehauts de relief, convention) ;
+Résultat mesuré : **58 → 29 occurrences** (27 tokens ajoutés à `:root`), dont **11 `#fff`** (rehauts de relief, convention) ;
 les 18 restantes sont des arrêts de dégradé uniques (médaillon, boutons). Les teintes de texte
 secondaires viennent désormais toutes des tokens.
 
