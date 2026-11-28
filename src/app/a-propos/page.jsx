@@ -93,19 +93,6 @@ export default function Page() {
               vous parlez à la même personne du premier message à la mise en
               ligne.
             </Revele>
-
-            <Revele delai={200}>
-              <img
-                className="plante-pot"
-                src="/plantes/pot.webp"
-                alt=""
-                aria-hidden="true"
-                width="737"
-                height="723"
-                loading="lazy"
-                decoding="async"
-              />
-            </Revele>
           </div>
 
           <Revele className="card-visite">
