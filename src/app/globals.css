@@ -64,6 +64,10 @@
   --titre-2: clamp(1.85rem, 3.6vw, 2.7rem);
   /* Rythme vertical : une seule valeur, toutes les sections, tous les écrans.
      Deux sections voisines laissent donc 112 px entre elles (56 + 56). */
+  /* Écart entre une ligne de texte et la suivante dans un bloc de contenu.
+     Sert aussi à aligner le portrait de la page à propos sur le premier
+     paragraphe : une seule valeur, deux usages. */
+  --para-espace: 18px;
   --rythme-section: 56px;
   /* Mesure de lecture : ~72 caractères, identique à toutes les tailles de texte. */
   --mesure: 52ch;
@@ -1200,6 +1204,62 @@ section[id] {
   gap: clamp(28px, 5vw, 64px);
   align-items: center;
 }
+/* Page à propos : le portrait tient sa propre colonne et s'aligne sur le premier
+   paragraphe (le titre est sorti au-dessus de la grille pour ça, sans marge
+   calculée). Le fond des images est celui de la palette : ni ombre ni bordure
+   ajoutée, sinon la couture apparaît sur le crème. Les angles arrondis sont
+   déjà dans l'image, on ne les redouble pas. */
+.about--portrait {
+  margin-top: var(--para-espace);
+  grid-template-columns: 380px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: start;
+  row-gap: clamp(28px, 3vw, 40px);
+}
+.about--portrait .portrait {
+  grid-column: 1;
+  grid-row: 1;
+}
+.about--portrait .about-txt {
+  grid-column: 2;
+  grid-row: 1;
+}
+.about--portrait .card-visite {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: stretch;
+}
+.portrait {
+  /* Aligne la carte sur le premier paragraphe : le texte commence
+     --para-espace sous le haut de sa colonne, la carte prend le même décalage. */
+  margin: var(--para-espace) 0 0;
+  width: 100%;
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.portrait-legende {
+  margin-top: 10px;
+  font-size: 0.84rem;
+  color: var(--brown-mid);
+}
+
+/* Avatar de la carte de visite (accueil) : 168 px, posé sur le fond de la carte,
+   sans ombre ni bordure. La légende n'existe qu'à un seul endroit du site, sous
+   la grande version. */
+.cv-avatar {
+  display: block;
+  width: 168px;
+  margin: 0 auto 16px;
+}
+.cv-avatar img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .card-visite {
   position: relative;
   background: linear-gradient(168deg, var(--carte-haut), var(--carte-bas));
@@ -1258,7 +1318,7 @@ section[id] {
 .about-txt p.body {
   color: var(--brown);
   max-width: 52ch;
-  margin-top: 18px;
+  margin-top: var(--para-espace);
 }
 .more {
   display: inline-flex;
@@ -2068,6 +2128,22 @@ section[id] {
     grid-template-columns: 1fr;
     gap: 26px;
   }
+  .about--portrait {
+    grid-template-columns: 1fr;
+  }
+  .about--portrait .portrait,
+  .about--portrait .about-txt,
+  .about--portrait .card-visite {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .about--portrait .portrait,
+  .about--portrait .card-visite {
+    justify-self: center;
+  }
+  .portrait {
+    width: min(340px, 100%);
+  }
   .card-visite {
     max-width: 100%;
     transform: rotate(-1.6deg);
@@ -2300,6 +2376,9 @@ section[id] {
   }
   .give {
     padding: 16px 16px;
+  }
+  .portrait {
+    width: min(300px, 100%);
   }
   .about {
     gap: 18px;

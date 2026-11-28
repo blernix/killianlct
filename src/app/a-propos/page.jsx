@@ -45,7 +45,43 @@ export default function Page() {
       </section>
 
       <Section entete={false}>
-        <div className="about">
+        <Revele className="head">
+          <h2>Mon parcours</h2>
+        </Revele>
+
+        <div className="about about--portrait">
+          <Revele as="figure" className="portrait">
+            <picture>
+              <source
+                type="image/webp"
+                srcSet="/avatars/killian-a-propos-720.webp 720w, /avatars/killian-a-propos-1440.webp 1440w"
+                sizes="(max-width: 760px) 100vw, 380px"
+              />
+              <img
+                src="/avatars/killian-a-propos-720.webp"
+                alt="Killian Lecrut, développeur web indépendant — avatar généré d'après ses photos."
+                width="720"
+                height="886"
+                sizes="(max-width: 760px) 100vw, 380px"
+                decoding="async"
+              />
+            </picture>
+            <figcaption className="portrait-legende">
+              Avatar généré d&rsquo;après mes photos.
+            </figcaption>
+          </Revele>
+
+          <div className="about-txt">
+            <Revele as="p" className="body">
+              {A_COMPLETER}
+            </Revele>
+            <Revele as="p" delai={60} className="body">
+              Ce qui ne change pas, en attendant : je travaille seul, je code
+              moi-même, et vous parlez à la même personne du premier message à la
+              mise en ligne.
+            </Revele>
+          </div>
+
           <Revele className="card-visite">
             <p className="cv-name">{site.nom}</p>
             <p className="cv-role">{site.metier}</p>
@@ -66,20 +102,6 @@ export default function Page() {
               </dd>
             </dl>
           </Revele>
-
-          <div className="about-txt">
-            <Revele className="head">
-              <h2>Mon parcours</h2>
-            </Revele>
-            <Revele as="p" delai={60} className="body">
-              {A_COMPLETER}
-            </Revele>
-            <Revele as="p" delai={90} className="body">
-              Ce qui ne change pas, en attendant : je travaille seul, je code
-              moi-même, et vous parlez à la même personne du premier message à la
-              mise en ligne.
-            </Revele>
-          </div>
         </div>
       </Section>
 

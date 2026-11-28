@@ -1218,3 +1218,75 @@ Captures : `shots-verif/hero-sans-apercu-1440.png` et `-390.png`.
 7 pages en 200 · `scrollWidth = innerWidth` à 390 sur les 7 pages · `eslint` 0 · build vert (136
 fichiers, 2 237 ko, aucun secret) · **35 blocs JSON-LD, 1 `Person`** · plus de préchargement de
 `terrasigne.webp` dans le `<head>` (il venait du `fetchPriority` de l'image retirée).
+
+---
+
+# Avatar de Killian, deux emplacements (29/11)
+
+## 67. Ce qui a été posé
+
+Quatre WebP copiés de `/opt/data/projets/avatar-killian/export/` dans `public/avatars/`, noms
+conservés, **aucune retouche** : `killian-a-propos-1440.webp` (1440×1772, 40 182 o),
+`-720.webp` (720×886, 15 860 o), `killian-portrait-512.webp` (512×630, 11 918 o),
+`-256.webp` (256×315, 5 378 o). Dimensions vérifiées par lecture d'en-tête, conformes.
+
+**Deux emplacements, pas trois** :
+1. `/a-propos` — grande carte, colonne de 380 px à gauche du texte, `<picture>` + `srcset` 720w/1440w
+   et `sizes="(max-width: 760px) 100vw, 380px"`, `width`/`height` 720×886, légende unique
+   « Avatar généré d'après mes photos. » (13,44 px, `--brown-mid`) sous la carte.
+2. Accueil, section `#apropos` — version crème 168 px (dans la fourchette 150-180) en tête de la
+   carte de visite, `srcset` 256w/512w, `sizes="180px"`, `width`/`height` 256×315, `loading="lazy"`,
+   pas de légende. Rien d'autre n'a bougé dans ce bloc.
+
+Rien dans le héros, rien sur `/contact`, rien dans la fenêtre de l'assistant. `grep avatars/ src/` ne
+renvoie que `src/app/page.js` et `src/app/a-propos/page.jsx`.
+
+## 68. Composition de `/a-propos`
+
+Le titre « Mon parcours » est sorti au-dessus de la grille : sans ça, la carte aurait été alignée sur
+le titre et non sur le premier paragraphe. Mesure au navigateur : **carte y=554, premier paragraphe
+y=554, écart 0 px**. Décalage obtenu par un token unique `--para-espace: 18px` (la valeur que
+`.about-txt p.body` utilisait déjà en dur) : une constante, deux usages, pas de nombre magique.
+
+Le portrait reste dans la colonne de 380 px ; la carte de visite existante passe sous lui
+(`grid-row: 2`), dans l'ordre du DOM portrait → texte → carte, donc l'ordre visuel et l'ordre de
+tabulation coïncident. `justify-self: stretch` pour qu'elle garde ses 340 px (`max-width`).
+
+Palier ≤1080 px : une colonne, carte centrée à `min(340px, 100%)` au-dessus du texte. Palier ≤700 px :
+`min(300px, 100%)`, toujours centrée — mesuré 300 × 369, x=45 (390 de large, donc centrée).
+
+## 69. Poids et décalage de mise en page
+
+| Page | Ce que le navigateur télécharge | Déclaré |
+|---|---|---|
+| `/a-propos` | 15 860 o (720w) en 1× · 40 182 o (1440w) en 2× | 720×886 |
+| Accueil | 11 918 o (512w) en 1× · 5 378 o (256w) ou 11 918 o en 2× | 256×315 |
+
+Total ajouté au projet : 73 338 o. Le plus lourd des deux pages reste sous 100 Ko dans tous les cas de
+figure. `width`/`height` présents dans le HTML rendu des deux pages ; **CLS mesuré = 0** sur les deux
+(PerformanceObserver `layout-shift`, 2 s après chargement, à 390 en 2×).
+
+## 70. Écart signalé : les coins des images sont NOIRS
+
+Les quatre WebP sont en **RGB sans canal alpha** : les angles arrondis du visuel sont remplis de noir
+pur (0,0,0), ils ne sont pas transparents. Mesuré à la source : rayon du coin **78 px** sur le 1440
+(soit **20,6 px de noir** à l'affichage 380) et **23 px** sur le 512 (soit **7,5 px** à l'affichage
+168). Le ticket indiquait 34 px et supposait des coins transparents.
+
+Conséquence visible : quatre encoches noires par carte, nettes à 390 comme à 1440 (capture de coin :
+`shots-verif/coin-accueil-rendu.png`, zoom 5×). Non corrigé, parce que la consigne interdit à la fois
+de retoucher les fichiers et d'ajouter un `border-radius` CSS. Deux sorties possibles : réexporter
+avec un canal alpha, ou poser un rayon CSS **égal** à celui de l'image (20,6 px à 380, 7,5 px à 168),
+ce qui masque les coins sans créer de double courbe.
+
+## 71. La couture de fond, elle, ne se voit pas
+
+Fond de l'image (252,245,234) contre fond de la carte au même endroit (249,243,231) : **3 niveaux
+d'écart par canal**, soit ~1 % de luminance — sous le seuil de perception sur ces surfaces. La carte se
+pose donc bien sans ombre ni bordure ajoutée.
+
+## 72. Vérifications
+
+7 pages en 200 · `/avatars/*.webp` : 200 et `image/webp` pour les quatre · `scrollWidth = innerWidth`
+à 390 sur les 7 pages · `eslint` 0 · build vert (136 fichiers, 2 243 ko, aucun secret) · 35 blocs
+JSON-LD, 1 `Person`.
