@@ -239,13 +239,13 @@ export default function Accueil() {
           </span>
           <p className="label">Mon propre outil</p>
           <h2>
-            Besoin d’une page en ligne{" "}
+            Besoin de vendre en ligne{" "}
             <span className="serif">cette semaine ?</span>
           </h2>
           <p>
-            Ti-Boutik, c’est ma boutique clé en main : votre carte, vos prix, vos
-            créneaux — et la commande qui arrive écrite sur WhatsApp, avec sa
-            référence.
+            Ti-Boutik, c’est mon outil de vente clé en main : votre catalogue, vos prix,
+            vos créneaux, l’acompte — et la commande qui arrive écrite sur WhatsApp,
+            avec sa référence.
           </p>
           <ul>
             <li>

@@ -135,7 +135,7 @@ export const detailsOffres = {
       "Votre site date et ne se lit pas sur un téléphone",
     ],
     pasPourQui:
-      "Vous voulez juste une page de présentation pour exister ? Ti-Boutik, mon propre outil, le fait à 39 €/mois. Et si vous vendez des produits, c’est la boutique qu’il vous faut.",
+      "Vous vendez des produits ? Il vous faut la boutique en ligne, pas une vitrine. Et si votre site actuel est récent et vous convient, une refonte n’a pas d’intérêt.",
     attendus: [
       "Vos prestations, vos tarifs, vos horaires",
       "Quelques photos — je vous dis comment les prendre si besoin",
@@ -208,7 +208,18 @@ export const detailsOffres = {
       "Vous voulez demander un acompte sans avoir à le réclamer",
     ],
     pasPourQui:
-      "Vous vendez trois références, une fois par an ? Un simple catalogue dans le site vitrine suffit, et coûte moins cher.",
+      "Vous voulez vendre en ligne tout de suite, sans budget de création ? Prenez Ti-Boutik, mon propre outil : 39 €/mois sans engagement, 0 € pour créer, prêt en une dizaine de minutes. Le sur-mesure se justifie quand il vous faut votre identité, vos règles de commande et votre espace commerçant complet.",
+    alternative: {
+      nom: "Ti-Boutik",
+      lien: "https://ti-boutik.fr",
+      prix: "39 €/mois, sans engagement",
+      resume:
+        "Mon propre outil de vente : catalogue, panier, acompte, paiement, et la commande qui arrive écrite sur WhatsApp avec sa référence. Comptoir, rendez-vous ou location, le même outil fait les trois. Dix minutes pour le remplir, 0 € pour créer, 0 % de commission sur vos ventes.",
+      quand:
+        "À prendre si vous voulez vendre ou prendre des commandes cette semaine, sans budget de création et sans identité sur mesure à faire dessiner.",
+      quandPas:
+        "Le site sur mesure, c’est autre chose : votre identité visuelle, vos règles de commande, un espace commerçant complet — et un site qui vous appartient, code et nom de domaine à votre nom.",
+    },
     attendus: [
       "La liste des produits, avec les prix",
       "Des photos — je vous dis comment les prendre",
