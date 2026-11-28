@@ -94,6 +94,17 @@ export default function Accueil() {
             <li>À partir de 500 €</li>
           </Revele>
         </div>
+
+        <img
+          className="hero-ruban"
+          src="/deco/hero-ruban.webp"
+          alt=""
+          aria-hidden="true"
+          width="556"
+          height="1280"
+          fetchPriority="high"
+          decoding="async"
+        />
       </section>
 
       {/* ---------------------------------------------------------- situations */}

@@ -649,9 +649,35 @@ section[id] {
    `overflow: hidden` a disparu avec la capture inclinée qu'il servait à
    contenir : il rognait le bas des animations d'apparition. */
 .hero {
+  position: relative;
   padding-top: clamp(30px, 4vw, 56px);
   padding-bottom: clamp(20px, 2.6vw, 44px);
   text-align: left;
+  overflow: hidden;
+}
+/* Ruban vert, posé à droite du héros, à cheval sur le bord. */
+.hero-ruban {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 104%;
+  width: auto;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+.hero-in {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 900px) {
+  .hero-ruban {
+    height: auto;
+    width: min(34vw, 150px);
+    right: -26%;
+    opacity: 0.3;
+  }
 }
 .hero-in {
   max-width: var(--maxw);
