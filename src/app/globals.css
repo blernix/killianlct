@@ -48,6 +48,44 @@
 
   --background: var(--cream);
   --foreground: var(--ink);
+
+  /* Teintes secondaires sorties des composants : une seule définition chacune. */
+  --ink-doux: #43301f;
+  --brown-mid: #5f452f;
+  --erreur: #8c2f22;
+  /* Dégradé commun des cartes : offre, prix, réalisation, encart. */
+  --carte-haut: #fbf5ea;
+  --carte-mid: #f1e7d7;
+  --carte-bas: #efe5d6;
+  /* Titre de section : une seule valeur pour .head, .fiche et .tib. */
+  --titre-2: clamp(1.85rem, 3.6vw, 2.7rem);
+  /* Mesure de lecture : ~72 caractères, identique à toutes les tailles de texte. */
+  --mesure: 52ch;
+  /* Famille sombre : pied de page et bandeaux. */
+  --nuit-haut: #33230f;
+  --nuit-bas: #241809;
+  --nuit: #1d1307;
+  --sur-nuit: #e8dac8;
+  --sur-nuit-clair: #efe2d0;
+  /* Texte sur les surfaces de nuit (pied de page, panneaux bruns, bandeau). */
+  --nuit-texte: #eaddcb;
+  --nuit-texte-faible: #dccbb6;
+  --nuit-texte-doux: #a9927e;
+  /* Reliefs : haut/bas des boutons et médaillons crème. */
+  --relief: #e3d5c3;
+  --relief-clair: #e8dccb;
+  --relief-bas: #dfd1bf;
+  /* Bruns des dégradés sombres. */
+  --brun-haut: #7e5446;
+  --brun-fonce: #7c5145;
+  /* Le texte le plus sombre du site (libellés de champs). */
+  --encre-foncee: #3a2a1b;
+  /* Couleurs d'état : les seules hors palette chaude, et elles sont sémantiques. */
+  --succes: #2f4a28;
+  --succes-bord: #b9cfb2;
+  --succes-fond: #e7efe4;
+  --erreur-fond: #fbeeec;
+  --erreur-bord: #eed3ce;
 }
 
 /* ==========================================================================
@@ -159,7 +197,7 @@ ol {
 .lead {
   color: var(--brown);
   font-size: 1.05rem;
-  max-width: 58ch;
+  max-width: var(--mesure);
   text-wrap: pretty;
 }
 .wrap {
@@ -178,7 +216,7 @@ ol {
   gap: 16px;
 }
 .head h2 {
-  font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+  font-size: var(--titre-2);
   line-height: 1.08;
 }
 .head p {
@@ -216,7 +254,7 @@ section[id] {
   color: var(--cream-hi);
   background: linear-gradient(
     180deg,
-    #7c5145 0%,
+    var(--brun-fonce) 0%,
     var(--brown) 55%,
     var(--brown-deep) 100%
   );
@@ -234,7 +272,7 @@ section[id] {
 }
 .btn-ghost {
   color: var(--ink);
-  background: linear-gradient(180deg, var(--cream-hi) 0%, #e5d7c5 100%);
+  background: linear-gradient(180deg, var(--cream-hi) 0%, var(--relief-clair) 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
     inset 0 -1px 0 rgba(41, 28, 14, 0.1), 0 10px 20px -14px rgba(41, 28, 14, 0.7);
@@ -262,7 +300,7 @@ section[id] {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: linear-gradient(180deg, #e8dccb 0%, #dfd1bf 100%);
+  background: linear-gradient(180deg, var(--relief-clair) 0%, var(--relief-bas) 100%);
   border-bottom: 1px solid var(--line-soft);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
 }
@@ -291,7 +329,7 @@ section[id] {
   height: 30px;
   border-radius: 10px;
   flex: none;
-  background: linear-gradient(160deg, #7c5145, var(--ink));
+  background: linear-gradient(160deg, var(--brun-fonce), var(--ink));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
     0 3px 6px -2px rgba(41, 28, 14, 0.6);
@@ -387,7 +425,7 @@ section[id] {
   min-width: 292px;
   padding: 8px;
   border-radius: 18px;
-  background: linear-gradient(178deg, #fbf5ea, #f0e6d6);
+  background: linear-gradient(178deg, var(--carte-haut), var(--carte-mid));
   box-shadow: var(--shadow-panel);
   /* fermé : invisible, mais toujours dans le flux d'accessibilité uniquement
      quand il est ouvert — sinon le clavier tomberait dedans */
@@ -444,7 +482,7 @@ section[id] {
   height: 46px;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(180deg, var(--cream-hi), #e3d5c3);
+  background: linear-gradient(180deg, var(--cream-hi), var(--relief));
   box-shadow:
     inset 0 1px 0 #fff, 0 8px 16px -10px rgba(41, 28, 14, 0.7),
     0 0 0 1px rgba(41, 28, 14, 0.07);
@@ -570,7 +608,7 @@ section[id] {
   height: 46px;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(180deg, var(--cream-hi), #e3d5c3);
+  background: linear-gradient(180deg, var(--cream-hi), var(--relief));
   box-shadow:
     inset 0 1px 0 #fff, 0 8px 16px -10px rgba(41, 28, 14, 0.7),
     0 0 0 1px rgba(41, 28, 14, 0.07);
@@ -671,7 +709,7 @@ section[id] {
   width: min(760px, 100%);
   padding: 12px 12px 0;
   border-radius: 10px;
-  background: linear-gradient(170deg, #fdf8ef, #f2e9da);
+  background: linear-gradient(170deg, var(--carte-haut), var(--relief-clair));
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 0 0 1px rgba(41, 28, 14, 0.1),
     10px 30px 40px -22px rgba(41, 28, 14, 0.68),
@@ -725,7 +763,7 @@ section[id] {
   border-radius: 999px;
   border: 0;
   cursor: pointer;
-  background: linear-gradient(180deg, var(--cream-hi), #e3d5c3);
+  background: linear-gradient(180deg, var(--cream-hi), var(--relief));
   color: var(--ink);
   box-shadow:
     inset 0 1px 0 #fff, 0 8px 16px -10px rgba(41, 28, 14, 0.7),
@@ -775,7 +813,7 @@ section[id] {
   width: 330px;
   scroll-snap-align: center;
   scroll-snap-stop: always;
-  background: linear-gradient(175deg, var(--card) 0%, #efe5d6 100%);
+  background: linear-gradient(175deg, var(--card) 0%, var(--carte-bas) 100%);
   border-radius: 26px;
   padding: 10px 10px 0;
   box-shadow:
@@ -832,7 +870,7 @@ section[id] {
   font-size: 0.76rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #5f452f;
+  color: var(--brown-mid);
   font-weight: 500;
 }
 .work-body h3 {
@@ -878,7 +916,7 @@ section[id] {
 .real {
   display: flex;
   flex-direction: column;
-  background: linear-gradient(175deg, var(--card) 0%, #efe5d6 100%);
+  background: linear-gradient(175deg, var(--card) 0%, var(--carte-bas) 100%);
   border-radius: var(--radius-lg);
   padding: 12px 12px 0;
   box-shadow: var(--shadow-raise);
@@ -903,8 +941,12 @@ section[id] {
   flex: 1;
 }
 .real-corps h2 {
-  font-size: 1.3rem;
+  font-size: 1.14rem;
   line-height: 1.18;
+}
+.real-corps h3 {
+  font-size: 1.14rem;
+  line-height: 1.25;
 }
 .real-corps .fait {
   color: var(--brown);
@@ -916,7 +958,7 @@ section[id] {
   flex-direction: column;
   gap: 5px;
   font-size: 0.9rem;
-  color: #43301f;
+  color: var(--ink-doux);
 }
 .real-corps .quoi li {
   display: flex;
@@ -946,11 +988,11 @@ section[id] {
 }
 .panel {
   position: relative;
-  border-radius: 34px;
+  border-radius: var(--radius-lg);
   padding: 32px 28px 28px;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(178deg, #fbf5ea 0%, #f1e7d7 42%, #e7dac7 100%);
+  background: linear-gradient(178deg, var(--carte-haut) 0%, var(--carte-mid) 42%, var(--carte-bas) 100%);
   box-shadow: var(--shadow-panel);
 }
 .panel .tier {
@@ -998,7 +1040,7 @@ section[id] {
   flex-direction: column;
   gap: 11px;
   font-size: 0.95rem;
-  color: #43301f;
+  color: var(--ink-doux);
 }
 .panel li {
   display: flex;
@@ -1032,7 +1074,7 @@ section[id] {
   padding: 0 14px;
 }
 .panel-dark {
-  background: linear-gradient(178deg, #7e5446 0%, #6e473b 45%, #543328 100%);
+  background: linear-gradient(178deg, var(--brun-haut) 0%, var(--brown) 45%, #543328 100%);
   color: var(--cream-hi);
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.22),
@@ -1040,14 +1082,14 @@ section[id] {
     0 8px 14px -8px rgba(41, 28, 14, 0.5);
 }
 .panel-dark h3 {
-  color: #fbf4e9;
+  color: var(--carte-haut);
 }
 .panel-dark .tier,
 .panel-dark .price small {
-  color: #dccbb6;
+  color: var(--nuit-texte-faible);
 }
 .panel-dark ul {
-  color: #eaddcb;
+  color: var(--nuit-texte);
 }
 .panel-dark li::before {
   background: #d8c4ac;
@@ -1082,7 +1124,7 @@ section[id] {
   font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #5f452f;
+  color: var(--brown-mid);
   margin: 0 0 4px;
 }
 .abo-title {
@@ -1106,7 +1148,7 @@ section[id] {
 }
 .abo-note {
   font-size: 0.8rem;
-  color: #5f452f;
+  color: var(--brown-mid);
   margin: 0;
   text-align: right;
   max-width: 16ch;
@@ -1127,12 +1169,12 @@ section[id] {
   padding: 22px 24px;
   border-radius: 24px;
   align-items: flex-start;
-  background: linear-gradient(178deg, #fbf5ea, #f1e7d7);
+  background: linear-gradient(178deg, var(--carte-haut), var(--carte-mid));
   box-shadow: var(--shadow-raise);
 }
 .give h3 {
   margin: 0 0 5px;
-  font-size: 1.02rem;
+  font-size: 1.14rem;
 }
 .give p {
   margin: 0;
@@ -1166,7 +1208,7 @@ section[id] {
 }
 .card-visite {
   position: relative;
-  background: linear-gradient(168deg, #fcf7ee, #efe4d2);
+  background: linear-gradient(168deg, var(--carte-haut), var(--carte-bas));
   border-radius: 28px;
   padding: 28px 26px 24px;
   box-shadow:
@@ -1290,7 +1332,7 @@ section[id] {
     0 5px 10px -6px rgba(41, 28, 14, 0.6);
 }
 .step h3 {
-  font-size: 1.06rem;
+  font-size: 1.14rem;
   margin-top: 16px;
   line-height: 1.25;
 }
@@ -1317,7 +1359,7 @@ section[id] {
   margin: 0;
   padding: 28px 24px 22px;
   border-radius: 24px;
-  background: linear-gradient(178deg, #fcf7ee, #efe3d2);
+  background: linear-gradient(178deg, var(--carte-haut), var(--carte-bas));
   box-shadow: var(--shadow-raise);
 }
 .temoin blockquote {
@@ -1343,7 +1385,7 @@ section[id] {
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #5c4531;
+  color: var(--brown-deep);
   font-weight: 600;
 }
 .temoin figcaption span {
@@ -1353,7 +1395,8 @@ section[id] {
   letter-spacing: 0.04em;
   text-transform: none;
   font-weight: 400;
-  color: #8a7361;
+  /* 3,06:1 sur crème avec #8a7361 : sous le seuil de 4,5 pour 12 px. */
+  color: var(--brown-mid);
 }
 
 /* ==========================================================================
@@ -1365,27 +1408,27 @@ section[id] {
   padding: clamp(40px, 5vw, 60px) clamp(26px, 4vw, 46px) clamp(26px, 4vw, 46px);
   max-width: 900px;
   margin-inline: auto;
-  background: linear-gradient(178deg, #7e5446, #5a382c);
-  color: #fbf4e9;
+  background: linear-gradient(178deg, var(--brun-haut), #5a382c);
+  color: var(--carte-haut);
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.18),
     0 34px 50px -36px rgba(41, 28, 14, 0.95);
 }
 .tib .label {
-  color: #dccbb6;
+  color: var(--nuit-texte-faible);
 }
 .tib .label::before {
-  background: #dccbb6;
+  background: var(--nuit-texte-faible);
 }
 .tib h2 {
-  color: #fbf4e9;
+  color: var(--carte-haut);
   max-width: 26ch;
   margin-top: 10px;
-  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  font-size: var(--titre-2);
   line-height: 1.1;
 }
 .tib p {
-  color: #eaddcb;
+  color: var(--nuit-texte);
   font-size: 1rem;
   line-height: 1.6;
   max-width: 56ch;
@@ -1397,7 +1440,7 @@ section[id] {
   flex-direction: column;
   gap: 10px;
   font-size: 0.95rem;
-  color: #eaddcb;
+  color: var(--nuit-texte);
 }
 .tib li {
   display: flex;
@@ -1414,14 +1457,14 @@ section[id] {
   margin-top: 24px;
 }
 .tib .btn-solid {
-  background: #fbf4e9;
-  border-color: #fbf4e9;
+  background: var(--carte-haut);
+  border-color: var(--carte-haut);
   color: var(--ink);
   box-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.6);
 }
 .tib .btn-ghost {
   background: transparent;
-  color: #fbf4e9;
+  color: var(--carte-haut);
   border: 1px solid rgba(251, 244, 233, 0.5);
 }
 .tampon {
@@ -1435,7 +1478,7 @@ section[id] {
   text-align: center;
   outline: 1px solid rgba(251, 244, 233, 0.22);
   outline-offset: 3px;
-  color: #fbf4e9;
+  color: var(--carte-haut);
   font-size: 0.82rem;
   line-height: 1.25;
 }
@@ -1461,7 +1504,7 @@ section[id] {
   border-top: 1px solid var(--line);
 }
 .qa h3 {
-  font-size: 1.06rem;
+  font-size: 1.14rem;
   line-height: 1.3;
 }
 .qa p {
@@ -1478,8 +1521,8 @@ section[id] {
    ========================================================================== */
 .foot {
   margin-top: clamp(36px, 3.4vw, 54px);
-  background: linear-gradient(178deg, #33230f, #241809 60%, #1d1307 100%);
-  color: #e8dac8;
+  background: linear-gradient(178deg, var(--nuit-haut), var(--nuit-bas) 60%, var(--nuit) 100%);
+  color: var(--sur-nuit);
   border-radius: 44px 44px 0 0;
   padding: clamp(52px, 7vw, 86px) 0 30px;
   box-shadow:
@@ -1503,7 +1546,7 @@ section[id] {
   font-size: clamp(2rem, 4.6vw, 3.4rem);
   line-height: 1;
   letter-spacing: -0.02em;
-  color: #f4e9d8;
+  color: var(--carte-mid);
 }
 .foot-tag {
   margin-top: 12px;
@@ -1518,7 +1561,7 @@ section[id] {
 }
 .foot-contact a {
   text-decoration: none;
-  color: #efe2d0;
+  color: var(--sur-nuit-clair);
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -1529,7 +1572,7 @@ section[id] {
   text-underline-offset: 4px;
 }
 .foot-contact .lieu {
-  color: #a9927e;
+  color: var(--nuit-texte-doux);
   font-size: 0.9rem;
   padding-top: 6px;
 }
@@ -1542,7 +1585,7 @@ section[id] {
   gap: 18px;
   flex-wrap: wrap;
   font-size: 0.82rem;
-  color: #a9927e;
+  color: var(--nuit-texte-doux);
 }
 .foot-bottom nav {
   display: flex;
@@ -1557,7 +1600,7 @@ section[id] {
   align-items: center;
 }
 .foot-bottom a:hover {
-  color: #f4e9d8;
+  color: var(--carte-mid);
 }
 
 /* ==========================================================================
@@ -1665,7 +1708,7 @@ section[id] {
   max-width: 58ch;
 }
 .fiche h2 {
-  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-size: var(--titre-2);
   line-height: 1.15;
   margin-top: 34px;
 }
@@ -1696,7 +1739,7 @@ section[id] {
   top: 96px;
   border-radius: var(--radius-lg);
   padding: 28px 26px;
-  background: linear-gradient(178deg, #fbf5ea, #efe4d2);
+  background: linear-gradient(178deg, var(--carte-haut), var(--carte-bas));
   box-shadow: var(--shadow-panel);
 }
 .carte-prix .prix {
@@ -1729,7 +1772,7 @@ section[id] {
   text-transform: uppercase;
   font-size: 0.68rem;
   margin-bottom: 6px;
-  color: #5f452f;
+  color: var(--brown-mid);
 }
 
 /* ==========================================================================
@@ -1749,7 +1792,7 @@ section[id] {
 .champ label {
   font-size: 0.86rem;
   font-weight: 500;
-  color: #43301f;
+  color: var(--ink-doux);
   display: flex;
   gap: 6px;
   align-items: baseline;
@@ -1768,7 +1811,7 @@ section[id] {
   padding: 12px 14px;
   border-radius: 14px;
   border: 1px solid rgba(41, 28, 14, 0.18);
-  background: #fcf7ee;
+  background: var(--carte-haut);
   color: var(--ink);
   font: inherit;
   font-size: 0.96rem;
@@ -1791,19 +1834,21 @@ section[id] {
 }
 .champ input[aria-invalid="true"],
 .champ textarea[aria-invalid="true"] {
-  border-color: #a13c2e;
+  border-color: var(--erreur);
   box-shadow: 0 0 0 3px rgba(161, 60, 46, 0.14);
 }
 .champ .erreur {
   font-size: 0.82rem;
-  color: #8c2f22;
+  color: var(--erreur);
   display: flex;
   gap: 6px;
   align-items: center;
 }
+.aide,
 .champ .aide {
   font-size: 0.8rem;
-  color: #7a6350;
+  color: var(--brown-mid);
+  max-width: var(--mesure);
 }
 .consentement {
   display: flex;
@@ -1826,7 +1871,7 @@ section[id] {
   text-underline-offset: 2px;
 }
 .consentement.erreur-champ {
-  color: #8c2f22;
+  color: var(--erreur);
 }
 .piege {
   position: absolute;
@@ -1845,14 +1890,14 @@ section[id] {
   align-items: flex-start;
 }
 .retour--succes {
-  background: #e7efe4;
-  border: 1px solid #b9cfb2;
-  color: #2f4a28;
+  background: var(--succes-fond);
+  border: 1px solid var(--succes-bord);
+  color: var(--succes);
 }
 .retour--erreur {
-  background: #fbeeec;
-  border: 1px solid #eed3ce;
-  color: #8c3b34;
+  background: var(--erreur-fond);
+  border: 1px solid var(--erreur-bord);
+  color: var(--erreur);
 }
 .retour strong {
   display: block;
@@ -1897,7 +1942,7 @@ section[id] {
   gap: 8px;
   padding: 26px 26px 22px;
   border-radius: var(--radius-md);
-  background: linear-gradient(178deg, #fcf7ee, #efe3d2);
+  background: linear-gradient(178deg, var(--carte-haut), var(--carte-bas));
   box-shadow: var(--shadow-raise);
   text-decoration: none;
   transition:
@@ -1919,12 +1964,12 @@ section[id] {
   font-size: 0.76rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #7a6350;
+  color: var(--brown-mid);
 }
 .article-corps {
   max-width: 68ch;
   margin: 0 auto;
-  color: #3a2a1b;
+  color: var(--encre-foncee);
 }
 .article-corps h2 {
   font-size: 1.5rem;
@@ -1932,7 +1977,7 @@ section[id] {
   line-height: 1.2;
 }
 .article-corps h3 {
-  font-size: 1.16rem;
+  font-size: 1.14rem;
   margin-top: 26px;
 }
 .article-corps p {
@@ -1977,7 +2022,7 @@ section[id] {
 }
 .legal p {
   margin-top: 14px;
-  color: #3a2a1b;
+  color: var(--encre-foncee);
   line-height: 1.7;
 }
 .legal ul {
@@ -1987,7 +2032,7 @@ section[id] {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  color: #3a2a1b;
+  color: var(--encre-foncee);
 }
 .legal a {
   text-decoration: underline;
@@ -1995,13 +2040,13 @@ section[id] {
 }
 .legal .maj {
   font-size: 0.82rem;
-  color: #7a6350;
+  color: var(--brown-mid);
   margin-top: 30px;
 }
 
 /* variante claire du bloc Ti-Boutik, pour la bande de contact */
 .tib--clair {
-  background: linear-gradient(178deg, #fbf5ea, #efe4d2);
+  background: linear-gradient(178deg, var(--carte-haut), var(--carte-bas));
   color: var(--ink);
   box-shadow: var(--shadow-panel);
 }
@@ -2992,7 +3037,7 @@ section[id] {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--taupe);
+  color: var(--brown);
   cursor: pointer;
 }
 .asst-invitation-fermer:hover {
@@ -3036,7 +3081,7 @@ section[id] {
 }
 .situation p {
   margin-top: 14px;
-  max-width: 62ch;
+  max-width: var(--mesure);
   color: var(--brown);
 }
 ul.signes {
@@ -3078,7 +3123,7 @@ ul.changements li {
 }
 ul.changements h3 {
   margin: 0 0 8px;
-  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  font-size: 1.14rem;
   line-height: 1.3;
   letter-spacing: -0.01em;
 }
@@ -3087,6 +3132,7 @@ ul.changements p {
   color: var(--brown);
   font-size: 0.94rem;
   line-height: 1.55;
+  max-width: var(--mesure);
 }
 
 .cas {
@@ -3095,7 +3141,7 @@ ul.changements p {
   padding: clamp(20px, 3vw, 30px);
   border: 1px solid var(--line-soft);
   border-radius: var(--radius-lg);
-  background: linear-gradient(178deg, #fbf5ea, #f1e6d4);
+  background: linear-gradient(178deg, var(--carte-haut), #f1e6d4);
 }
 .cas dl {
   margin: 0;
@@ -3115,14 +3161,14 @@ ul.changements p {
   margin: 6px 0 0;
   color: var(--ink);
   line-height: 1.55;
-  max-width: 62ch;
+  max-width: var(--mesure);
 }
 
 /* Pas pour qui : un encart plus discret, ton d'honnêteté. Ce n'est pas une
    réserve cachée en bas de page, c'est une info qui évite un malentendu. */
 .nuance {
   margin-top: 20px;
-  max-width: 62ch;
+  max-width: var(--mesure);
   padding: 14px 16px;
   border-left: 2px solid var(--line);
   border-radius: 0 12px 12px 0;
@@ -3185,10 +3231,10 @@ ul.changements p {
     gap: 13px;
   }
   .sect--serre {
-    padding-block: 18px;
+    padding-block: 13px;
   }
   .sect--fiche {
-    padding-block: 8px 18px;
+    padding-block: 6px 14px;
   }
   .nuance {
     margin-top: 16px;
@@ -3223,7 +3269,7 @@ ul.changements p {
 }
 .etapes .step h3 {
   margin-top: 12px;
-  font-size: 1rem;
+  font-size: 1.14rem;
 }
 .etapes .step p {
   margin-top: 6px;
@@ -3276,7 +3322,7 @@ ul.changements p {
     height: auto;
   }
   .exemple-large .real-corps {
-    padding: 12px 10px 14px;
+    padding: 10px 8px 12px;
     gap: 6px;
   }
   .exemple-large .real-corps .quoi {
@@ -3286,7 +3332,7 @@ ul.changements p {
   /* Deuxième resserrage : les quatre étapes et les encarts coûtent cher sur un
      écran de 390 px. On garde tous les textes, on réduit les respirations. */
   .etapes .step {
-    padding: 8px 9px 10px;
+    padding: 6px 8px 8px;
   }
   .etapes .step .n {
     width: 24px;
@@ -3304,25 +3350,25 @@ ul.changements p {
   }
   .cas {
     margin-top: 12px;
-    padding: 14px 12px;
+    padding: 12px 11px;
   }
   .cas dl {
-    gap: 10px;
+    gap: 9px;
   }
   .cas dd {
     line-height: 1.45;
   }
   .nuance {
-    margin-top: 12px;
-    padding: 10px 11px;
+    margin-top: 10px;
+    padding: 9px 10px;
     font-size: 0.86rem;
   }
   .fiche h2 {
     margin-top: 20px;
   }
   .fiche ul.puces {
-    gap: 6px;
-    margin-top: 10px;
+    gap: 5px;
+    margin-top: 9px;
   }
   ul.changements {
     gap: 10px;
@@ -3334,4 +3380,63 @@ ul.changements p {
   ul.signes {
     gap: 7px;
   }
+}
+
+/* ==========================================================================
+   Survolements manquants
+   ==========================================================================
+   Inventaire des éléments cliquables : le logotype, les liens du menu mobile et
+   les liens « En ligne aujourd'hui » de la carte de prix n'en avaient aucun,
+   et le soulignement du lien-flèche ne réagissait pas. Tout le reste en a un. */
+.brand:hover {
+  opacity: 0.75;
+}
+.menu-sous a:hover {
+  color: var(--ink);
+}
+.carte-prix .exemples a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lien-fleche:hover span {
+  border-bottom-color: var(--ink);
+}
+
+@media (max-width: 700px) {
+  :root {
+    --titre-2: clamp(1.6rem, 7vw, 2rem);
+  }
+}
+
+/* Liens en ligne : la charte souligne, le survol renforce le trait et la couleur.
+   Concerne « Voir les six projets », « En savoir plus », les liens du pied de
+   page, du formulaire et de la note de l'assistant. */
+.lien-fleche:hover,
+.more:hover,
+.formulaire a:hover,
+.consentement a:hover,
+.asst-note a:hover {
+  color: var(--brown-deep);
+}
+.lien-fleche:hover span,
+.more:hover span {
+  border-bottom-color: var(--brown-deep);
+}
+.foot a:hover {
+  color: #fff;
+}
+
+/* Pied du menu mobile : mêmes liens que le pied de page, même survol. */
+.menu-foot a:hover {
+  color: var(--ink);
+}
+.burger:hover {
+  background: var(--surface);
+}
+.nuance a:hover {
+  color: var(--ink);
+}
+.card-visite a:hover {
+  color: var(--brown-deep);
 }

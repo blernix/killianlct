@@ -1014,3 +1014,63 @@ En-tête (`h1`) puis CTA dans la carte de prix, comme demandé.
 Captures : `shots-verif/svc-1440-{vitrine,boutique,reservation}-full.png` (page
 entière, échelle 0,45), `svc-390-{…}-full.png`, `etapes-1440.png`,
 `etapes-390-{…}.png`, `carte-large-boutique.png` (dossier non versionné).
+
+---
+
+# Audit de cohérence (29/11)
+
+Audit complet dans `audit-coherence.md` (à la racine du dépôt). Résumé des corrections.
+
+## 51. Ti-Boutik sur la réservation
+
+Le texte de `offres.js` (commit `a4dd4c8`) est rendu tel quel dans l'encart « pas pour qui »,
+et le nom y est cliquable — même mécanisme que sur la boutique (`TexteLie`, aucun texte réécrit) :
+
+```html
+Vos rendez-vous sont simples — une prestation, des créneaux réguliers — […] ?
+<a href="https://ti-boutik.fr" target="_blank" rel="noopener noreferrer">Ti-Boutik</a>,
+mon propre outil, gère déjà les créneaux pour 39 €/mois, sans engagement…
+```
+
+Vérifié sur le site : **réservation 1 lien, boutique 1 lien, vitrine 0** (la vitrine ne mentionne plus
+Ti-Boutik). Aucun objet `alternative` réintroduit côté composant.
+
+## 52. Ce qui a été aligné
+
+| Famille | Avant | Après |
+|---|---|---|
+| Teintes | 58 valeurs hexadécimales hors `:root` | **29**, dont 11 `#fff` de rehaut ; 14 tokens ajoutés |
+| Rouges d'erreur | `#8c2f22`, `#8c3b34`, `#a13c2e` | un seul `--erreur` |
+| h2 de section | 43,2 / 38,4 / 30,4 px selon le bloc | **43,2 px partout** (`--titre-2`, valeur mobile comprise) |
+| h3 | 16 / 16,96 / 17 / 17,92 / 18,24 px | **18,24 px partout** |
+| Titre de carte de réalisation | 20,8 px en h2, 18,7 px par défaut en h3 | **18,24 px** quel que soit le niveau |
+| Rayon des cartes d'offre | 34 px | 32 px (`--radius-lg`, comme les autres cartes) |
+| Mesure de lecture | 62 à 95 caractères | **52 ch** partout (~72 caractères) |
+| Survols | 24 éléments cliquables sans survol | **0** (relevé aux deux largeurs, 5 pages) |
+| Contraste | aide de champ 3,86:1 · signature d'avis 3,06:1 · croix de l'invitation 2,14:1 | 6,05:1 · 6,05:1 · 5,48:1 |
+
+## 53. Hauteurs après audit
+
+| Page | 1440 px | 390 px | Écrans (390) |
+|---|---|---|---|
+| Accueil | 8 565 | 7 993 | 9,47 |
+| /services/site-vitrine | 3 997 | **4 486** | **5,32** |
+| /services/boutique-en-ligne | 3 748 | **4 509** | **5,34** |
+| /services/site-de-reservation | 3 929 | **4 640** | **5,50** |
+| /realisations | 4 394 | 5 713 | 6,77 |
+
+Les trois pages d'offre restent sous 5,5 écrans malgré l'unification des titres (+85 px) : le
+resserrage mobile (`.sect--serre` 18 → 13 px, encarts, listes) a rendu 80 px. Aucun débordement
+(`scrollWidth = innerWidth` aux deux largeurs), aucun texte coupé.
+
+## 54. Trois points laissés à ta décision
+
+1. `h1` de l'accueil à 34,88 px contre 48 px sur les pages intérieures (héros à deux colonnes validé —
+   je ne l'ai pas touché).
+2. Rythme vertical : 124 px par section sur l'accueil, `/realisations`, `/a-propos` ; 13 à 46 px sur
+   les pages d'offre (ta consigne « pas plus de 120 px de vide »). Les deux règles se contredisent ;
+   un rythme unique à ~56 px réglerait les deux mais changerait l'air de l'accueil.
+3. Deux familles sombres (pied de page presque noir, bandeaux bruns) : cohérentes en soi, à unifier
+   seulement si tu le veux.
+
+Captures : `shots-verif/audit-1440-*.png` et `audit-390-*.png` (5 pages × 2 largeurs).
