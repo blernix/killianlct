@@ -141,7 +141,7 @@ export const detailsOffres = {
       "Quelques photos — je vous dis comment les prendre si besoin",
       "Deux ou trois échanges pour valider les textes",
     ],
-    delai: "Vous validez la maquette avant que je code.",
+    delai: "Trois jours à deux semaines, selon vos textes et vos photos. Vous validez la maquette avant que je code.",
     faits: [
       "Un seul interlocuteur, du premier appel à la mise en ligne",
       "Les textes sont écrits avec vous, à partir de vos informations",
@@ -187,7 +187,8 @@ export const detailsOffres = {
     inclus: [
       "Catalogue avec photos, prix et disponibilités",
       "Panier et commande",
-      "Paiement en ligne (Stripe) ou commande envoyée sur WhatsApp",
+      "Paiement en ligne ou commande par WhatsApp",
+      "L’argent des ventes arrive sur votre compte Stripe : 0 % de commission de ma part",
       "Acompte possible à la commande",
       "Retrait sur place ou livraison",
       "Espace commerçant pour ajouter, retirer ou désactiver un produit",
@@ -208,13 +209,13 @@ export const detailsOffres = {
       "Vous voulez demander un acompte sans avoir à le réclamer",
     ],
     pasPourQui:
-      "Vous voulez vendre en ligne tout de suite, sans budget de création ? Prenez Ti-Boutik, mon propre outil : 39 €/mois sans engagement, 0 € pour créer, prêt en une dizaine de minutes. Le sur-mesure se justifie quand il vous faut votre identité, vos règles de commande et votre espace commerçant complet.",
+      "Vous voulez vendre en ligne sans budget de création, pour voir si ça marche ? Ti-Boutik, mon propre outil, le fait pour 39 €/mois, sans engagement, 0 € pour créer. Ce n’est pas la même chose : Ti-Boutik vous met en vente vite, avec mes règles de boutique. Le sur-mesure, c’est quand il vous faut votre identité, vos propres règles de commande et un espace commerçant complet — et le site reste à votre nom.",
     attendus: [
       "La liste des produits, avec les prix",
       "Des photos — je vous dis comment les prendre",
       "Vos règles : retrait, livraison, acompte",
     ],
-    delai: "Vous validez la maquette avant que je code.",
+    delai: "Trois jours à deux semaines, selon vos textes et vos photos. Vous validez la maquette avant que je code.",
     faits: [
       "Vous gardez la main sur vos prix et vos disponibilités",
       "Un espace simple pour ajouter, retirer ou désactiver un produit",

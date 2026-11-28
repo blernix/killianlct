@@ -1,7 +1,8 @@
 // Questions fréquentes. Les réponses reprennent la maquette validée et le brief :
 // prix des trois offres, abonnement 150 €/an, première année incluse.
-// Aucune durée n'est annoncée : Killian ne veut plus de promesse de délai (décision
-// du 28/11). La réponse à « Combien de temps ? » renvoie au calendrier du projet.
+// Le délai est désormais annoncé en fourchette (3 jours à 2 semaines, décision du
+// 28/11) parce que le client le demandait et que Killian l'assume : la fourchette
+// dépend de ce que le client fournit, et le devis fixe la date.
 
 export const faq = [
   {
@@ -12,7 +13,12 @@ export const faq = [
   {
     question: "Combien de temps ?",
     reponse:
-      "On cale une date de livraison ensemble au démarrage du projet : elle dépend de vos textes, de vos photos et de vos retours.",
+      "Trois jours à deux semaines, selon le site et selon vous : si vos textes et vos photos arrivent vite, on va vite. La date exacte est fixée au devis, au démarrage.",
+  },
+  {
+    question: "Vous prenez une commission sur mes ventes ?",
+    reponse:
+      "Non, 0 %. Pour encaisser en ligne, vous ouvrez votre compte Stripe : l’argent des ventes arrive directement chez vous. Stripe prend ses frais, comme pour tout commerçant. Moi, je ne prends rien sur ce que vous vendez.",
   },
   {
     question: "Je pourrai modifier mon site moi-même ?",

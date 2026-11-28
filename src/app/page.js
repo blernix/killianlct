@@ -97,7 +97,7 @@ export default function Accueil() {
         id="offres"
         label="Offres"
         titre={<>Combien coûte un site&nbsp;?</>}
-        chapo="Une vitrine, dès 500 €. Une boutique, dès 800 €. La réservation, sur devis. Vous recevez un devis écrit avant de commencer : ce qui est compris, ce qui ne l’est pas, et le prix. Parler ne coûte rien."
+        chapo="Une vitrine, dès 500 €. Une boutique, dès 800 €. La réservation, sur devis. Vous recevez un devis écrit avant de commencer : ce qui est compris, ce qui ne l’est pas, le prix et la date. Comptez trois jours à deux semaines, selon ce que vous fournissez. Parler ne coûte rien."
       >
         <div className="offers">
           {offres.map((offre, index) => (
@@ -211,13 +211,15 @@ export default function Accueil() {
           </span>
           <p className="label">Mon propre outil</p>
           <h2>
-            Besoin de vendre en ligne{" "}
-            <span className="serif">cette semaine ?</span>
+            Vendre en ligne,{" "}
+            <span className="serif">sans faire construire un site.</span>
           </h2>
           <p>
-            Ti-Boutik, c’est mon outil de vente clé en main : votre catalogue, vos prix,
-            vos créneaux, l’acompte — et la commande qui arrive écrite sur WhatsApp,
-            avec sa référence.
+            Ti-Boutik, c’est mon outil : votre catalogue, vos prix, vos créneaux,
+            l’acompte. Le client commande seul, et vous recevez sa commande écrite sur
+            WhatsApp, avec sa référence. C’est la porte d’entrée si vous n’avez pas le
+            budget d’un site — et si un jour vous voulez le vôtre, avec vos règles, on le
+            fait.
           </p>
           <ul>
             <li>
