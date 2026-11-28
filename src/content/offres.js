@@ -209,17 +209,6 @@ export const detailsOffres = {
     ],
     pasPourQui:
       "Vous voulez vendre en ligne tout de suite, sans budget de création ? Prenez Ti-Boutik, mon propre outil : 39 €/mois sans engagement, 0 € pour créer, prêt en une dizaine de minutes. Le sur-mesure se justifie quand il vous faut votre identité, vos règles de commande et votre espace commerçant complet.",
-    alternative: {
-      nom: "Ti-Boutik",
-      lien: "https://ti-boutik.fr",
-      prix: "39 €/mois, sans engagement",
-      resume:
-        "Mon propre outil de vente : catalogue, panier, acompte, paiement, et la commande qui arrive écrite sur WhatsApp avec sa référence. Comptoir, rendez-vous ou location, le même outil fait les trois. Dix minutes pour le remplir, 0 € pour créer, 0 % de commission sur vos ventes.",
-      quand:
-        "À prendre si vous voulez vendre ou prendre des commandes cette semaine, sans budget de création et sans identité sur mesure à faire dessiner.",
-      quandPas:
-        "Le site sur mesure, c’est autre chose : votre identité visuelle, vos règles de commande, un espace commerçant complet — et un site qui vous appartient, code et nom de domaine à votre nom.",
-    },
     attendus: [
       "La liste des produits, avec les prix",
       "Des photos — je vous dis comment les prendre",
@@ -293,7 +282,7 @@ export const detailsOffres = {
       "Vous voulez demander un acompte à la réservation",
     ],
     pasPourQui:
-      "Vous recevez deux rendez-vous par semaine ? Un agenda partagé suffit, un site serait disproportionné.",
+      "Vos rendez-vous sont simples — une prestation, des créneaux réguliers — et vous n’avez pas besoin de synchroniser un agenda existant ? Ti-Boutik, mon propre outil, gère déjà les créneaux pour 39 €/mois, sans engagement et sans frais de création : c’est l’alternative rapide. Le sur-mesure se justifie quand vos règles sont particulières ou que votre agenda doit rester la seule source de vérité.",
     attendus: [
       "Vos prestations, leurs durées, vos tarifs",
       "Vos règles : délai d’annulation, acompte, empêchements",
