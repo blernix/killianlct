@@ -1477,8 +1477,10 @@ section[id] {
 }
 .tampon {
   position: absolute;
-  top: -18px;
-  right: clamp(18px, 4vw, 44px);
+  /* Entièrement dans la carte : le texte est crème, il disparaîtrait sur le
+     fond crème dès qu'il dépasse du brun. */
+  top: clamp(20px, 3vw, 30px);
+  right: clamp(16px, 3vw, 30px);
   transform: rotate(-9deg);
   padding: 9px 15px;
   border: 1.5px solid rgba(251, 244, 233, 0.65);
@@ -2291,7 +2293,7 @@ section[id] {
     grid-template-columns: 1fr;
   }
   .tampon {
-    top: -16px;
+    top: 14px;
     right: 12px;
     font-size: 0.72rem;
     padding: 7px 12px;
@@ -3629,5 +3631,16 @@ ul.changements p {
 @media (prefers-reduced-motion: reduce) {
   .nav {
     transition: none;
+  }
+}
+
+@media (max-width: 700px) {
+  /* Sur mobile, le coin est trop étroit : le tampon sort du coin et prend sa
+     place en haut à droite, au-dessus du label. Rien ne se chevauche plus. */
+  .tampon {
+    position: static;
+    display: block;
+    width: fit-content;
+    margin: 0 0 16px auto;
   }
 }
