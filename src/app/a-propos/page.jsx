@@ -14,10 +14,10 @@ export const metadata = {
   alternates: { canonical: "/a-propos/" },
 };
 
-/* Le brief est clair : le texte de parcours n'existe pas encore et ne doit pas
-   être inventé. La structure est posée, les passages à écrire sont marqués.
-   Chaque marque est aussi listée dans DOUTES.md. */
-const A_COMPLETER = "[À COMPLÉTER PAR KILLIAN]";
+/* Parcours rédigé à partir du brief de Killian (28/11) : études de psychologie,
+   réorientation post-Covid vers l'informatique, développement web, indépendance,
+   Ti-Boutik. Rien sur son installation en Guadeloupe : il ne veut pas que ce
+   soit raconté. */
 
 export default function Page() {
   return (
@@ -67,12 +67,31 @@ export default function Page() {
 
           <div className="about-txt">
             <Revele as="p" className="body">
-              {A_COMPLETER}
+              J&rsquo;ai commencé par des études de psychologie. Ce n&rsquo;est pas un
+              détour&nbsp;: c&rsquo;est là que j&rsquo;ai appris à écouter, à reformuler, et à
+              entendre ce qu&rsquo;une personne demande vraiment derrière ce qu&rsquo;elle dit.
             </Revele>
-            <Revele as="p" delai={60} className="body">
-              Ce qui ne change pas, en attendant : je travaille seul, je code
-              moi-même, et vous parlez à la même personne du premier message à la
-              mise en ligne.
+            <Revele as="p" delai={40} className="body">
+              Le Covid a tout remis à plat. Je me suis réorienté vers
+              l&rsquo;informatique, puis spécialisé en développement web — et je n&rsquo;ai
+              plus lâché. Aujourd&rsquo;hui je travaille en indépendant.
+            </Revele>
+            <Revele as="p" delai={80} className="body">
+              Les deux se tiennent. Avant d&rsquo;écrire une ligne de code, je passe du
+              temps à comprendre le métier, les habitudes et les clients de la
+              personne en face. Un site qui ne correspond pas à la façon dont
+              quelqu&rsquo;un travaille ne sert à rien, même s&rsquo;il est joli.
+            </Revele>
+            <Revele as="p" delai={120} className="body">
+              C&rsquo;est de là qu&rsquo;est né Ti-Boutik. J&rsquo;ai vu des commerçants qui
+              voulaient vendre en ligne sans budget pour un site complet&nbsp;:
+              j&rsquo;ai construit l&rsquo;outil plutôt que d&rsquo;attendre qu&rsquo;il existe. Il fait
+              aujourd&rsquo;hui tourner des commandes, des réservations et des locations.
+            </Revele>
+            <Revele as="p" delai={160} className="body">
+              Ce qui ne change pas&nbsp;: je travaille seul, je code moi-même, et
+              vous parlez à la même personne du premier message à la mise en
+              ligne.
             </Revele>
           </div>
 
