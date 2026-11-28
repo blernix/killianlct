@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { filAriane } from "@/content/donnees-structurees";
 
 export const metadata = {
-  title: "Réalisations",
+  title: "Quelques réalisations",
   description:
     "Six sites en ligne : réservation, boutique, cabinet d’avocat, psychologue, nettoyage, palettes. Ce que chaque site fait, et où le voir.",
   alternates: { canonical: "/realisations/" },
@@ -31,13 +31,13 @@ export default function Page() {
             Réalisations
           </Revele>
           <Revele as="h1" delai={60}>
-            Six sites en ligne,{" "}
-            <span className="serif">six métiers différents.</span>
+            Quelques réalisations{" "}
+            <span className="serif">mises en avant.</span>
           </Revele>
           <Revele as="p" delai={120} className="lead">
-            Pas de maquettes ni de copies d’écran retouchées : les six adresses
-            sont en ligne, vous pouvez les ouvrir. Chacune fait quelque chose de
-            précis pour son propriétaire.
+            Une sélection, pas un catalogue : chaque adresse est en ligne, vous
+            pouvez l’ouvrir. Pas de maquette ni de copie d’écran retouchée —
+            chacune fait quelque chose de précis pour son propriétaire.
           </Revele>
         </div>
       </section>

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { site, lienContact } from "@/content/site";
 import { offres, abonnement } from "@/content/offres";
-import { realisations } from "@/content/realisations";
 import { avis } from "@/content/avis";
 import { faq } from "@/content/faq";
 import { etapes, livrables } from "@/content/etapes";
@@ -11,7 +10,7 @@ import { Bouton, Coche, FlecheExterne } from "@/components/site/Bouton";
 import { PanneauOffre, BlocAbonnement, LienDiscret } from "@/components/site/PanneauOffre";
 import { GrilleAvis } from "@/components/site/CarteAvis";
 import { BlocFaq, Deroulement } from "@/components/site/BlocFaq";
-import { RailRealisations } from "@/components/site/RailRealisations";
+import { BlocSituations } from "@/components/site/BlocSituations";
 import { JsonLd } from "@/components/site/JsonLd";
 import { faqPage } from "@/content/donnees-structurees";
 
@@ -97,15 +96,8 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* --------------------------------------------------------- réalisations */}
-      <RailRealisations realisations={realisations} />
-      <div className="wrap" style={{ marginTop: "-28px", paddingBottom: "8px" }}>
-        <Revele>
-          <LienDiscret href="/realisations">
-            Voir les six projets en détail
-          </LienDiscret>
-        </Revele>
-      </div>
+      {/* ---------------------------------------------------------- situations */}
+      <BlocSituations />
 
       {/* -------------------------------------------------------------- offres */}
       <Section

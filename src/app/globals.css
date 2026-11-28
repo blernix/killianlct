@@ -3450,3 +3450,52 @@ ul.changements p {
 .card-visite a:hover {
   color: var(--brown-deep);
 }
+
+/* Trois situations (accueil) : la carte dit le problème, le lien mène à l'offre. */
+.situations {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.situation {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 24px 22px;
+  border-radius: 24px;
+  background: linear-gradient(178deg, var(--carte-haut), var(--carte-mid));
+  box-shadow: var(--shadow-raise);
+  border: 1px solid var(--relief);
+}
+.situation h3 {
+  margin: 0;
+  font-size: 1.14rem;
+  line-height: 1.35;
+}
+.situation p {
+  margin: 0;
+  color: var(--brown-mid);
+  flex: 1;
+}
+.situation-lien {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--brown);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  align-self: flex-start;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+.situation-lien:hover,
+.situation-lien:focus-visible {
+  color: var(--ink);
+  border-bottom-color: currentColor;
+}
+.situation-prix {
+  font-weight: 400;
+  color: var(--brown-mid);
+}
+@media (max-width: 900px) {
+  .situations { grid-template-columns: 1fr; gap: 14px; }
+}
