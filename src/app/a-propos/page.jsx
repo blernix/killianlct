@@ -123,6 +123,7 @@ export default function Page() {
           </>
         }
         chapo="La même méthode pour une vitrine, une boutique ou un site de réservation."
+        duo
       >
         <p className="nuance">
           Un appel de 30 minutes, un devis écrit, une maquette que vous validez,
@@ -138,6 +139,7 @@ export default function Page() {
             D’ici, et <span className="serif">partout en France.</span>
           </>
         }
+        duo
       >
         <Revele as="p" className="lead">
           Je vis et travaille en Guadeloupe. Le décalage horaire n’a jamais

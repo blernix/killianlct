@@ -8,7 +8,7 @@ import { filAriane } from "@/content/donnees-structurees";
 export const metadata = {
   title: "Contact",
   description:
-    "Un appel de 30 minutes, un message, ou WhatsApp : dites-moi ce que votre site doit faire. Réponse par Killian lui-même.",
+    "Un appel de 30 minutes, un message, ou WhatsApp : dites-moi ce qui vous embête aujourd’hui. Réponse par Killian lui-même.",
   alternates: { canonical: "/contact/" },
 };
 
@@ -27,8 +27,8 @@ export default function Page() {
             Contact
           </Revele>
           <Revele as="h1" delai={60}>
-            Dites-moi ce que votre site{" "}
-            <span className="serif">doit faire.</span>
+            Dites-moi ce qui vous{" "}
+            <span className="serif">embête, aujourd’hui.</span>
           </Revele>
           <Revele as="p" delai={120} className="lead">
             Réservation, commande, ou juste une adresse propre et à jour : deux

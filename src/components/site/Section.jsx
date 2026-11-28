@@ -12,10 +12,11 @@ export function Section({
   etroit = false,
   className = "",
   entete = true,
+  duo = false,
 }) {
   return (
     <section id={id} className={`sect ${className}`.trim()}>
-      <div className="wrap">
+      <div className={`wrap${duo ? " duo" : ""}`}>
         {entete && (label || titre || chapo) && (
           <Revele className="head" style={etroit ? { maxWidth: "640px" } : undefined}>
             {label && <p className="label">{label}</p>}

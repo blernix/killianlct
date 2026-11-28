@@ -3649,3 +3649,30 @@ ul.changements p {
 .nuance .more svg {
   display: none;
 }
+
+/* Section en deux colonnes : le titre tient la gauche, le texte la droite.
+   Sans ça, une section dont le texte s'arrête à --mesure laisse un vide de
+   600 px sur la droite aux grandes largeurs. */
+.wrap.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+.wrap.duo > .head {
+  margin-bottom: 0;
+}
+.wrap.duo > .head h2 {
+  margin-top: 10px;
+}
+@media (max-width: 860px) {
+  .wrap.duo {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+/* Les deux actions de l'en-tête d'une page d'offre, sous le chapô. */
+.entete-actions {
+  margin-top: 26px;
+}

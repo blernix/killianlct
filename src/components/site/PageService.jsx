@@ -92,6 +92,17 @@ export function PageService({ offreId }) {
           <Revele as="p" delai={120} className="lead">
             {offre.chapeau}
           </Revele>
+
+          {/* L'action principale dès le premier écran : sur mobile, le devis
+              n'apparaissait qu'après quatre écrans de lecture. */}
+          <Revele delai={160} className="btn-row entete-actions">
+            <Bouton href={lienContact(`${offre.nom} — devis`)} variante="solid">
+              Demander un devis
+            </Bouton>
+            <Bouton href={site.telephoneHref} variante="ghost">
+              Appeler le {site.telephone}
+            </Bouton>
+          </Revele>
         </div>
       </section>
 
