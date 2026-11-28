@@ -3489,7 +3489,8 @@ ul.changements p {
   transition: border-color 0.18s ease, color 0.18s ease;
 }
 .situation-lien::after {
-  content: " →";
+  content: "→";
+  margin-left: 5px;
   transition: transform 0.18s ease;
   display: inline-block;
 }
