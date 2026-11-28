@@ -266,6 +266,18 @@ export default function Accueil() {
         <BlocFaq items={faq} />
       </Section>
 
+      {/* ------------------------------------------------------------- bandeau */}
+      <div className="bandeau-plantes" aria-hidden="true">
+        <img
+          src="/plantes/guirlande.webp"
+          alt=""
+          width="1376"
+          height="478"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
       {/* ------------------------------------------------------------- contact */}
       <Section id="contact" entete={false}>
         <Revele className="tib tib--clair">

@@ -3519,3 +3519,26 @@ ul.changements p {
     grid-template-columns: 1fr;
   }
 }
+
+/* Guirlande de plantes en bandeau de séparation : image détourée, posée plein
+   cadre, rognée en hauteur pour rester un liseré et pas une section. */
+.bandeau-plantes {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  margin: 8px 0 -18px;
+}
+.bandeau-plantes img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+/* Plante en pot, posée en bas d'un bloc de texte comme sur une étagère. */
+.plante-pot {
+  display: block;
+  width: clamp(140px, 16vw, 215px);
+  height: auto;
+  margin: 18px 0 0 auto;
+}
