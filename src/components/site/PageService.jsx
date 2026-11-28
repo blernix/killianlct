@@ -115,7 +115,7 @@ export function PageService({ offreId }) {
             {offre.situation.texte}
           </Revele>
           <Revele delai={80} className="signes-bloc">
-            <p className="label">Ça se voit comme ça</p>
+            <p className="label">Vous vous reconnaissez ?</p>
             <ul className="signes">
               {offre.situation.signes.map((signe) => (
                 <li key={signe}>{signe}</li>
@@ -202,7 +202,7 @@ export function PageService({ offreId }) {
               </Revele>
 
               <Revele delai={60} id="pour-qui">
-                <h2>Pour qui, et <span className="serif">pas pour qui.</span></h2>
+                <h2>C’est pour vous, <span className="serif">ou pas.</span></h2>
                 <ul className="puces">
                   {offre.pourQui.map((point) => (
                     <li key={point}>{point}</li>
@@ -277,8 +277,12 @@ export function PageService({ offreId }) {
             </div>
           ) : (
             <ul className="rail" style={{ paddingLeft: 0, paddingRight: 0 }}>
-              {exemples.map((realisation) => (
-                <CarteRealisation key={realisation.slug} realisation={realisation} />
+              {exemples.map((realisation, i) => (
+                <CarteRealisation
+                  key={realisation.slug}
+                  realisation={realisation}
+                  numeroAffiche={String(i + 1).padStart(2, "0")}
+                />
               ))}
             </ul>
           )}

@@ -3,7 +3,7 @@ import { FlecheExterne } from "./Bouton";
 
 // Capture d'un site client, en duotone chaud ; la couleur revient au survol
 // (règles CSS .work:hover / .work-img img).
-export function CaptureRealisation({ realisation, numero = true }) {
+export function CaptureRealisation({ realisation, numero = true, numeroAffiche }) {
   return (
     <div className="work-img">
       <img
@@ -14,16 +14,18 @@ export function CaptureRealisation({ realisation, numero = true }) {
         loading="lazy"
         decoding="async"
       />
-      {numero && <span className="num">{realisation.numero}</span>}
+      {numero && (
+        <span className="num">{numeroAffiche ?? realisation.numero}</span>
+      )}
     </div>
   );
 }
 
 // Carte de réalisation pour le rail de l'accueil (compacte).
-export function CarteRealisation({ realisation }) {
+export function CarteRealisation({ realisation, numeroAffiche }) {
   return (
     <li className="work">
-      <CaptureRealisation realisation={realisation} />
+      <CaptureRealisation realisation={realisation} numeroAffiche={numeroAffiche} />
       <div className="work-body">
         <p className="sector">
           {realisation.metier} · {realisation.ville}
