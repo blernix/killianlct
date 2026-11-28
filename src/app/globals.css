@@ -741,46 +741,7 @@ section[id] {
   gap: 24px;
   flex-wrap: wrap;
 }
-.rail-tools {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.arrows {
-  display: flex;
-  gap: 8px;
-}
-.arrow {
-  width: 46px;
-  height: 46px;
-  border-radius: 999px;
-  border: 0;
-  cursor: pointer;
-  background: linear-gradient(180deg, var(--cream-hi), var(--relief));
-  color: var(--ink);
-  box-shadow:
-    inset 0 1px 0 #fff, 0 8px 16px -10px rgba(41, 28, 14, 0.7),
-    0 0 0 1px rgba(41, 28, 14, 0.07);
-  font-size: 1.1rem;
-  line-height: 1;
-  display: grid;
-  place-items: center;
-  transition:
-    transform 0.3s var(--ease),
-    box-shadow 0.3s var(--ease);
-}
-.arrow:hover {
-  transform: translateY(-2px);
-}
-.hint {
-  font-size: 0.78rem;
-  color: var(--brown);
-  letter-spacing: 0.02em;
-  transition: opacity 0.4s;
-}
-.hint.gone {
-  opacity: 0;
-}
+
 .rail {
   display: flex;
   gap: 24px;
@@ -2199,9 +2160,6 @@ section[id] {
   .proofs li + li::before {
     display: none;
   }
-  .rail-tools .hint {
-    display: none;
-  }
   /* Mobile : le rail reste un rail — défilement horizontal libre, 6 cartes
      côte à côte. Empilées, elles coûtaient 1 500 px de hauteur. */
   .rail {
@@ -2239,9 +2197,6 @@ section[id] {
   }
   .work-body h3 {
     font-size: 1.15rem;
-  }
-  .arrows {
-    display: none;
   }
   .offers {
     margin-top: 24px;
