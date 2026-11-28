@@ -322,6 +322,7 @@ section[id] {
   position: sticky;
   top: 0;
   z-index: 50;
+  transition: transform 0.28s var(--ease);
   background: linear-gradient(180deg, var(--relief-clair) 0%, var(--relief-bas) 100%);
   border-bottom: 1px solid var(--line-soft);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
@@ -3616,4 +3617,17 @@ ul.changements p {
 }
 .section-preuves .proofs {
   margin: 0;
+}
+
+/* Mobile : la barre s'efface en descendant, revient en remontant. Jamais
+   quand le menu est ouvert — elle resterait hors écran sous le doigt. */
+@media (max-width: 900px) {
+  .nav[data-masquee="true"] {
+    transform: translateY(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav {
+    transition: none;
+  }
 }

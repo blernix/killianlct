@@ -28,6 +28,8 @@ const entreesOffres = [
 export function Nav() {
   const chemin = usePathname() || "/";
   const [menuOuvert, setMenuOuvert] = useState(false);
+  /* Mobile : la barre s'efface quand on descend, revient dès qu'on remonte. */
+  const [masquee, setMasquee] = useState(false);
   const [offresOuvertes, setOffresOuvertes] = useState(false);
   const zoneOffres = useRef(null);
   const boutonOffres = useRef(null);
@@ -101,9 +103,41 @@ export function Nav() {
 
   const surUneOffre = chemin.startsWith("/services/");
 
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 900px)");
+    let dernier = window.scrollY;
+    let enAttente = false;
+
+    // Le menu ouvert doit toujours garder la barre visible : on ne cache jamais
+    // la barre sous le doigt de quelqu'un qui vient de l'ouvrir.
+    if (menuOuvert) setMasquee(false);
+
+    const surDefilement = () => {
+      if (enAttente) return;
+      enAttente = true;
+      requestAnimationFrame(() => {
+        enAttente = false;
+        const y = window.scrollY;
+        const delta = y - dernier;
+        dernier = y;
+
+        if (!mobile.matches || menuOuvert) {
+          setMasquee(false);
+          return;
+        }
+        if (y < 160) setMasquee(false);
+        else if (delta > 6) setMasquee(true);
+        else if (delta < -6) setMasquee(false);
+      });
+    };
+
+    window.addEventListener("scroll", surDefilement, { passive: true });
+    return () => window.removeEventListener("scroll", surDefilement);
+  }, [menuOuvert]);
+
   return (
     <>
-      <header className="nav">
+      <header className="nav" data-masquee={masquee ? "true" : "false"}>
         <div className="nav-in">
           <Link className="brand" href="/" aria-label={`${site.nom} — accueil`}>
             <span className="seal" aria-hidden="true">
