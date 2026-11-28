@@ -288,7 +288,7 @@ export default function Accueil() {
       </Section>
 
       {/* ------------------------------------------------------------- contact */}
-      <Section id="contact" entete={false} serre>
+      <Section id="contact" entete={false}>
         <Revele className="tib tib--clair">
           <p className="label">Contact</p>
           <h2>

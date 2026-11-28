@@ -44,7 +44,7 @@ export default function Page() {
         </div>
       </section>
 
-      <Section entete={false} serre>
+      <Section entete={false}>
         <div className="about">
           <Revele className="card-visite">
             <p className="cv-name">{site.nom}</p>
@@ -112,7 +112,7 @@ export default function Page() {
         </Revele>
       </Section>
 
-      <Section entete={false} serre>
+      <Section entete={false}>
         <Revele className="tib tib--clair">
           <p className="label">Contact</p>
           <h2>

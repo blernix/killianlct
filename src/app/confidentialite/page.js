@@ -35,7 +35,7 @@ export default function Page() {
         </div>
       </section>
 
-      <Section entete={false} serre>
+      <Section entete={false}>
         <div className="legal">
           <h2>Qui est responsable</h2>
           <p>

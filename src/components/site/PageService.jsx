@@ -96,7 +96,7 @@ export function PageService({ offreId }) {
       </section>
 
       {/* 2. Ce qui se passe aujourd'hui */}
-      <Section id="aujourdhui" titre={offre.situation.titre} serre>
+      <Section id="aujourdhui" titre={offre.situation.titre}>
         <Revele className="situation">
           <p>{offre.situation.texte}</p>
           <ul className="signes">
@@ -115,7 +115,7 @@ export function PageService({ offreId }) {
             Ce que ça change, <span className="serif">pour vous.</span>
           </>
         }
-        serre
+        
       >
         <ul className="changements">
           {offre.changement.map((point) => (
@@ -135,7 +135,7 @@ export function PageService({ offreId }) {
             Un cas réel : <span className="serif">{offre.cas.client}.</span>
           </>
         }
-        serre
+        
       >
         <Revele className="cas">
           <dl>
@@ -156,7 +156,7 @@ export function PageService({ offreId }) {
       </Section>
 
       {/* 5 à 7 + carte de prix */}
-      <section className="sect sect--fiche">
+      <section className="sect">
         <div className="wrap">
           <div className="fiche">
             <div className="corps">
@@ -236,7 +236,7 @@ export function PageService({ offreId }) {
         <Section
           id="exemples"
           label="Exemples"
-          serre
+          
           titre={
             <>
               {unSeulExemple ? "Un site qui fait ça," : "Des sites qui font ça,"}{" "}

@@ -1074,3 +1074,41 @@ resserrage mobile (`.sect--serre` 18 → 13 px, encarts, listes) a rendu 80 px. 
    seulement si tu le veux.
 
 Captures : `shots-verif/audit-1440-*.png` et `audit-390-*.png` (5 pages × 2 largeurs).
+
+---
+
+# Arbitrages de l'audit (29/11)
+
+Détail complet dans `DECISIONS.md`.
+
+## 55. Trois arbitrages
+
+| Point | Décision | Effet mesuré |
+|---|---|---|
+| `h1` de l'accueil | `--titre-1` (48 px) partout, colonne du héros 22ch → 30ch | 34,88 → **48 px**, toujours 2 lignes, bouton principal à 529 px |
+| Rythme vertical | `--rythme-section: 56px` partout, `sect--serre`/`sect--fiche` supprimés | accueil 8 565 → 7 521 à 1440 ; pages d'offre +130 à 1440, +436 à 390 |
+| Familles sombres | `--nuit-*` (pied de page), `--brun-*` (bandeaux), `--sur-sombre*` (texte) | `--nuit-*` : 1 usage, `.foot`. `--brun-*` : 4 usages, aucun dans `.foot` |
+
+## 56. Nettoyage
+
+`.filet`, `.porte-trait`, `.filter-crayon` supprimés (23 lignes, sélecteurs sans correspondance) ;
+4 règles `:focus-visible` de l'assistant ramenées à une ; prop `serre` retiré de `Section.jsx` et des
+13 appels ; `sect--fiche` retiré de `PageService.jsx`. Aucun `!important` ajouté. Exceptions
+commentées dans le CSS (`.panel h3` à 24 px, rayon 26 px du rail).
+
+**Preuve par les styles calculés** : 24 propriétés relevées sur tous les éléments des 7 pages, à 1440
+et 390, avant et après (`shots-verif/styles-avant.json`, `styles-apres.json`). Le diff ne contient
+que les `padding` de `section.sect`, la taille du `h1` du héros et les classes de rythme retirées.
+
+## 57. Défaut trouvé en mesurant — corrigé
+
+`.tib .btn-ghost` (crème sur transparent) s'appliquait aussi au bandeau clair : « Appeler le
++590 691 24 48 57 » sur `/realisations` et `/a-propos` était **crème sur crème, 1,00:1**. Restreint
+à `.tib:not(.tib--clair)` ; le bouton repasse en encre (11,37:1).
+
+## 58. Vérifications
+
+7 pages en 200 · `scrollWidth = innerWidth` à 390 sur les 7 pages · `eslint` 0 · build vert (136
+fichiers, 2 210 ko, aucun secret) · **35 blocs JSON-LD, 1 `Person`** · contrastes relevés avec
+composition des transparences : deux paires marginales subsistent, antérieures à cette passe
+(pastille d'étape 4,09:1, exemple de carte de prix 4,15:1), signalées dans `DECISIONS.md` §5.

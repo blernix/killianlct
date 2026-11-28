@@ -1,7 +1,8 @@
 import { Revele } from "./Revele";
 
 // Section de page : un titre de section cohérent partout (label + h2 + chapô).
-// `etroit` limite la largeur du texte, `serre` réduit l'espacement vertical.
+// `etroit` limite la largeur du texte. Le rythme vertical, lui, ne se règle plus
+// ici : c'est --rythme-section, une seule valeur pour tout le site.
 export function Section({
   id,
   label,
@@ -9,12 +10,11 @@ export function Section({
   chapo,
   children,
   etroit = false,
-  serre = false,
   className = "",
   entete = true,
 }) {
   return (
-    <section id={id} className={`sect ${serre ? "sect--serre" : ""} ${className}`.trim()}>
+    <section id={id} className={`sect ${className}`.trim()}>
       <div className="wrap">
         {entete && (label || titre || chapo) && (
           <Revele className="head" style={etroit ? { maxWidth: "640px" } : undefined}>

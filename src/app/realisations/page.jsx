@@ -42,7 +42,7 @@ export default function Page() {
         </div>
       </section>
 
-      <Section entete={false} serre>
+      <Section entete={false}>
         <div className="grille-reals">
           {realisations.map((realisation, index) => (
             <BlocRealisation
@@ -74,7 +74,7 @@ export default function Page() {
         <GrilleAvis avis={avis} />
       </Section>
 
-      <Section entete={false} serre>
+      <Section entete={false}>
         <Revele className="tib tib--clair">
           <p className="label">Et le vôtre ?</p>
           <h2>

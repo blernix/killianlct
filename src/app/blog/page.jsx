@@ -46,7 +46,7 @@ export default function Page() {
         </div>
       </section>
 
-      <Section entete={false} serre>
+      <Section entete={false}>
         <div className="liste-articles">
           {articles.map((article, index) => (
             <Revele

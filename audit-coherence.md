@@ -107,19 +107,19 @@ retombe sur le crème de page : faux positifs, vérifiés à l'œil sur capture)
 | 18 arrêts de dégradé uniques | Reliefs ponctuels (médaillon du logotype, boutons crème). Les tokeniser demanderait de choisir une valeur unique pour des objets différents : à faire si tu veux aller au bout, sans effet visible. |
 | Vert de succès / rouge d'erreur | Seules teintes hors palette chaude, mais **sémantiques**. Centralisées en tokens (`--succes*`, `--erreur*`), pas remplacées par du moka : un message de succès doit rester vert. |
 
-## 3. Ce qui demanderait de changer la direction — à trancher par Killian
+## 3. Ce qui demandait de changer la direction — **arbitré le 29/11** (voir `DECISIONS.md`)
 
-1. **`h1` de l'accueil vs pages intérieures** (34,88 / 48 px). Deux options : garder le héros tel quel
-   (et assumer que l'accueil a son échelle propre), ou passer `.hero h1` sur `--titre-2` et accepter un
-   héros plus haut sur ordinateur. Je n'ai pas touché au bloc validé.
-2. **Rythme vertical du site.** L'accueil, `/realisations` et `/a-propos` respirent à 124 px par
-   section (248 px entre deux sections) ; les pages d'offre sont à 13–46 px pour tenir la contrainte
-   « pas plus de 120 px de vide ». Un rythme unique (≈ 56 px, soit 112 px entre sections) satisferait
-   les deux demandes mais changerait l'air de l'accueil. **Recommandation : l'appliquer** — c'est le
-   seul moyen d'avoir un rythme identique partout ; dis-moi si l'accueil doit rester aussi aéré.
-3. **Ordre des teintes de nuit.** Le pied de page est presque noir (`#1d1307`), les bandeaux `.tib`
-   bruns. C'est voulu et cohérent, mais ce sont deux familles sombres : si tu veux une seule famille,
-   il faut choisir laquelle — je ne l'ai pas fait sans ton accord.
+1. **`h1` de l'accueil vs pages intérieures** (34,88 / 48 px). → **Arbitré : échelle unique**
+   (`--titre-1`, 48 px), colonne du héros élargie de 22ch à 30ch. Le titre tient en 2 lignes et le
+   bouton principal reste à 529 px du haut sur un écran de 900 px. Détail : `DECISIONS.md` §1.
+2. **Rythme vertical du site.** → **Arbitré : `--rythme-section: 56px` partout, à toutes les
+   largeurs** (112 px entre deux sections). Les modificateurs `sect--serre` et `sect--fiche` sont
+   supprimés. Conséquence mesurée : les pages d'offre grandissent de 130 px à 1440 et de 436 px à
+   390 ; `site-de-reservation` passe à 6,01 écrans sur mobile. Détail : `DECISIONS.md` §2.
+3. **Ordre des teintes de nuit.** → **Arbitré : les deux familles restent, nommées et documentées**
+   (`--nuit-*` pour le pied de page, `--brun-*` pour les bandeaux), avec une troisième famille
+   `--sur-sombre*` pour le texte posé sur l'une comme sur l'autre. Aucune valeur de `--nuit-*`
+   n'apparaît hors de `.foot`, aucune valeur de `--brun-*` dans `.foot`. Détail : `DECISIONS.md` §3.
 
 ## 4. Preuves
 

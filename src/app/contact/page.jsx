@@ -37,7 +37,7 @@ export default function Page() {
         </div>
       </section>
 
-      <Section entete={false} serre>
+      <Section entete={false}>
         <div className="fiche">
           <div className="corps">
             <Revele>

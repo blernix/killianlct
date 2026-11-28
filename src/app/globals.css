@@ -57,27 +57,41 @@
   --carte-haut: #fbf5ea;
   --carte-mid: #f1e7d7;
   --carte-bas: #efe5d6;
-  /* Titre de section : une seule valeur pour .head, .fiche et .tib. */
+  /* Échelle de titres : deux niveaux, pas trois.
+       --titre-1  le titre principal (héros de l'accueil, pages intérieures) ;
+       --titre-2  le titre de section (.head, .fiche, .tib). */
+  --titre-1: clamp(1.9rem, 4.4vw, 3rem);
   --titre-2: clamp(1.85rem, 3.6vw, 2.7rem);
+  /* Rythme vertical : une seule valeur, toutes les sections, tous les écrans.
+     Deux sections voisines laissent donc 112 px entre elles (56 + 56). */
+  --rythme-section: 56px;
   /* Mesure de lecture : ~72 caractères, identique à toutes les tailles de texte. */
   --mesure: 52ch;
-  /* Famille sombre : pied de page et bandeaux. */
+
+  /* ----------------------------------------------------------------------
+     Deux familles sombres, deux usages, aucune valeur échangée entre elles :
+       --nuit-*  le pied de page (dégradé presque noir, vertical) ;
+       --brun-*  la matière brune des bandeaux (.tib, carte d'offre sombre)
+                 et des deux surfaces levées qui doivent s'y accorder
+                 (bouton plein, médaillon du logotype).
+     Le texte posé sur l'une comme sur l'autre vient d'une troisième famille,
+     --sur-sombre* : mêmes valeurs, mêmes seuils de contraste, une définition.
+     ---------------------------------------------------------------------- */
   --nuit-haut: #33230f;
   --nuit-bas: #241809;
   --nuit: #1d1307;
-  --sur-nuit: #e8dac8;
-  --sur-nuit-clair: #efe2d0;
-  /* Texte sur les surfaces de nuit (pied de page, panneaux bruns, bandeau). */
-  --nuit-texte: #eaddcb;
-  --nuit-texte-faible: #dccbb6;
-  --nuit-texte-doux: #a9927e;
+  --brun-haut: #7e5446;
+  --brun-fonce: #7c5145;
+  --sur-sombre: #eaddcb;
+  --sur-sombre-doux: #a9927e;
+  --sur-sombre-faible: #dccbb6;
+  --sur-sombre-lien: #e8dac8;
+  --sur-sombre-appui: #efe2d0;
+
   /* Reliefs : haut/bas des boutons et médaillons crème. */
   --relief: #e3d5c3;
   --relief-clair: #e8dccb;
   --relief-bas: #dfd1bf;
-  /* Bruns des dégradés sombres. */
-  --brun-haut: #7e5446;
-  --brun-fonce: #7c5145;
   /* Le texte le plus sombre du site (libellés de champs). */
   --encre-foncee: #3a2a1b;
   /* Couleurs d'état : les seules hors palette chaude, et elles sont sémantiques. */
@@ -206,8 +220,9 @@ ol {
   margin-inline: auto;
   padding-inline: var(--pad);
 }
+/* Un seul rythme vertical : --rythme-section, sur toutes les sections. */
 .sect {
-  padding-block: clamp(72px, 9vw, 124px);
+  padding-block: var(--rythme-section);
 }
 .head {
   max-width: 760px;
@@ -647,11 +662,15 @@ section[id] {
   position: relative;
   display: inline-block;
 }
+/* Titre principal : la même échelle que les pages intérieures (--titre-1).
+   L'accueil élargit sa colonne de texte à 30ch pour que le titre tienne en
+   deux lignes malgré le corps plus grand : c'est la composition qui s'adapte,
+   pas la taille du titre. */
 .hero h1 {
   margin-top: clamp(14px, 1.8vw, 22px);
-  font-size: clamp(1.48rem, 2.9vw, 2.18rem);
-  line-height: 1.16;
-  max-width: 22ch;
+  font-size: var(--titre-1);
+  line-height: 1.08;
+  max-width: 30ch;
 }
 .hero h1 .serif {
   position: relative;
@@ -814,6 +833,8 @@ section[id] {
   scroll-snap-align: center;
   scroll-snap-stop: always;
   background: linear-gradient(175deg, var(--card) 0%, var(--carte-bas) 100%);
+  /* Exception assumée : la vignette du rail est deux crans sous les grandes
+     cartes (32 px) — une carte de 330 px appelle un rayon plus serré. */
   border-radius: 26px;
   padding: 10px 10px 0;
   box-shadow:
@@ -1005,6 +1026,9 @@ section[id] {
   font-size: 0.95rem;
   color: var(--brown);
 }
+/* Exception assumée : le titre des cartes d'offre reste un cran au-dessus des
+   titres de carte de contenu (18,24 px). C'est la seule carte qui doit se lire
+   de loin, sur l'accueil comme sur les pages d'offre. */
 .panel h3 {
   font-size: 1.5rem;
   margin-top: 14px;
@@ -1086,10 +1110,10 @@ section[id] {
 }
 .panel-dark .tier,
 .panel-dark .price small {
-  color: var(--nuit-texte-faible);
+  color: var(--sur-sombre-faible);
 }
 .panel-dark ul {
-  color: var(--nuit-texte);
+  color: var(--sur-sombre);
 }
 .panel-dark li::before {
   background: #d8c4ac;
@@ -1415,10 +1439,10 @@ section[id] {
     0 34px 50px -36px rgba(41, 28, 14, 0.95);
 }
 .tib .label {
-  color: var(--nuit-texte-faible);
+  color: var(--sur-sombre-faible);
 }
 .tib .label::before {
-  background: var(--nuit-texte-faible);
+  background: var(--sur-sombre-faible);
 }
 .tib h2 {
   color: var(--carte-haut);
@@ -1428,7 +1452,7 @@ section[id] {
   line-height: 1.1;
 }
 .tib p {
-  color: var(--nuit-texte);
+  color: var(--sur-sombre);
   font-size: 1rem;
   line-height: 1.6;
   max-width: 56ch;
@@ -1440,7 +1464,7 @@ section[id] {
   flex-direction: column;
   gap: 10px;
   font-size: 0.95rem;
-  color: var(--nuit-texte);
+  color: var(--sur-sombre);
 }
 .tib li {
   display: flex;
@@ -1462,7 +1486,10 @@ section[id] {
   color: var(--ink);
   box-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.6);
 }
-.tib .btn-ghost {
+/* Bouton contourné sur bandeau SOMBRE seulement : la variante claire du bandeau
+   (.tib--clair) est crème, un texte crème y serait invisible (mesuré 1,00:1 sur
+   « Appeler le +590 691 24 48 57 »). */
+.tib:not(.tib--clair) .btn-ghost {
   background: transparent;
   color: var(--carte-haut);
   border: 1px solid rgba(251, 244, 233, 0.5);
@@ -1522,7 +1549,7 @@ section[id] {
 .foot {
   margin-top: clamp(36px, 3.4vw, 54px);
   background: linear-gradient(178deg, var(--nuit-haut), var(--nuit-bas) 60%, var(--nuit) 100%);
-  color: var(--sur-nuit);
+  color: var(--sur-sombre-lien);
   border-radius: 44px 44px 0 0;
   padding: clamp(52px, 7vw, 86px) 0 30px;
   box-shadow:
@@ -1561,7 +1588,7 @@ section[id] {
 }
 .foot-contact a {
   text-decoration: none;
-  color: var(--sur-nuit-clair);
+  color: var(--sur-sombre-appui);
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -1572,7 +1599,7 @@ section[id] {
   text-underline-offset: 4px;
 }
 .foot-contact .lieu {
-  color: var(--nuit-texte-doux);
+  color: var(--sur-sombre-doux);
   font-size: 0.9rem;
   padding-top: 6px;
 }
@@ -1585,7 +1612,7 @@ section[id] {
   gap: 18px;
   flex-wrap: wrap;
   font-size: 0.82rem;
-  color: var(--nuit-texte-doux);
+  color: var(--sur-sombre-doux);
 }
 .foot-bottom nav {
   display: flex;
@@ -1648,24 +1675,6 @@ section[id] {
   stroke-linecap: round;
   opacity: 0.42;
 }
-.filet {
-  display: block;
-  width: min(420px, 62%);
-  height: 16px;
-  margin: 0 auto;
-  stroke: rgba(41, 28, 14, 0.22);
-  fill: none;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-/* tout élément portant un trait dessiné doit être positionné */
-.porte-trait {
-  position: relative;
-  display: inline-block;
-}
-.filter-crayon {
-  filter: url(#crayon);
-}
 
 /* ==========================================================================
    Pages intérieures
@@ -1676,7 +1685,8 @@ section[id] {
   text-align: center;
 }
 .entete-page h1 {
-  font-size: clamp(1.9rem, 4.4vw, 3rem);
+  /* Même titre principal que le héros : --titre-1, une seule définition. */
+  font-size: var(--titre-1);
   line-height: 1.08;
   max-width: 24ch;
   margin: 14px auto 0;
@@ -2129,11 +2139,6 @@ section[id] {
   body {
     font-size: 16.5px;
   }
-  /* Sections resserrées : 26 px au lieu de 44 px. Le contenu ne change pas,
-     c'est l'espace entre les blocs qui diminue (mesure : 11 400 → ≈ 8 600 px). */
-  .sect {
-    padding-block: 26px;
-  }
   .head {
     gap: 10px;
   }
@@ -2399,9 +2404,6 @@ section[id] {
     font-size: clamp(1.6rem, 7vw, 2rem);
   }
   /* dernier resserrage : interlignes et marges des blocs longs */
-  .sect {
-    padding-block: 20px;
-  }
   .head {
     gap: 8px;
   }
@@ -2653,7 +2655,12 @@ section[id] {
 .asst-fermer:hover {
   background: var(--surface);
 }
-.asst-fermer:focus-visible {
+/* Anneau de focus commun à tous les contrôles de la fenêtre d'assistant. */
+.asst-fermer:focus-visible,
+.asst-suggestion:focus-visible,
+.asst-envoyer:focus-visible,
+.asst-invitation-discuter:focus-visible,
+.asst-invitation-fermer:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
@@ -2710,10 +2717,6 @@ section[id] {
 }
 .asst-suggestion:hover {
   background: var(--surface);
-}
-.asst-suggestion:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
 }
 
 /* Trois points pendant l'attente. */
@@ -2838,10 +2841,6 @@ section[id] {
 .asst-envoyer:disabled {
   opacity: 0.45;
   cursor: not-allowed;
-}
-.asst-envoyer:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
 }
 .asst-note {
   margin: 8px 2px 0;
@@ -3044,12 +3043,6 @@ section[id] {
   background: var(--surface);
   color: var(--ink);
 }
-.asst-invitation-discuter:focus-visible,
-.asst-invitation-fermer:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
-}
-
 @media (max-width: 700px) {
   .asst-invitation {
     right: max(14px, env(safe-area-inset-right));
@@ -3070,15 +3063,6 @@ section[id] {
    signes sont des symptômes, pas des promesses : un trait discret, pas une
    coche verte. Le cas réel est un encart, pas une citation : on ne fait pas
    parler le client, donc pas de guillemets. */
-/* Rythme resserré sur les pages d'offre : deux sections voisines ne doivent pas
-   laisser une bande vide de plus de 120 px à 1440 px. */
-.sect--serre {
-  padding-block: clamp(26px, 3.2vw, 46px);
-}
-/* La fiche (prix + puces) porte déjà sa propre respiration : peu en haut. */
-.sect--fiche {
-  padding-block: 18px 44px;
-}
 .situation p {
   margin-top: 14px;
   max-width: var(--mesure);
@@ -3229,12 +3213,6 @@ ul.changements p {
   }
   .cas dl {
     gap: 13px;
-  }
-  .sect--serre {
-    padding-block: 13px;
-  }
-  .sect--fiche {
-    padding-block: 6px 14px;
   }
   .nuance {
     margin-top: 16px;
