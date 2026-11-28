@@ -252,8 +252,13 @@ export function ContactForm() {
         </div>
       )}
 
-      <div className="champ">
-        <label htmlFor="nom">
+      <div className="form-bloc">
+        <p className="form-etape">
+          <span className="form-num">01</span> Vous
+        </p>
+        <div className="form-duo">
+          <div className="champ">
+            <label htmlFor="nom">
           Votre nom <span className="obligatoire">obligatoire</span>
         </label>
         <input
@@ -303,8 +308,9 @@ export function ContactForm() {
         )}
       </div>
 
-      <div className="champ">
-        <label htmlFor="entreprise">Votre activité (facultatif)</label>
+        </div>
+        <div className="champ">
+          <label htmlFor="entreprise">Votre activité (facultatif)</label>
         <input
           id="entreprise"
           name="entreprise"
@@ -325,8 +331,14 @@ export function ContactForm() {
         )}
       </div>
 
-      <div className="champ">
-        <label htmlFor="message">
+      </div>
+
+      <div className="form-bloc">
+        <p className="form-etape">
+          <span className="form-num">02</span> Votre projet
+        </p>
+        <div className="champ">
+          <label htmlFor="message">
           Votre projet <span className="obligatoire">obligatoire</span>
         </label>
         <textarea
@@ -347,6 +359,8 @@ export function ContactForm() {
         )}
       </div>
 
+      </div>
+
       {/* Champ piège : hors écran, hors Tab, masqué aux lecteurs d'écran.
           Un humain ne le voit ni ne le remplit ; un robot le remplit. */}
       <div className="piege" aria-hidden="true">
@@ -361,7 +375,8 @@ export function ContactForm() {
         />
       </div>
 
-      <div className={`consentement ${champErreur("consentement") ? "erreur-champ" : ""}`.trim()}>
+      <div className="form-fin">
+        <div className={`consentement ${champErreur("consentement") ? "erreur-champ" : ""}`.trim()}>
         <input
           id="consentement"
           name="consentement"
@@ -402,6 +417,10 @@ export function ContactForm() {
         {etat === "envoi" ? "Envoi…" : "Envoyer le message"}
       </button>
 
+        <p className="form-note">
+          Vous recevez une copie de votre message par email.
+        </p>
+
       <p className="aide">
         Pas envie d’un formulaire ? Écrivez-moi à{" "}
         <a href={`mailto:${site.email}`}>{site.email}</a> ou sur{" "}
@@ -409,7 +428,8 @@ export function ContactForm() {
           WhatsApp
         </a>
         .
-      </p>
+        </p>
+      </div>
     </form>
   );
 }

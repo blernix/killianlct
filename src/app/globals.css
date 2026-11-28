@@ -1809,7 +1809,7 @@ section[id] {
     box-shadow 0.2s;
 }
 .champ textarea {
-  min-height: 150px;
+  min-height: 180px;
   resize: vertical;
 }
 .champ input:focus,
@@ -3464,4 +3464,58 @@ ul.changements p {
 }
 @media (max-width: 900px) {
   .situations { grid-template-columns: 1fr; gap: 14px; }
+}
+
+/* Formulaire de contact : deux blocs numérotés, une rangée à deux colonnes.
+   La peau seulement — les champs, la validation et l'envoi sont inchangés. */
+.form-bloc {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px solid var(--relief);
+}
+.form-etape {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--brown);
+  font-weight: 600;
+}
+.form-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--brown);
+  font-weight: 400;
+}
+.form-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.form-fin {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 1px solid var(--relief);
+}
+.form-note {
+  margin: -2px 0 0;
+  font-size: 0.82rem;
+  color: var(--brown-mid);
+  text-align: center;
+}
+@media (max-width: 720px) {
+  .form-duo {
+    grid-template-columns: 1fr;
+  }
 }
