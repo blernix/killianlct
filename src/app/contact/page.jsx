@@ -78,21 +78,6 @@ export default function Page() {
               {site.lieu}. Je travaille à distance partout en France, et je
               réponds moi-même, du lundi au vendredi.
             </p>
-
-            <div className="exemples">
-              <strong>Avant d’écrire</strong>
-              Prix de départ et ce qui est compris : tout est sur les pages
-              d’offres. Cela évite un aller-retour.
-              <a href="/services/site-vitrine" style={{ display: "block", minHeight: "32px" }}>
-                Site vitrine — dès 500 €
-              </a>
-              <a href="/services/boutique-en-ligne" style={{ display: "block", minHeight: "32px" }}>
-                Boutique en ligne — dès 800 €
-              </a>
-              <a href="/services/site-de-reservation" style={{ display: "block", minHeight: "32px" }}>
-                Réservation — sur devis
-              </a>
-            </div>
           </Revele>
         </div>
       </Section>
