@@ -339,8 +339,8 @@ export function ContactForm() {
         </p>
         <div className="champ">
           <label htmlFor="message">
-          Votre projet <span className="obligatoire">obligatoire</span>
-        </label>
+            Votre message <span className="obligatoire">obligatoire</span>
+          </label>
         <textarea
           id="message"
           name="message"
