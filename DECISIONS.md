@@ -103,7 +103,7 @@ En tête de `globals.css`, chacune avec son intention :
   - rayon 26 px des vignettes du rail — « une carte de 330 px appelle un rayon plus serré ».
 - **Contrôle par comparaison des styles calculés** (pas à l'œil) : relevé de 24 propriétés sur
   **tous** les éléments des 7 pages, aux largeurs 1440 et 390, avant et après
-  (`shots-verif/styles-avant.json` / `styles-apres.json`). Le diff ne contient que :
+  (`shots-verif/styles-avant.json` / `styles-apres.json`, relevés locaux non versionnés : 1,1 Mo chacun). Le diff ne contient que :
   - `section.sect` `padding-top/padding-bottom` 124 → 56 px (1440) et 20 → 56 px (390) ;
   - `h1` du héros et ses `span.serif` : `font-size` 34,88 → 48 px, `line-height`, `max-width`
     529 → 994 px ;
