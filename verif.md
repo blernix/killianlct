@@ -680,3 +680,136 @@ fait d'écrire dans la fenêtre.
 - Captures : `shots-verif/asst-desktop-ferme.png`, `-ouvert.png`, `-attente.png`,
   `-recap.png`, `-boutons.png`, `-erreur.png`, `asst-mobile-ferme.png`,
   `-ouvert.png`, `-formulaire.png` (dossier non versionné).
+
+---
+
+# Assistant humain et proactif (28/11, deuxième passe)
+
+## 33. Avatar
+
+L'emplacement est prêt pour la photo, sans l'attendre : les initiales **KL**
+(en serif italique) sont toujours rendues dessous, et la photo vient par-dessus.
+Déposer `public/avatar-killian.jpg` suffit — aucun autre changement, et si le
+fichier manque ou casse, `onError` retire l'image et les initiales restent.
+
+Mesuré sur le site en ligne :
+
+```
+avatars dans la fenêtre : 40px:KL | 28px:KL      (en-tête, puis bulle d'invitation)
+entête                  : KL | Assistant | Réponses automatiques — Killian relit tout
+point « en ligne »      : 10 px, rgb(29, 168, 81), bordure 2px rgb(246, 239, 228)
+```
+
+À 390 px : `avatars : 40,28,28,28,28,28,28` — même tailles, aucun débordement
+(`scrollWidth 390 / innerWidth 390`). L'ensemble est `aria-hidden` et l'image
+porte `alt=""` : le nom est déjà dans le titre, l'avatar est décoratif.
+
+## 34. Temps de réflexion — mesuré sur trois messages consécutifs
+
+Chronomètre posé dans la page (`MutationObserver` sur le fil), réponses réelles
+de `POST /api/chat` :
+
+| Message | Attente mesurée | Plancher exigé |
+|---|---|---|
+| 1 (premier, lecture simulée) | **2 731 ms** | 1 800 ms |
+| 2 | **1 962 ms** | 1 200 ms |
+| 3 | **1 940 ms** | 1 200 ms |
+
+Formule posée dans `attendreReflexion()` :
+`max(plancher, réponse réelle + 300 ms) + 0 à 700 ms aléatoires`, plancher 1 800
+pour le premier message, 1 200 ensuite. Les trois mesures dépassent leur
+plancher ; jamais en dessous de 1,2 s.
+
+Retour du focus : un seul événement `focus` sur `#asst-message`, relevé
+`focus@154517 disabled=false` pour un envoi à `t0=151077` — soit **40 ms après
+la réponse**, et rien d'autre ensuite. Sur mobile, aucun focus n'est posé.
+
+`prefers-reduced-motion: reduce` émulé : les trois points passent en
+`animation: none` (opacité 0,7, donc visibles et fixes) et l'invitation en
+`animation: none`.
+
+## 35. Invitation proactive — trois cas mesurés
+
+| Page | Condition | Résultat |
+|---|---|---|
+| `/realisations` | 70 s **et** 40 % de défilement | apparue à **70,1 s** (55 % défilé) |
+| accueil `/` | 100 s, sans défiler | apparue à **100,1 s** |
+| `/contact` | 82 s puis défilement | **jamais** — et aucun drapeau posé |
+
+Texte affiché : « Une question ? Je peux vous aider à y voir plus clair. »
+Actions : `Discuter` et `Masquer l'invitation` (croix). Avatar 32 px dans la
+bulle. Position : au-dessus du bouton de l'assistant, largeur maximale 260 px.
+
+Preuve d'unicité et de silence :
+
+```
+flag 30 jours en place avant rechargement : true
+après rechargement et 78 s (60 % défilé)  : invitation présente = false
+valeur du flag                            : 1795832642661
+bouton assistant toujours là              : true
+```
+
+Deux clés : `assistant-invitation-vue` (`localStorage`, horodatage, 30 jours) et
+`assistant-invitation-vue-session` (`sessionStorage`, l'onglet). La session est
+marquée dès l'affichage (pas de seconde invitation au rechargement), et le
+`localStorage` à la fermeture **ou** au clic sur « Discuter » — dans les deux cas
+l'invitation a fait son travail.
+
+La bulle utilise le même effacement que les boutons (`masque` de
+`useFlottantEtat`) : elle disparaît devant tout `data-masque-flottant`, donc
+jamais par-dessus la saisie d'un formulaire. Sur `/contact`, il n'y a de toute
+façon pas d'invitation.
+
+## 36. Suggestions et accueil
+
+```
+accueil     : Bonjour, je suis l'assistant de Killian. Qu'est-ce que vous faites,
+              et qu'est-ce qui vous amène ?
+suggestions : Je ne sais pas encore ce qu'il me faut | Mon site est dépassé |
+              Je veux être trouvé sur Google
+```
+
+Aucune énumération d'offres, aucun prix, aucun délai. Le catalogue a disparu du
+prompt côté serveur ; l'interface ne le réintroduit pas.
+
+## 37. Umami
+
+`assistant-invitation-affichee` (à l'apparition) et `assistant-invitation-clic`
+(au clic sur « Discuter ») s'ajoutent aux trois précédents. Les cinq noms sont
+dans le bundle : `assistant-ouvert`, `assistant-message`, `assistant-recap`,
+`assistant-invitation-affichee`, `assistant-invitation-clic`.
+
+## 38. Deux récapitulatifs réels sont partis
+
+Les essais ont envoyé de vraies demandes à Killian (email Brevo + Telegram),
+volontairement avec des adresses de test :
+
+| Adresse | Nom | Moment |
+|---|---|---|
+| `test@example.com` | Test Assistant | passe précédente (vérification du récap) |
+| `camille.test@example.com` | Camille Test | cette passe (capture « en train d'écrire » + ligne « C'est transmis à Killian. ») |
+
+À ignorer côté commercial : ce sont les tests demandés. Aucune adresse réelle.
+
+## 39. Écarts et points à savoir
+
+- **La photo n'existe pas encore** : `public/avatar-killian.jpg` est absent, donc
+  les initiales s'affichent. Le fichier déposé, la photo prend sa place sans
+  redéploiement de code.
+- **Le drapeau 30 jours est aussi posé au clic sur « Discuter »**, pas seulement
+  à la fermeture : le ticket ne précisait que la fermeture, mais une invitation
+  qui revient après avoir été utilisée harcèle. Une ligne à changer si tu
+  préfères la relancer.
+- **`/blog` et les pages légales ne déclenchent aucune invitation** : le ticket
+  listait l'accueil, `/realisations`, les offres et `/a-propos`. Ailleurs, on ne
+  sollicite pas.
+- **Les erreurs ne sont pas retardées** : le temps de réflexion ne s'applique
+  qu'aux réponses utiles. Un « trop de messages » ou une panne s'affiche tout de
+  suite — faire patienter 1,2 s pour annoncer un échec serait faux.
+- **Captures de pages avec `.reveal`** : dans le navigateur automatisé, les
+  animations de révélation ne se déclenchent pas au défilement programmatique ;
+  les captures d'invitation ont été prises après avoir forcé `opacity/transform`
+  (écart de capture, pas de la page).
+- Captures : `shots-verif/asst-invitation.png`, `asst-invitation-accueil.png`,
+  `asst-attente-reduced.png`, `asst-desktop-avatars.png`, `asst-desktop-fil-recap.png`,
+  `asst-mobile-fil.png` (dossier non versionné).

@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
  */
 const SEUIL_PX = 400;
 
-export function useFlottantVisible() {
+export function useFlottantEtat() {
   const [defile, setDefile] = useState(false);
   const [masque, setMasque] = useState(false);
 
@@ -72,6 +72,12 @@ export function useFlottantVisible() {
     };
   }, []);
 
+  return { defile, masque };
+}
+
+/* Le cas courant : le contrôle est-il visible ? (après le seuil, et non masqué) */
+export function useFlottantVisible() {
+  const { defile, masque } = useFlottantEtat();
   return defile && !masque;
 }
 

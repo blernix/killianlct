@@ -2862,3 +2862,158 @@ section[id] {
     opacity: 0.7;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Avatar et invitation de l'assistant
+   -------------------------------------------------------------------------- */
+.asst-avatar {
+  position: relative;
+  flex: none;
+  width: var(--avatar-taille, 40px);
+  height: var(--avatar-taille, 40px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--brown);
+  color: var(--cream-hi);
+  overflow: visible;
+}
+.asst-avatar-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: var(--brown);
+}
+.asst-avatar-initiales {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: calc(var(--avatar-taille, 40px) * 0.36);
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+/* Point « en ligne » : vert WhatsApp, cerné de crème pour se détacher du moka. */
+.asst-en-ligne {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--wa-vert);
+  border: 2px solid var(--card);
+}
+
+.asst-entete-texte {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Une ligne du fil : avatar à gauche pour l'assistant, rien pour le visiteur. */
+.asst-ligne {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.asst-ligne--visiteur {
+  justify-content: flex-end;
+}
+.asst-ligne--assistant .asst-bulle {
+  margin-bottom: 2px;
+}
+.asst-ligne .asst-attente {
+  align-self: flex-end;
+}
+
+/* Invitation : ancrée au-dessus du bouton, une seule fois par session. */
+.asst-invitation {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(154px + env(safe-area-inset-bottom));
+  z-index: 47;
+  width: min(260px, calc(100vw - 36px));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 10px;
+  padding: 12px 12px 10px;
+  border-radius: 18px;
+  border: 1px solid var(--line-soft);
+  background: var(--card);
+  box-shadow: 0 14px 34px rgba(41, 28, 14, 0.2);
+  animation: asst-invitation-entree 0.3s var(--ease);
+}
+@keyframes asst-invitation-entree {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.asst-invitation p {
+  flex: 1 1 0;
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.asst-invitation-actions {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.asst-invitation-discuter {
+  min-height: 34px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brown);
+  color: var(--cream-hi);
+  font: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+.asst-invitation-discuter:hover {
+  background: var(--brown-deep);
+}
+.asst-invitation-fermer {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--taupe);
+  cursor: pointer;
+}
+.asst-invitation-fermer:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+.asst-invitation-discuter:focus-visible,
+.asst-invitation-fermer:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .asst-invitation {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: calc(144px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asst-invitation {
+    animation: none;
+  }
+}
