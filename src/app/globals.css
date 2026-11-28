@@ -653,31 +653,6 @@ section[id] {
   padding-top: clamp(30px, 4vw, 56px);
   padding-bottom: clamp(20px, 2.6vw, 44px);
   text-align: left;
-  overflow: hidden;
-}
-/* Ruban vert, posé à droite du héros, à cheval sur le bord. */
-.hero-ruban {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  height: 104%;
-  width: auto;
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
-}
-.hero-in {
-  position: relative;
-  z-index: 1;
-}
-@media (max-width: 900px) {
-  .hero-ruban {
-    height: auto;
-    width: min(34vw, 150px);
-    right: -26%;
-    opacity: 0.3;
-  }
 }
 .hero-in {
   max-width: var(--maxw);
@@ -3561,5 +3536,29 @@ ul.changements p {
   mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
 }
 
-
-
+/* Le geste du crayon, joué une fois à l'arrivée : le soulignement se trace,
+   puis le cercle entoure « commandes ». Un seul point focal, un seul geste. */
+.wordmark path,
+.cercle ellipse {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trace-crayon 1.05s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.wordmark path {
+  animation-delay: 0.55s;
+}
+.cercle ellipse {
+  animation-delay: 1.15s;
+}
+@keyframes trace-crayon {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wordmark path,
+  .cercle ellipse {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

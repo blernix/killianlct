@@ -41,7 +41,7 @@ export default function Accueil() {
               preserveAspectRatio="none"
               aria-hidden="true"
             >
-              <path d="M6 12C90 4 210 3 300 8s210 7 294 1" />
+              <path d="M6 12C90 4 210 3 300 8s210 7 294 1" pathLength="1" />
             </svg>
           </Revele>
 
@@ -56,7 +56,7 @@ export default function Accueil() {
                 preserveAspectRatio="none"
                 aria-hidden="true"
               >
-                <ellipse cx="150" cy="50" rx="145" ry="43" />
+                <ellipse cx="150" cy="50" rx="145" ry="43" pathLength="1" />
               </svg>
             </span>
           </Revele>
@@ -95,16 +95,6 @@ export default function Accueil() {
           </Revele>
         </div>
 
-        <img
-          className="hero-ruban"
-          src="/deco/hero-ruban.webp"
-          alt=""
-          aria-hidden="true"
-          width="556"
-          height="1280"
-          fetchPriority="high"
-          decoding="async"
-        />
       </section>
 
       {/* ---------------------------------------------------------- situations */}
