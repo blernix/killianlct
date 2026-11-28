@@ -2,7 +2,7 @@ import { Revele } from "./Revele";
 import { FlecheExterne } from "./Bouton";
 
 // Capture d'un site client, en duotone chaud ; la couleur revient au survol
-// (règle CSS .work:hover / .avant-plan:hover).
+// (règles CSS .work:hover / .work-img img).
 export function CaptureRealisation({ realisation, numero = true }) {
   return (
     <div className="work-img">

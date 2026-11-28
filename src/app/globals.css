@@ -639,11 +639,15 @@ section[id] {
 /* ==========================================================================
    Héros
    ========================================================================== */
+/* Héros : une colonne, texte à gauche. Pas d'aperçu de site, pas d'objet
+   décoratif : le label, le nom, le titre, les deux boutons et le lien WhatsApp
+   portent le premier écran ; les preuves suivent sur la même colonne.
+   `overflow: hidden` a disparu avec la capture inclinée qu'il servait à
+   contenir : il rognait le bas des animations d'apparition. */
 .hero {
   padding-top: clamp(30px, 4vw, 56px);
   padding-bottom: clamp(20px, 2.6vw, 44px);
-  text-align: center;
-  overflow: hidden;
+  text-align: left;
 }
 .hero-in {
   max-width: var(--maxw);
@@ -651,7 +655,7 @@ section[id] {
   padding-inline: var(--pad);
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 }
 .wordmark {
   font-family: var(--font-serif);
@@ -673,7 +677,9 @@ section[id] {
   margin-top: clamp(14px, 1.8vw, 22px);
   font-size: var(--titre-1);
   line-height: 1.08;
-  max-width: 30ch;
+  /* 24ch : le titre reste une colonne de lecture, même à 48 px. Il tenait 30ch
+     quand la capture occupait la droite du héros. */
+  max-width: 24ch;
 }
 .hero h1 .serif {
   position: relative;
@@ -682,26 +688,20 @@ section[id] {
 }
 .hero .lead {
   margin-top: 14px;
-  max-width: 54ch;
+  max-width: var(--mesure);
   font-size: clamp(1rem, 1.1vw, 1.08rem);
-}
-.hero .label {
-  padding-left: 0;
-}
-.hero .label::before {
-  display: none;
 }
 .hero-cta {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   margin-top: 24px;
 }
 .proofs {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: 0 18px;
   margin-top: 20px;
@@ -726,39 +726,6 @@ section[id] {
 }
 
 /* une seule capture en avant, cadrée à plat (pas d'éventail, pas de 3D) */
-.avant-plan {
-  margin: clamp(28px, 3.4vw, 44px) auto 0;
-  width: min(760px, 100%);
-  padding: 12px 12px 0;
-  border-radius: 10px;
-  background: linear-gradient(170deg, var(--carte-haut), var(--relief-clair));
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 0 0 1px rgba(41, 28, 14, 0.1),
-    10px 30px 40px -22px rgba(41, 28, 14, 0.68),
-    3px 8px 12px -8px rgba(41, 28, 14, 0.34);
-  transform: rotate(-1.1deg);
-}
-.avant-plan img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: top center;
-  border-radius: 4px;
-  background: var(--sand);
-  filter: sepia(0.34) saturate(0.62) contrast(0.98) brightness(1.04);
-  transition: filter 0.6s var(--ease);
-}
-.avant-plan:hover img {
-  filter: none;
-}
-.avant-plan figcaption {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 0.8rem;
-  color: var(--brown);
-  padding: 10px 2px 13px;
-  text-align: center;
-}
 
 /* ==========================================================================
    Réalisations
@@ -2324,12 +2291,6 @@ section[id] {
 }
 /* Compactage mobile : même contenu, moins d'air entre les blocs. */
 @media (max-width: 700px) {
-  .avant-plan {
-    margin-top: 18px;
-  }
-  .avant-plan figcaption {
-    padding: 8px 2px 10px;
-  }
   .offers {
     gap: 12px;
   }
@@ -2429,9 +2390,6 @@ section[id] {
     padding-top: 16px;
     padding-bottom: 14px;
   }
-  .avant-plan figcaption {
-    font-size: 0.74rem;
-  }
 }
 
 @media (max-width: 380px) {
@@ -2529,7 +2487,7 @@ section[id] {
   margin-top: 14px;
   font-size: 0.92rem;
   color: var(--brown);
-  text-align: center;
+  text-align: left;
 }
 .hero-wa a {
   color: var(--ink);

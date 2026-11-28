@@ -94,19 +94,6 @@ export default function Accueil() {
             <li>Devis clair avant de commencer</li>
             <li>À partir de 500 €</li>
           </Revele>
-
-          <Revele as="figure" delai={360} className="avant-plan">
-            <img
-              src="/shots/terrasigne.webp"
-              alt="Capture du site Terrasigne : la prise de rendez-vous en ligne, avec le choix de la prestation et du créneau"
-              width="1280"
-              height="800"
-              fetchPriority="high"
-            />
-            <figcaption>
-              Terrasigne — prise de rendez-vous en ligne, agenda et paiements.
-            </figcaption>
-          </Revele>
         </div>
       </section>
 

@@ -1168,3 +1168,53 @@ avec 40 px ; il faudrait 28 px (vitrine, boutique) et 13 px (réservation). Dét
 `--brun-haut` `#7e5446` → **`#744c3e`** (fond seulement, deux usages : `.tib`, `.panel-dark`) ;
 `#dfccb7` → `var(--sur-sombre-faible)`. `.tib .label`, qui partageait le défaut, passe aussi à 4,66.
 Contrôle : aucune paire texte/fond sous son seuil sur les 7 pages, aux deux largeurs.
+
+---
+
+# Héros de l'accueil sans aperçu de site (29/11)
+
+## 63. Retrait
+
+Le bloc `<Revele as="figure" className="avant-plan">` (capture `/shots/terrasigne.webp` + légende) est
+retiré de `src/app/page.js`. Le fichier de capture reste : il est utilisé par la carte de réalisation du
+rail et par un article de blog (`grep terrasigne.webp` → `CarteRealisation` via `realisations.js`,
+`blog/site-vitrine-2026…`). `.avant-plan`, `.avant-plan img`, `.avant-plan:hover img`,
+`.avant-plan figcaption` et les trois fragments de requête média sont supprimés ; il ne reste
+**aucune occurrence de `avant-plan` dans `src/`**. Le commentaire de `CarteRealisation.jsx` renvoyait à
+`.avant-plan:hover` : il renvoie maintenant à `.work:hover / .work-img img` (le survol du rail, intact).
+
+`overflow: hidden` sur `.hero` servait à contenir la capture inclinée à -1,1° : supprimé avec elle — il
+rograit le bas des animations d'apparition. Contrôle : `scrollWidth` inchangé, 390 = 390 sur les 7 pages.
+
+## 64. Recompositions
+
+- Une colonne, texte **à gauche** : `.hero` en `text-align: left`, `.hero-in` en `align-items:
+  flex-start`, `.hero-cta` et `.proofs` en `justify-content: flex-start`, `.hero-wa` à gauche.
+- Mesures de lecture : titre `max-width: 24ch` (795 px à 48 px, deux lignes), chapô sur `--mesure`
+  (52ch), soit la même largeur que le reste du site.
+- Le label retrouve son trait vertical (`.hero .label::before` n'est plus masqué) : il est de nouveau
+  aligné comme les labels de section.
+- Aucun objet décoratif ajouté.
+
+## 65. Hauteurs mesurées
+
+| | Avant | Après | Écart |
+|---|---|---|---|
+| Héros 1440 | 1 081 px | **568 px** | **-513** |
+| Héros 390 | 879 px | **609 px** | **-270** |
+| Page 1440 | 7 521 | **7 007** | -514 |
+| Page 390 | 8 383 | **8 114** | -269 |
+
+Les 513 px perdus à 1440 sont **exactement la figure retirée** (469 px + 44 px de marge) : ce n'est pas
+du vide, la section suivante remonte d'autant (elle commence à 643 px au lieu de 1 156 px). Aucun trou,
+donc rien à remonter. Premier écran à 1440×900 : label, nom, titre (2 lignes), les deux boutons et le lien
+WhatsApp — le bouton principal finit à **529 px**, les preuves à 629 px. À 390 px : boutons à 571 px,
+preuves à 694 px, liste complète, aucune marge morte (14 px de padding sous la dernière ligne).
+
+Captures : `shots-verif/hero-sans-apercu-1440.png` et `-390.png`.
+
+## 66. Vérifications
+
+7 pages en 200 · `scrollWidth = innerWidth` à 390 sur les 7 pages · `eslint` 0 · build vert (136
+fichiers, 2 237 ko, aucun secret) · **35 blocs JSON-LD, 1 `Person`** · plus de préchargement de
+`terrasigne.webp` dans le `<head>` (il venait du `fetchPriority` de l'image retirée).
