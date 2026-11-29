@@ -202,7 +202,7 @@ export function PageService({ offreId }) {
               </Revele>
 
               <Revele delai={60} id="pour-qui">
-                <h2>C’est pour vous, <span className="serif">ou pas.</span></h2>
+                <h2>Pour qui c’est fait.</h2>
                 <ul className="puces">
                   {offre.pourQui.map((point) => (
                     <li key={point}>{point}</li>

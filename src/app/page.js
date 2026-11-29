@@ -45,14 +45,24 @@ export default function Accueil() {
               >
                 <ellipse cx="150" cy="50" rx="145" ry="43" pathLength="1" />
               </svg>
-            </span>{" "}
-            : être trouvé, réserver et commander.
+            </span>
+            {","}
+            <br />
+            à votre image.
           </Revele>
 
           <Revele as="p" delai={180} className="lead">
-            Sites pour artisans, commerçants et indépendants. Je vous dis ce
-            qu’il vous faut, et ce dont vous n’avez pas besoin. Vous parlez à la
-            même personne du premier message à la mise en ligne.
+            Je crée des sites internet pour les artisans, les commerçants et les
+            indépendants. Un site qui vous ressemble, que l’on trouve, et qui
+            répond aux questions de vos clients avant même qu’ils vous appellent.
+          </Revele>
+
+          {/* La phrase qui rassure celui qui n’y connaît rien : c’est le
+              premier frein de quelqu’un qui n’a jamais fait de site. */}
+          <Revele as="p" delai={210} className="hero-nuance">
+            Vous n’y connaissez rien en informatique ? C’est normal, c’est mon
+            métier. Je vous explique chaque étape simplement, et c’est vous qui
+            décidez.
           </Revele>
 
           <Revele delai={240} className="hero-cta">

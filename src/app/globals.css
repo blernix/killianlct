@@ -3816,3 +3816,13 @@ main > .sect:first-of-type .filet-section {
 body {
   overflow-x: clip;
 }
+
+/* La phrase qui lève le frein « je n'y connais rien » : même colonne que le
+   chapô, un cran plus discret, jamais en italique. */
+.hero-nuance {
+  max-width: 52ch;
+  margin-top: 14px;
+  font-size: var(--petit);
+  line-height: 1.6;
+  color: var(--muted);
+}

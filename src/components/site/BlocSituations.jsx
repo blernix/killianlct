@@ -42,7 +42,7 @@ export function BlocSituations() {
           Trois situations. <span className="serif">Laquelle est la vôtre ?</span>
         </>
       }
-      chapo="Dites-moi où vous en êtes. Je vous réponds ce qui vous sert, ce que ça coûte, et ce qui ne vous servira à rien."
+      chapo="Dites-moi où vous en êtes. Je vous réponds ce qui vous aiderait, ce que ça coûte, et ce qui ne servirait à rien."
     >
       <div className="situations">
         {situations.map((s, i) => (
