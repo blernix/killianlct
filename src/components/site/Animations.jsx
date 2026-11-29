@@ -38,7 +38,39 @@ export function Animations() {
       observateur.observe(element);
     });
 
-    return () => observateur.disconnect();
+    // Filet de sécurité. L'observateur ne déclenche pas toujours quand on saute
+    // directement à une section (lien avec #ancre, retour arrière du navigateur,
+    // remontée brutale à la molette) : l'élément est déjà à l'écran, mais reste
+    // invisible pour toujours. Tout ce qui est à l'écran ou au-dessus est donc
+    // révélé par un simple contrôle de position, au défilement et après 1,2 s.
+    let prevu = false;
+    const revelerVisibles = () => {
+      prevu = false;
+      elements.forEach((element) => {
+        if (element.classList.contains("in")) return;
+        const cadre = element.getBoundingClientRect();
+        if (cadre.top < window.innerHeight && cadre.bottom > 0) {
+          element.classList.add("in");
+          observateur.unobserve(element);
+        }
+      });
+    };
+    const auDefilement = () => {
+      if (prevu) return;
+      prevu = true;
+      requestAnimationFrame(revelerVisibles);
+    };
+
+    window.addEventListener("scroll", auDefilement, { passive: true });
+    window.addEventListener("resize", auDefilement, { passive: true });
+    const minuterie = window.setTimeout(revelerVisibles, 1200);
+
+    return () => {
+      observateur.disconnect();
+      window.removeEventListener("scroll", auDefilement);
+      window.removeEventListener("resize", auDefilement);
+      window.clearTimeout(minuterie);
+    };
   }, [chemin]);
 
   return null;
