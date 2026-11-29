@@ -65,14 +65,14 @@ export const offres = [
 ];
 
 export const abonnement = {
-  kicker: "L’abonnement",
+  kicker: "Hébergement",
   titre: "150 € par an, et vous n’avez plus à y penser.",
   points: [
     "Hébergement et nom de domaine",
     "Sécurité et sauvegardes",
     "Petites modifications : vous m’envoyez un message",
   ],
-  note: "La première année est incluse dans le prix du site.",
+  note: "La première année est incluse. Le code et le domaine restent à vous.",
 };
 
 /** Détail par offre, pour les pages /services/*. */

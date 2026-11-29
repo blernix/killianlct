@@ -23,7 +23,7 @@ export const faq = [
   {
     question: "Je pourrai modifier mon site moi-même ?",
     reponse:
-      "Vous pouvez, avec une interface simple et 2 h de formation. Mais la plupart de mes clients préfèrent m’envoyer un message : c’est inclus dans l’abonnement.",
+      "Vous pouvez, avec une interface simple et 2 h de formation. Mais la plupart de mes clients préfèrent m’envoyer un message : c’est compris dans l’hébergement.",
   },
   {
     question: "Vous êtes où ?",
@@ -43,6 +43,6 @@ export const faq = [
   {
     question: "Et si je veux arrêter ?",
     reponse:
-      "L’abonnement s’arrête, le site reste à vous. On transfère le domaine et le code où vous voulez, sans frais de sortie.",
+      "L’hébergement s’arrête, le site reste à vous. On transfère le domaine et le code où vous voulez, sans frais de sortie.",
   },
 ];

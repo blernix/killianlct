@@ -6,23 +6,19 @@ soit c'est un fait à confirmer (je ne l'invente pas).
 
 ## 1. Faits à confirmer (à ne pas publier sans vérification)
 
-- **Parcours sur /a-propos** : la page raconte « études de psychologie, puis Covid,
-  réorientation vers l'informatique, puis développement web, puis Ti-Boutik ».
-  C'est écrit, ce n'est pas vérifié par Killian. À confirmer mot pour mot.
-- **Photo** : aucun emplacement réservé. L'avatar généré sert de portrait sur
-  /a-propos (légende « Avatar généré d'après mes photos »).
-- **Abonnement 150 €/an** : s'applique-t-il aux clients déjà en ligne (Cindy,
-  Mimosa, Univers Clean…) ou seulement aux nouveaux ? La page ne le dit pas.
+- **Parcours sur /a-propos** : confirmé par Killian le 29/11 — études de psychologie,
+  Covid, réorientation, développement web, Ti-Boutik. C'est vrai, on le garde.
+- **Photo** : l'avatar généré reste en place, aucun photo réelle prévue.
 - **Livraison du formulaire** : plus aucune trace d'EmailJS dans le code (remplacé
   par `/api/contact` via Brevo), mais aucun envoi réel n'a été confirmé de bout
   en bout par Killian.
 
 ## 2. Décisions en attente
 
-- **Positionnement Ti-Boutik** face à la grille des offres : « si le budget ne
-  suit pas » ? Killian n'a pas tranché.
 - **Taille des titres de section** : 43 px en Gloock. Proposé de descendre à 37.
 - **Mogra** : écartée au profit de Gloock + Bricolage Grotesque.
+- ~~Positionnement Ti-Boutik~~ : tranché — Ti-Boutik est présenté comme une
+  alternative moins chère sur la page boutique, pas comme un concurrent de l'offre.
 
 ## 3. Avant la mise en production sur killian-lecrut.com
 

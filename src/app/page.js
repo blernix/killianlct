@@ -108,7 +108,7 @@ export default function Accueil() {
         label="Offres"
         teinte
         titre={<>Combien coûte un site&nbsp;?</>}
-        chapo="Une vitrine, dès 500 €. Une boutique, dès 800 €. La réservation, sur devis. Vous recevez un devis écrit avant de commencer : ce qui est compris, ce qui ne l’est pas, le prix et la date. Comptez trois jours à deux semaines, selon ce que vous fournissez. Parler ne coûte rien."
+        chapo="Trois façons de travailler ensemble. Le prix est écrit avant de commencer, et il ne bouge plus. Si vous hésitez entre deux, dites-le-moi : je vous dis ce qui suffit pour votre métier."
       >
         <div className="offers">
           {offres.map((offre, index) => (

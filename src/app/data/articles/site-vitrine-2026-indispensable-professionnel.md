@@ -52,4 +52,4 @@ Le prix de départ est de **500 €**, et un devis le précise avant de commence
 
 Un site ne vous place pas premier sur Google à lui tout seul. Il ne remplace pas le bouche-à-oreille. Il ne prend pas vos rendez-vous si vous n'avez pas décidé de vos règles : quelles prestations, quelles durées, quel délai minimum, qui peut annuler.
 
-Et il ne se met pas à jour tout seul. C'est l'objet de l'abonnement : hébergement, nom de domaine, sécurité, sauvegardes et petites modifications sur message — 150 € par an, la première année comprise dans le prix du site.
+Et il ne se met pas à jour tout seul. C'est l'objet de l'hébergement : hébergement, nom de domaine, sécurité, sauvegardes et petites modifications sur message — 150 € par an, la première année comprise dans le prix du site.

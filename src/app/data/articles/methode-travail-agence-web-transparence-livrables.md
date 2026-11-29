@@ -34,13 +34,13 @@ readingTime: "4 min"
 
 - Les photos : soit vous les avez, soit on parle d'un photographe (ce n'est pas mon métier).
 - Les textes de fond déjà rédigés par un tiers : s'ils existent, je les intègre ; s'il faut les écrire de zéro, on en parle.
-- Les modifications sans fin après la mise en ligne : elles sont dans l'abonnement, dans la limite du raisonnable, ou font l'objet d'un devis si c'est un vrai chantier.
+- Les modifications sans fin après la mise en ligne : elles sont dans l'hébergement, dans la limite du raisonnable, ou font l'objet d'un devis si c'est un vrai chantier.
 
-## L'abonnement, et pourquoi ce n'est pas un piège
+## L'hébergement, et pourquoi ce n'est pas un piège
 
 150 € par an : hébergement, nom de domaine, sécurité, sauvegardes, et les petites modifications sur simple message. La première année est incluse dans le prix du site.
 
-Si vous voulez arrêter, l'abonnement s'arrête et le site reste à vous. On transfère le domaine et le code où vous voulez, sans frais de sortie. C'est écrit ici pour que ce soit vérifiable plus tard.
+Si vous voulez arrêter, l'hébergement s'arrête et le site reste à vous. On transfère le domaine et le code où vous voulez, sans frais de sortie. C'est écrit ici pour que ce soit vérifiable plus tard.
 
 ## Ce que ça donne concrètement
 
