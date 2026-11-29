@@ -3828,24 +3828,37 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
-   ESSAI MOGRA — les titres passent dans cette police arrondie, y compris les
-   accents italiques. Posée sur <html> (classe .essai-mogra) pour pouvoir la
-   retirer d'un seul endroit si le rendu ne tient pas.
+   ESSAI TYPO — Gloock en titres, Bricolage Grotesque en lecture.
+   Posé sur <html> (.essai-gloock) pour pouvoir tout retirer d'un seul endroit.
    ------------------------------------------------------------------------- */
-.essai-mogra h1,
-.essai-mogra h2,
-.essai-mogra h3,
-.essai-mogra .hero h1,
-.essai-mogra h1 .serif,
-.essai-mogra h2 .serif,
-.essai-mogra h3 .serif,
-.essai-mogra .sect-num,
-.essai-mogra .cv-name {
-  font-family: var(--font-mogra), ui-rounded, sans-serif;
+.essai-gloock h1,
+.essai-gloock h2,
+.essai-gloock h3,
+.essai-gloock .hero h1,
+.essai-gloock h1 .serif,
+.essai-gloock h2 .serif,
+.essai-gloock h3 .serif {
+  font-family: var(--font-gloock), Georgia, serif;
   font-style: normal;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
 }
-/* Mogra chasse plus large que ses devancières : on resserre les gros titres
-   pour que la ligne ne se casse pas. */
-.essai-mogra h1 { letter-spacing: -0.02em; }
+
+/* Le texte courant passe en Bricolage ; les étiquettes, boutons, prix et la
+   navigation restent en DM Sans pour ne pas brouiller la lecture. */
+.essai-gloock p,
+.essai-gloock li,
+.essai-gloock dd,
+.essai-gloock blockquote {
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+}
+.essai-gloock .label,
+.essai-gloock .btn,
+.essai-gloock button,
+.essai-gloock nav a,
+.essai-gloock .prix,
+.essai-gloock .sect-num,
+.essai-gloock .cv-name,
+.essai-gloock dt {
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+}

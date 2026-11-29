@@ -1,4 +1,4 @@
-import { DM_Sans, Fraunces, Mogra } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans, Fraunces, Gloock } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Nav } from "@/components/site/Nav";
@@ -19,12 +19,18 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-// Mogra : essai d'une troisième police, uniquement pour les titres.
-// Un seul poids (400), très arrondie — on la teste avant de décider.
-const mogra = Mogra({
-  variable: "--font-mogra",
+// Gloock : titres. Serif à très fort contraste, un seul poids.
+const gloock = Gloock({
+  variable: "--font-gloock",
   subsets: ["latin"],
   weight: "400",
+  display: "swap",
+});
+
+// Bricolage Grotesque : lecture courante. Grotesque au trait irrégulier.
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
   display: "swap",
 });
 
@@ -88,7 +94,7 @@ export const viewport = {
 // src/content/donnees-structurees.js (repris en `provider` par les Service).
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" className={`${dmSans.variable} ${fraunces.variable} ${mogra.variable} essai-mogra`}>
+    <html lang="fr" className={`${dmSans.variable} ${fraunces.variable} ${gloock.variable} ${bricolage.variable} essai-gloock`}>
       <head>
         {/* Favicon d'onglet sombre : la variante crème, quand le navigateur est en
             thème sombre. Déclarée à la main, media inclus, pour être sûre d'être là. */}

@@ -1,17 +1,3 @@
-import {
-  Bricolage_Grotesque,
-  Cormorant_Garamond,
-  EB_Garamond,
-  Fraunces,
-  Gloock,
-  Instrument_Serif,
-  Libre_Baskerville,
-  Lora,
-  Playfair_Display,
-  Space_Mono,
-  Syne,
-  Unbounded,
-} from "next/font/google";
 
 // Page de comparaison, pas une page du site : elle ne doit jamais être indexée.
 export const metadata = {
@@ -19,55 +5,60 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-const garamond = EB_Garamond({ subsets: ["latin"], weight: ["400", "500"], display: "swap" });
-const baskerville = Libre_Baskerville({ subsets: ["latin"], weight: "400", display: "swap" });
-const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "600"], display: "swap" });
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["400", "500"], display: "swap" });
-const lora = Lora({ subsets: ["latin"], weight: ["400", "500"], display: "swap" });
-const fraunces = Fraunces({ subsets: ["latin"], weight: ["400"], style: ["italic", "normal"], display: "swap" });
+const SANS = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
 
-// Les décalées : à essayer en titre seulement, jamais en texte courant.
-const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", display: "swap" });
-const gloock = Gloock({ subsets: ["latin"], weight: "400", display: "swap" });
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], weight: ["400", "600"], display: "swap" });
-const syne = Syne({ subsets: ["latin"], weight: ["400", "600"], display: "swap" });
-const unbounded = Unbounded({ subsets: ["latin"], weight: ["300", "400"], display: "swap" });
-const spaceMono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], display: "swap" });
+const LIEN =
+  "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Libre+Baskerville&family=Cormorant+Garamond:wght@400;600&family=Playfair+Display:wght@400;500&family=Lora:wght@400;500&family=Fraunces:ital,wght@0,400;1,400&family=Instrument+Serif&family=Gloock&family=Bricolage+Grotesque:wght@400;600&family=Syne:wght@400;600&family=Unbounded:wght@300;400&family=Space+Mono:wght@400;700&display=swap";
+
+const POLICES = {
+  garamond: '"EB Garamond", Georgia, serif',
+  baskerville: '"Libre Baskerville", Georgia, serif',
+  cormorant: '"Cormorant Garamond", Georgia, serif',
+  playfair: '"Playfair Display", Georgia, serif',
+  lora: "Lora, Georgia, serif",
+  fraunces: '"Fraunces", Georgia, serif',
+  instrument: '"Instrument Serif", Georgia, serif',
+  gloock: "Gloock, Georgia, serif",
+  bricolage: '"Bricolage Grotesque", ' + SANS,
+  syne: "Syne, " + SANS,
+  unbounded: "Unbounded, " + SANS,
+  spaceMono: '"Space Mono", ui-monospace, monospace',
+};
 
 const classiques = [
   {
     nom: "EB Garamond",
-    police: garamond,
+    police: POLICES.garamond,
     quand: "Avocats, notaires, experts-comptables, tout ce qui vend de la confiance.",
     verdict: "Le classique des cabinets. Chaleureuse, très lisible, un peu ancienne — elle dit « on prend le temps ».",
   },
   {
     nom: "Libre Baskerville",
-    police: baskerville,
+    police: POLICES.baskerville,
     quand: "Quand on veut la sécurité : aucun client ne la trouvera bizarre.",
     verdict: "Plus large, plus assise. C'est celle qui a l'air la plus institutionnelle des six.",
   },
   {
     nom: "Cormorant Garamond",
-    police: cormorant,
+    police: POLICES.cormorant,
     quand: "Haut de gamme, peu de texte, gros titres.",
     verdict: "Très fine, très élégante, presque luxe. Superbe en grand, fragile en petit.",
   },
   {
     nom: "Playfair Display",
-    police: playfair,
+    police: POLICES.playfair,
     quand: "Quand on veut du style assumé plutôt que de la discrétion.",
     verdict: "Fort contraste plein / délié. Effet magazine, plus mode que cabinet.",
   },
   {
     nom: "Lora",
-    police: lora,
+    police: POLICES.lora,
     quand: "Un site qui doit rester chaleureux et actuel.",
     verdict: "Serif moderne, un peu arrondie, très confortable à lire. Moins « vieux papier ».",
   },
   {
     nom: "Fraunces (actuelle)",
-    police: fraunces,
+    police: POLICES.fraunces,
     quand: "Un site qui veut du grain fait main plutôt que de l'institution.",
     verdict: "Celle du site aujourd'hui. Un serif à fort caractère, avec une italique qui fait le travail d'accent.",
   },
@@ -76,7 +67,7 @@ const classiques = [
 const decalees = [
   {
     nom: "Instrument Serif",
-    police: instrument,
+    police: POLICES.instrument,
     titreSeul: true,
     quand: "Studios de design, marques qui osent. Très à la mode, et à juste titre.",
     verdict:
@@ -84,7 +75,7 @@ const decalees = [
   },
   {
     nom: "Gloock",
-    police: gloock,
+    police: POLICES.gloock,
     titreSeul: true,
     quand: "Une seule grande phrase d'accroche, et c'est tout.",
     verdict:
@@ -92,7 +83,7 @@ const decalees = [
   },
   {
     nom: "Bricolage Grotesque",
-    police: bricolage,
+    police: POLICES.bricolage,
     titreSeul: false,
     quand: "Une marque qui assume un côté brut, atelier, imprimé.",
     verdict:
@@ -100,7 +91,7 @@ const decalees = [
   },
   {
     nom: "Syne",
-    police: syne,
+    police: POLICES.syne,
     titreSeul: true,
     quand: "Galeries, studios, architecture.",
     verdict:
@@ -108,7 +99,7 @@ const decalees = [
   },
   {
     nom: "Unbounded",
-    police: unbounded,
+    police: POLICES.unbounded,
     titreSeul: true,
     quand: "Produit tech, objet, application.",
     verdict:
@@ -116,15 +107,13 @@ const decalees = [
   },
   {
     nom: "Space Mono",
-    police: spaceMono,
+    police: POLICES.spaceMono,
     titreSeul: false,
     quand: "Un accent, des étiquettes, des chiffres — pas un titre entier.",
     verdict:
       "Monospace avec des courbes inattendues. C'est la seule qui dit « informatique » sans être un cliché : à réserver aux petites étiquettes et aux prix.",
   },
 ];
-
-const SANS = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
 
 function Bloc({ essai }) {
   return (
@@ -137,9 +126,9 @@ function Bloc({ essai }) {
       </div>
 
       <p
-        className={essai.police.className}
         style={{
           margin: "14px 0 0",
+          fontFamily: essai.police,
           fontSize: "clamp(26px, 4.2vw, 50px)",
           lineHeight: 1.1,
           letterSpacing: "-0.02em",
@@ -150,10 +139,9 @@ function Bloc({ essai }) {
       </p>
 
       <p
-        className={essai.titreSeul ? undefined : essai.police.className}
         style={{
           margin: "12px 0 0",
-          fontFamily: essai.titreSeul ? SANS : undefined,
+          fontFamily: essai.titreSeul ? SANS : essai.police,
           fontSize: 17,
           lineHeight: 1.6,
           color: "#43301f",
@@ -180,6 +168,8 @@ function Bloc({ essai }) {
 
 export default function Polices() {
   return (
+    <>
+      <link rel="stylesheet" href={LIEN} />
     <div style={{ background: "#fbf5ea", minHeight: "100vh", padding: "40px 22px 80px", fontFamily: SANS }}>
       <div style={{ maxWidth: 980, margin: "0 auto" }}>
         <p style={{ margin: 0, fontSize: 13, letterSpacing: "0.16em", textTransform: "uppercase", color: "#8a7361" }}>
@@ -214,5 +204,6 @@ export default function Polices() {
         </p>
       </div>
     </div>
+    </>
   );
 }
