@@ -275,7 +275,19 @@ export default function Accueil() {
       </div>
 
       {/* ------------------------------------------------------------- contact */}
-      <Section id="contact" entete={false}>
+      <Section id="contact" entete={false} className="sect-feuille">
+        <img
+          className="deco-feuille"
+          src="/deco/feuille-360.webp"
+          srcSet="/deco/feuille-180.webp 180w, /deco/feuille-360.webp 360w"
+          sizes="(max-width: 900px) 0px, 180px"
+          alt=""
+          aria-hidden="true"
+          width="280"
+          height="360"
+          loading="lazy"
+          decoding="async"
+        />
         <Revele className="tib tib--clair">
           <p className="label">Contact</p>
           <h2>

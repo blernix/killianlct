@@ -140,7 +140,20 @@ export default function Page() {
           </>
         }
         duo
+        className="sect-plante"
       >
+        <img
+          className="deco-plante"
+          src="/deco/plante-560.webp"
+          srcSet="/deco/plante-320.webp 320w, /deco/plante-560.webp 560w"
+          sizes="200px"
+          alt=""
+          aria-hidden="true"
+          width="445"
+          height="560"
+          loading="lazy"
+          decoding="async"
+        />
         <Revele as="p" className="lead">
           Je vis et travaille en Guadeloupe. Le décalage horaire n’a jamais
           empêché un projet d’avancer : les échanges se font par message, par
