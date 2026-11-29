@@ -3826,3 +3826,26 @@ body {
   line-height: 1.6;
   color: var(--muted);
 }
+
+/* ---------------------------------------------------------------------------
+   ESSAI MOGRA — les titres passent dans cette police arrondie, y compris les
+   accents italiques. Posée sur <html> (classe .essai-mogra) pour pouvoir la
+   retirer d'un seul endroit si le rendu ne tient pas.
+   ------------------------------------------------------------------------- */
+.essai-mogra h1,
+.essai-mogra h2,
+.essai-mogra h3,
+.essai-mogra .hero h1,
+.essai-mogra h1 .serif,
+.essai-mogra h2 .serif,
+.essai-mogra h3 .serif,
+.essai-mogra .sect-num,
+.essai-mogra .cv-name {
+  font-family: var(--font-mogra), ui-rounded, sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+/* Mogra chasse plus large que ses devancières : on resserre les gros titres
+   pour que la ligne ne se casse pas. */
+.essai-mogra h1 { letter-spacing: -0.02em; }

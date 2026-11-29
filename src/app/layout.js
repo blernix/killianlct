@@ -1,4 +1,4 @@
-import { DM_Sans, Fraunces } from "next/font/google";
+import { DM_Sans, Fraunces, Mogra } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Nav } from "@/components/site/Nav";
@@ -16,6 +16,15 @@ import { site } from "@/content/site";
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
+  display: "swap",
+});
+
+// Mogra : essai d'une troisième police, uniquement pour les titres.
+// Un seul poids (400), très arrondie — on la teste avant de décider.
+const mogra = Mogra({
+  variable: "--font-mogra",
+  subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
@@ -79,7 +88,7 @@ export const viewport = {
 // src/content/donnees-structurees.js (repris en `provider` par les Service).
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" className={`${dmSans.variable} ${fraunces.variable}`}>
+    <html lang="fr" className={`${dmSans.variable} ${fraunces.variable} ${mogra.variable} essai-mogra`}>
       <head>
         {/* Favicon d'onglet sombre : la variante crème, quand le navigateur est en
             thème sombre. Déclarée à la main, media inclus, pour être sûre d'être là. */}
