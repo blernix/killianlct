@@ -96,8 +96,8 @@ export function PageService({ offreId }) {
           {/* L'action principale dès le premier écran : sur mobile, le devis
               n'apparaissait qu'après quatre écrans de lecture. */}
           <Revele delai={160} className="btn-row entete-actions">
-            <Bouton href={lienContact(`${offre.nom} — devis`)} variante="solid">
-              Demander un devis
+            <Bouton href={lienContact(`${offre.nom} — prise de contact`)} variante="solid">
+              Prendre contact
             </Bouton>
             <Bouton href={site.telephoneHref} variante="ghost">
               Appeler le {site.telephone}
@@ -190,16 +190,16 @@ export function PageService({ offreId }) {
             <Revele delai={80} className="prix-encadre">
               <p className="label">Le devis</p>
               <p>
-                Seul le devis fait foi. Il fixe le prix, ce qui est compris et
-                les délais. Il est écrit après notre échange, et il ne vous
+                Un appel d’abord, puis un devis écrit. Seul ce devis fait foi :
+                il fixe le prix, ce qui est compris et les délais. Il ne vous
                 engage que le jour où vous l’acceptez.
               </p>
               <Bouton
-                href={lienContact(`${offre.nom} — devis`)}
+                href={lienContact(`${offre.nom} — prise de contact`)}
                 variante="solid"
                 large
               >
-                Demander un devis
+                Prendre contact
               </Bouton>
             </Revele>
           </div>
@@ -290,7 +290,7 @@ export function PageService({ offreId }) {
                 variante="solid"
                 large
               >
-                Demander un devis
+                Prendre contact
               </Bouton>
               <Bouton href={site.telephoneHref} variante="ghost" large>
                 Appeler le {site.telephone}
