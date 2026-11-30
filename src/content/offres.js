@@ -47,7 +47,7 @@ export const offres = [
     id: "reservation",
     rang: "03",
     famille: "Agenda",
-    nom: "Site de réservation",
+    nom: "Prise de rendez-vous",
     prixPrefixe: null,
     prix: "Sur devis",
     accroche: "Vos rendez-vous se prennent sans que vous décrochiez.",
@@ -58,7 +58,7 @@ export const offres = [
       "Paiement en ligne possible",
     ],
     exemple: "terrasigne.fr",
-    href: "/services/site-de-reservation",
+    href: "/services/prise-de-rendez-vous",
     cta: "En savoir plus",
     sombre: false,
   },
@@ -311,39 +311,40 @@ export const detailsOffres = {
 
   reservation: {
     id: "reservation",
-    nom: "Site de réservation",
-    chemin: "/services/site-de-reservation/",
+    nom: "Prise de rendez-vous",
+    chemin: "/services/prise-de-rendez-vous/",
     // Pas de prix : la prestation est sur devis, on n'invente rien.
     prix: "Sur devis",
     description:
       "Site de prise de rendez-vous en ligne relié à votre agenda : créneaux, emails de confirmation et de rappel, paiement possible. Prix sur devis après un appel de 30 minutes.",
     chapeau:
-      "Vos créneaux en ligne, votre agenda toujours juste, et des rendez-vous qui se prennent sans que vous décrochiez le téléphone.",
+      "Vos clients prennent rendez-vous quand ils y pensent — vous, vous ne décrochez plus en pleine séance. Votre agenda reste la seule vérité.",
     situation: {
       titre: "Ce qui se passe aujourd’hui",
       texte:
-        "Chaque rendez-vous passe par vous. Vous interrompez une séance ou une coupe pour répondre, noter un nom, et rappeler le lendemain pour confirmer.",
+        "Chaque rendez-vous passe par vous. Vous interrompez une séance ou une coupe pour répondre, noter un nom, et rappeler le lendemain pour confirmer. Le soir, il faut recopier ce qui est écrit sur un papier dans l’agenda — quand on y pense.",
       signes: [
-        "Vos rendez-vous se prennent uniquement par téléphone ou message",
-        "Vous notez des rendez-vous sur deux supports différents",
+        "Vous décrochez en pleine prestation pour donner un créneau",
+        "Vos rendez-vous vivent sur deux supports différents",
         "Vous rappelez pour confirmer, puis encore pour rappeler le rendez-vous",
       ],
     },
+    changementChapo: "Trois choses qui changent, sans changer votre façon de travailler.",
     changement: [
       {
-        titre: "La personne choisit son créneau elle-même",
+        titre: "Vos clients réservent quand ils y pensent",
         texte:
-          "Elle voit ce qui est libre, choisit sa prestation et sa durée, et réserve. Vous le découvrez dans votre agenda, déjà à jour.",
+          "Le soir, le dimanche, pendant que vous travaillez. Ils voient vos vrais créneaux — pas une plage approximative — et prennent celui qui leur va.",
       },
       {
-        titre: "Plus de double réservation",
+        titre: "Votre agenda est la seule vérité",
         texte:
-          "La disponibilité est lue dans votre agenda : deux personnes ne peuvent pas prendre le même créneau.",
+          "Ce qui est pris n’est plus proposé. Deux personnes ne peuvent pas tomber sur le même créneau, même à dix secondes d’écart.",
       },
       {
-        titre: "Les rappels partent seuls",
+        titre: "Le client gère son rendez-vous",
         texte:
-          "Confirmation, rappel, annulation : les emails partent sans vous. Un rendez-vous déplacé prévient la personne concernée.",
+          "Il annule ou déplace lui-même, en autonomie, et vous recevez un mail. Les confirmations et les rappels partent seuls : vous n’appelez plus personne.",
       },
     ],
     prixChapo:
@@ -352,6 +353,43 @@ export const detailsOffres = {
       "Le prix dépend de votre agenda, du nombre de prestations, des règles de réservation, de l’acompte et des rappels automatiques. Deux activités qui prennent des rendez-vous n’ont jamais le même besoin.",
       "On le décide ensemble : un appel, vos horaires, vos règles, ce que vous voulez automatiser. Je vous envoie ensuite un devis détaillé, poste par poste.",
     ],
+    contenu: [
+      {
+        titre: "Vos prestations, avec leur durée et leur prix",
+        texte:
+          "Un rendez-vous de trente minutes et un de deux heures ne se calent pas pareil.",
+      },
+      {
+        titre: "Les vrais créneaux, lus dans votre agenda",
+        texte: "Ce qui est libre est proposé. Ce qui est pris disparaît.",
+      },
+      {
+        titre: "Confirmation, rappel, annulation",
+        texte:
+          "Le client annule ou déplace en autonomie, et vous recevez un mail. Personne ne rappelle personne.",
+      },
+      {
+        titre: "Un acompte, si vous en voulez un",
+        texte:
+          "Facultatif : c’est vous qui décidez. Il retient les rendez-vous qui comptent, sans freiner les autres.",
+      },
+      {
+        titre: "Vos règles, écrites et appliquées",
+        texte:
+          "Délai minimum avant le rendez-vous, temps mort entre deux, annulation possible jusqu’à telle heure.",
+      },
+      {
+        titre: "Un questionnaire avant, quand c’est utile",
+        texte:
+          "Santé, coaching, tatouage : le client renseigne, vous arrivez préparé.",
+      },
+    ],
+    orientation: {
+      texte: "Des créneaux simples, une seule prestation, l’envie d’aller vite ? Ti-Boutik gère déjà les rendez-vous pour 39 €/mois, sans engagement. Le sur-mesure, c’est quand vos règles sont particulières.",
+      href: "https://ti-boutik.fr",
+      libelle: "Voir Ti-Boutik",
+      variante: "tiboutik",
+    },
     inclus: [
       "Choix de la prestation, de la durée et du créneau",
       "Synchronisation avec votre agenda existant",
@@ -362,13 +400,13 @@ export const detailsOffres = {
     cas: {
       client: "Terrasigne",
       contexte:
-        "Terrasigne, soins holistiques en Guadeloupe. Elle venait de se lancer : pas de site, et les rendez-vous se prenaient au message, un par un.",
+        "Terrasigne, soins holistiques en Guadeloupe. Elle venait de se lancer : pas de site, et chaque rendez-vous passait par un message, une réponse, puis un rappel la veille — entre deux clientes, le soir, le dimanche.",
       avant:
-        "Lancement d’activité : pas de site, et pas encore de façon de prendre les rendez-vous autrement qu’au message.",
+        "Pas de site. Un message pour demander, un pour proposer, un pour confirmer — et un rappel à faire à la main.",
       fait:
-        "Un site avec réservation en ligne reliée à l’agenda, paiement, et les contenus modifiables sans développeur.",
+        "Un site avec la réservation reliée à son agenda, le paiement, et des contenus qu’elle modifie elle-même sans développeur.",
       apres:
-        "Les rendez-vous se prennent seuls, l’agenda suit, et les confirmations ne dépendent plus de personne.",
+        "Les rendez-vous se prennent seuls, l’agenda suit, et elle n’a plus à répondre à « tu as de la place samedi ? ».",
     },
     exemples: ["Terrasigne"],
     pourQui: [

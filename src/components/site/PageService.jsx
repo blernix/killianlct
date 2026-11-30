@@ -13,6 +13,10 @@ import {
 import { JsonLd } from "@/components/site/JsonLd";
 import { servicePage, filAriane } from "@/content/donnees-structurees";
 
+/* Le nombre écrit en lettres, pour que le chapô ne mente pas quand une offre a
+   six points et l'autre cinq. */
+const NOMBRES = ["zéro", "Une", "Deux", "Trois", "Quatre", "Cinq", "Six", "Sept", "Huit"];
+
 // Gabarit commun aux trois pages d'offre. Une seule mise en page, trois
 // contenus : la donnée vient de src/content/offres.js.
 //
@@ -125,7 +129,7 @@ export function PageService({ offreId }) {
               Ce qu’on y trouve, <span className="serif">en clair.</span>
             </>
           }
-          chapo="Cinq choses. Si votre site les dit, il fait son travail — le reste, c’est du décor."
+          chapo={`${NOMBRES[offre.contenu.length] || offre.contenu.length} choses. Si votre site les dit, il fait son travail — le reste, c’est du décor.`}
         >
           <ul className="trouve">
             {offre.contenu.map((item, index) => (

@@ -19,8 +19,8 @@ const entreesOffres = [
     prix: "dès 800 €",
   },
   {
-    href: "/services/site-de-reservation",
-    libelle: "Site de réservation",
+    href: "/services/prise-de-rendez-vous",
+    libelle: "Prise de rendez-vous",
     prix: "sur devis",
   },
 ];

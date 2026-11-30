@@ -12,7 +12,7 @@ export default function sitemap() {
     { url: "/realisations", priority: 0.9 },
     { url: "/services/site-vitrine", priority: 0.9 },
     { url: "/services/boutique-en-ligne", priority: 0.9 },
-    { url: "/services/site-de-reservation", priority: 0.9 },
+    { url: "/services/prise-de-rendez-vous", priority: 0.9 },
     { url: "/a-propos", priority: 0.7 },
     { url: "/contact", priority: 0.8 },
     { url: "/blog", priority: 0.6 },

@@ -30,7 +30,7 @@ const situations = [
       "Votre client voit vos vrais créneaux et prend le sien. Votre agenda se met à jour, les confirmations partent sans vous, et deux personnes ne tombent pas sur le même créneau.",
     offre: "Réservation",
     prix: "sur devis",
-    href: "/services/site-de-reservation",
+    href: "/services/prise-de-rendez-vous",
   },
 ];
 
