@@ -201,34 +201,65 @@ export const detailsOffres = {
     minPrice: 800,
     prix: "Dès 800 €",
     chapeau:
-      "Vos produits en ligne, un panier, et des commandes qui arrivent déjà écrites — avec l’acompte si vous en demandez un.",
+      "Vos produits en ligne, un panier, et des commandes qui arrivent écrites. WhatsApp reste le canal : c’est la recopie qui s’en va.",
     situation: {
       titre: "Ce qui se passe aujourd’hui",
       texte:
-        "Les commandes arrivent par téléphone, par message, en vrac. Vous les notez sur un carnet, vous rappelez pour confirmer, et il arrive qu’une commande se perde dans le fil.",
+        "Ici, on commande sur WhatsApp. C’est normal : c’est le canal que tout le monde a dans la poche. Le problème n’est pas WhatsApp — c’est qu’il n’y a rien derrière. Vous recopiez, vous confirmez, et une commande finit par se perdre dans le fil.",
       signes: [
-        "Vous recopiez des commandes depuis WhatsApp ou le téléphone",
-        "Vous ne savez pas toujours ce qui est encore disponible",
-        "Vous demandez un acompte à la main, quand vous y pensez",
+        "Vos commandes arrivent sur WhatsApp et vous les recopiez à la main",
+        "Vous envoyez vos prix et vos disponibilités un par un, à chaque personne",
+        "Vos produits vivent dans WhatsApp Business, que Google ne voit pas",
       ],
     },
     changement: [
       {
-        titre: "Le client commande seul",
+        titre: "WhatsApp reste le canal. Derrière, il y a un site.",
         texte:
-          "Il compose son panier, choisit le retrait ou la livraison, et paie ou envoie sa commande. Vous ne prenez plus la commande, vous la préparez.",
+          "Vos clients commandent comme ils en ont l’habitude. Sauf que la commande arrive écrite, avec sa référence et son récapitulatif — plus rien à recopier.",
       },
       {
-        titre: "Zéro recopie",
+        titre: "Le client a les vraies infos, tout de suite",
         texte:
-          "La commande arrive rédigée, avec les produits, les quantités et le nom. C’est la même information, sans intermédiaire.",
+          "Prix, photos, ce qui reste en stock : il n’attend plus votre réponse pour savoir si c’est disponible. Il peut commander à onze heures du soir, boutique fermée.",
       },
       {
-        titre: "Vous gardez la main sur vos prix",
+        titre: "Vous existez sur Google",
         texte:
-          "Un produit n’est plus disponible ? Vous le désactivez en deux clics. Le prix change ? Vous le changez, le site suit.",
+          "Un catalogue WhatsApp Business ne ressort pas dans une recherche. Un site, oui : on vous trouve quand on cherche ce que vous vendez, près de chez vous.",
       },
     ],
+    contenu: [
+      {
+        titre: "Vos produits, avec photos, prix et ce qu’il reste",
+        texte: "Mis à jour par vous, quand vous voulez, sans passer par moi.",
+      },
+      {
+        titre: "Un panier, une commande, une référence",
+        texte:
+          "Le client compose, valide, et reçoit son récapitulatif. Vous, vous recevez la même chose.",
+      },
+      {
+        titre: "La commande arrive par email, déjà rédigée",
+        texte:
+          "Produits, quantités, prix, retrait ou livraison — rien à recopier, rien à confirmer au téléphone.",
+      },
+      {
+        titre: "WhatsApp ou email : c’est le client qui choisit",
+        texte:
+          "Il est prévenu là où il regarde. Vous n’avez pas à deviner, et personne ne rate sa commande.",
+      },
+      {
+        titre: "Un espace commerçant simple",
+        texte:
+          "Ajouter un produit, changer un prix, retirer ce qui est épuisé. Deux minutes, pas une formation.",
+      },
+    ],
+    orientation: {
+      texte: "Budget serré et règles simples ? Ti-Boutik, mon propre outil, vous met en vente pour 39 €/mois, sans engagement. Le sur-mesure, c’est quand il vous faut vos propres règles et un site à votre nom.",
+      href: "https://ti-boutik.fr",
+      libelle: "Voir Ti-Boutik",
+    },
     prixChapo:
       "Ce n’est pas un forfait. C’est un point de départ, discuté avec vous.",
     prixTexte: [
@@ -247,13 +278,13 @@ export const detailsOffres = {
     cas: {
       client: "Mimosa",
       contexte:
-        "Mimosa, bar crêperie à Saint-Claude. Elle n’avait pas de site et n’en voulait pas ; ce qui lui manquait, c’était de prendre les commandes à l’avance, sans passer par un appel.",
+        "Mimosa, bar crêperie à Saint-Claude. Elle n’avait pas de site et n’en voulait pas : ses clients la connaissaient, ils poussaient la porte. Ce qui lui manquait, c’était de prendre les commandes à l’avance, sans décrocher en plein service.",
       avant:
-        "Pas de site, et pas envie d’en avoir un. Ce qui manquait, c’était de pouvoir prendre les commandes à l’avance.",
+        "Pas de site, et pas l’envie d’en avoir un. Les commandes à emporter se prenaient au téléphone, entre deux tables.",
       fait:
-        "Une boutique avec la carte, le panier, l’acompte, et la commande qui part sur WhatsApp déjà rédigée.",
+        "Une boutique avec la carte, le panier et l’acompte — et la commande qui part sur WhatsApp déjà rédigée, avec sa référence.",
       apres:
-        "Les clients commandent avant de venir, sans passer par un appel, et l’acompte est demandé par le site, pas à la main.",
+        "Les clients commandent avant de venir, sans appel, et l’acompte est demandé par le site. Elle, elle a la commande écrite, et elle sait ce qu’elle prépare.",
     },
     exemples: ["Mimosa", "Ti-Boutik"],
     pourQui: [
