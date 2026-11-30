@@ -212,6 +212,7 @@ export const detailsOffres = {
         "Vos produits vivent dans WhatsApp Business, que Google ne voit pas",
       ],
     },
+    changementChapo: "Trois choses qui changent, sans changer vos habitudes.",
     changement: [
       {
         titre: "WhatsApp reste le canal. Derrière, il y a un site.",
@@ -270,7 +271,7 @@ export const detailsOffres = {
       "Catalogue avec photos, prix et disponibilités",
       "Panier et commande",
       "Paiement en ligne ou commande par WhatsApp",
-      "L’argent des ventes arrive sur votre compte Stripe : 0 % de commission de ma part",
+      "L’argent des ventes arrive sur votre compte, avec le prestataire de paiement que vous choisissez — 0 % de commission de ma part",
       "Acompte possible à la commande",
       "Retrait sur place ou livraison",
       "Espace commerçant pour ajouter, retirer ou désactiver un produit",

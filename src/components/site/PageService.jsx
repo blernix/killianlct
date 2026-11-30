@@ -100,7 +100,10 @@ export function PageService({ offreId }) {
             Ce que ça change, <span className="serif">pour vous.</span>
           </>
         }
-        chapo="Trois choses que votre site fait à votre place, une fois en ligne. Rien de plus."
+        chapo={
+          offre.changementChapo ||
+          "Trois choses que votre site fait à votre place, une fois en ligne. Rien de plus."
+        }
       >
         <ul className="changements">
           {offre.changement.map((point) => (

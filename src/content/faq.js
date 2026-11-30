@@ -18,7 +18,7 @@ export const faq = [
   {
     question: "Vous prenez une commission sur mes ventes ?",
     reponse:
-      "Non, 0 %. Pour encaisser en ligne, vous ouvrez votre compte Stripe : l’argent des ventes arrive directement chez vous. Stripe prend ses frais, comme pour tout commerçant. Moi, je ne prends rien sur ce que vous vendez.",
+      "Non, 0 %. L’argent des ventes arrive directement sur votre compte, chez le prestataire de paiement que vous choisissez. Ses frais sont les siens, comme pour tout commerçant : moi, je ne prends rien sur ce que vous vendez.",
   },
   {
     question: "Je pourrai modifier mon site moi-même ?",
