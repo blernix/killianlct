@@ -1615,10 +1615,12 @@ section[id] {
    ========================================================================== */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(30px);
+  /* 1 s : en dessous, l'œil ne voit qu'un clignotement. Le mouvement doit se
+     lire, pas se deviner. */
   transition:
-    opacity 0.6s var(--ease),
-    transform 0.6s var(--ease);
+    opacity 1s var(--ease),
+    transform 1s var(--ease);
   transition-delay: var(--d, 0ms);
 }
 .reveal.in {

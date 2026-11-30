@@ -214,7 +214,7 @@ export function Nav() {
           </nav>
 
           <Bouton href={lienContact()} variante="solid">
-            Parler de mon site
+            Parler de mon projet
           </Bouton>
 
           <button

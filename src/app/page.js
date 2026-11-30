@@ -66,8 +66,8 @@ export default function Accueil() {
           </Revele>
 
           <Revele delai={240} className="hero-cta">
-            <Bouton href={lienContact("Me dire ce qu’il me faut")} variante="solid">
-              Me dire ce qu’il me faut
+            <Bouton href={lienContact("Parler de mon projet")} variante="solid">
+              Parler de mon projet
             </Bouton>
             <Bouton href="/realisations" variante="ghost">
               Voir 6 sites en ligne
@@ -304,8 +304,8 @@ export default function Accueil() {
             rien. Un appel de 30 minutes suffit, et il est gratuit.
           </p>
           <div className="btn-row">
-            <Bouton href={lienContact("Mon site — prise de contact")} variante="solid">
-              Me dire ce qu’il me faut
+            <Bouton href={lienContact("Parler de mon projet")} variante="solid">
+              Parler de mon projet
             </Bouton>
             <Bouton href={site.telephoneHref} variante="ghost">
               Appeler le {site.telephone}
