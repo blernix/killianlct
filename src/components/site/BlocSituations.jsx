@@ -11,7 +11,7 @@ const situations = [
     texte:
       "Vos pages disent ce que vous faites, vos horaires, vos tarifs, comment vous joindre. On vous trouve, on comprend en dix secondes, et on vous appelle sans poser dix questions.",
     offre: "Site vitrine",
-    prix: "dès 500 € · 1re année comprise",
+    prix: "dès 500 €",
     href: "/services/site-vitrine",
   },
   {
@@ -19,7 +19,7 @@ const situations = [
     texte:
       "Votre client choisit, voit ce qui reste et envoie sa commande. Elle arrive écrite : les produits, les quantités, son nom, et l’acompte s’il en faut un. Vous ne la recopiez plus.",
     offre: "Boutique en ligne",
-    prix: "dès 800 € · 1re année comprise",
+    prix: "dès 800 €",
     href: "/services/boutique-en-ligne",
   },
   {
