@@ -46,7 +46,7 @@ export function Section({
             </span>
             <span className="sect-num" aria-hidden="true" />
             {label && <p className="label">{label}</p>}
-            {marque && label && (
+            {marque && (
               <span className="sect-marque" aria-hidden="true">
                 <Marque nom={marque} />
               </span>

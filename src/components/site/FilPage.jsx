@@ -10,11 +10,16 @@ import { usePathname } from "next/navigation";
    Uniquement sur l'accueil : sur une page courte il n'aurait rien à parcourir. */
 export function FilPage() {
   const chemin = usePathname();
+  // Le fil court là où la page est longue : accueil, offres, à propos.
+  // L'export ajoute un slash final (/a-propos/) : on le retire avant de comparer.
+  const page = (chemin || "/").replace(/\/+$/, "") || "/";
+  const avecFil =
+    page === "/" || page.startsWith("/services") || page === "/a-propos";
   const encre = useRef(null);
   const rail = useRef(null);
 
   useEffect(() => {
-    if (chemin !== "/") return;
+    if (!avecFil) return;
     const reduire = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduire) {
       if (encre.current) encre.current.style.height = "100%";
@@ -48,9 +53,9 @@ export function FilPage() {
       window.removeEventListener("scroll", auDefilement);
       window.removeEventListener("resize", auDefilement);
     };
-  }, [chemin]);
+  }, [chemin, avecFil]);
 
-  if (chemin !== "/") return null;
+  if (!avecFil) return null;
 
   return (
     <div className="fil-page" ref={rail} aria-hidden="true">

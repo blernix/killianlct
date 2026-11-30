@@ -114,6 +114,7 @@ export default function Page() {
 
       <Section
         label="Méthode"
+        marque="vague"
         titre={
           <>
             Quatre étapes, <span className="serif">sans zone d’ombre.</span>
@@ -131,6 +132,7 @@ export default function Page() {
 
       <Section
         label="Guadeloupe"
+        marque="etoile"
         titre={
           <>
             D’ici, et <span className="serif">partout en France hexagonale.</span>

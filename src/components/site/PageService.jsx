@@ -58,6 +58,16 @@ export function PageService({ offreId }) {
                 : offreId === "boutique"
                   ? "à partir de 800 €."
                   : "à partir de 500 €."}
+              {/* Le même geste que le héros de l'accueil : le prix est entouré
+                  au crayon, une fois, à l'arrivée. */}
+              <svg
+                className="cercle filtre-crayon"
+                viewBox="0 0 300 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <ellipse cx="150" cy="50" rx="145" ry="43" pathLength="1" />
+              </svg>
             </span>
           </Revele>
           <Revele as="p" delai={120} className="lead">
@@ -78,7 +88,7 @@ export function PageService({ offreId }) {
       </section>
 
       {/* 2. Ce qui se passe aujourd'hui */}
-      <Section id="aujourdhui" titre={offre.situation.titre}>
+      <Section id="aujourdhui" marque="croix" titre={offre.situation.titre}>
         {/* Pas de carte : le texte se lit à taille de lecture, et la liste des
             signes occupe la colonne de droite au lieu de laisser un vide. */}
         <div className="duo-situation">
@@ -99,6 +109,7 @@ export function PageService({ offreId }) {
       {/* 3. Ce que ça change — remplace l'ancien bloc qui affichait `faits` */}
       <Section
         id="changement"
+        marque="etoile"
         titre={
           <>
             Ce que ça change, <span className="serif">pour vous.</span>
@@ -124,6 +135,7 @@ export function PageService({ offreId }) {
       {offre.contenu && (
         <Section
           id="ce-quon-trouve"
+          marque="fleche"
           titre={
             <>
               Ce qu’on y trouve, <span className="serif">en clair.</span>
@@ -147,6 +159,7 @@ export function PageService({ offreId }) {
       {offre.prixTexte && (
         <Section
           id="prix"
+        marque="spirale"
           titre={
             <>
               Le prix, <span className="serif">et comment il se décide.</span>
@@ -206,6 +219,7 @@ export function PageService({ offreId }) {
       {/* 4. Un cas réel — encart, pas une citation */}
       <Section
         id="cas"
+        marque="point"
         titre={
           <>
             Un cas réel : <span className="serif">{offre.cas.client}.</span>
@@ -292,6 +306,7 @@ export function PageService({ offreId }) {
       {exemples.length > 0 && (
         <Section
           id="exemples"
+          marque="asterisque"
           label="Exemples"
           
           titre={
