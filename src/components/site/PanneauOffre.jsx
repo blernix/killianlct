@@ -28,7 +28,9 @@ export function PanneauOffre({ offre, delai = 0 }) {
           <li key={point}>{point}</li>
         ))}
       </ul>
-      {offre.exemple && <p className="ex">{offre.accroche}</p>}
+      {/* L’accroche s’affiche sur les trois cartes : c’était la seule ligne qui
+          manquait à la vitrine, et elle explique la carte mieux que les puces. */}
+      <p className="ex">{offre.accroche}</p>
       <Bouton
         href={offre.href}
         variante={offre.sombre ? "solid" : "ghost"}
