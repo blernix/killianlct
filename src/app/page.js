@@ -95,13 +95,6 @@ export default function Accueil() {
       {/* ---------------------------------------------------------- situations */}
       <BlocSituations />
 
-      <div className="wrap section-preuves">
-        <Revele as="ul" className="proofs">
-          <li>Devis clair avant de commencer</li>
-          <li>À partir de 500 €</li>
-        </Revele>
-      </div>
-
       {/* -------------------------------------------------------------- offres */}
       <Section
         id="offres"

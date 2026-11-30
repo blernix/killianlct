@@ -9,7 +9,7 @@ const situations = [
   {
     titre: "Vous n’avez rien en ligne, ou un site que personne ne trouve",
     texte:
-      "Cinq pages : ce que vous faites, vos horaires, vos tarifs, comment vous joindre. On vous trouve, on comprend en dix secondes, et on vous appelle sans poser dix questions.",
+      "Vos pages disent ce que vous faites, vos horaires, vos tarifs, comment vous joindre. On vous trouve, on comprend en dix secondes, et on vous appelle sans poser dix questions.",
     offre: "Site vitrine",
     prix: "dès 500 € · 1re année comprise",
     href: "/services/site-vitrine",

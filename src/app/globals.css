@@ -235,7 +235,16 @@ ol {
   max-width: 760px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  /* Gloock a une hauteur de lettre généreuse : 16 px paraissaient 6. */
+  gap: 26px;
+  /* et le contenu de la section respire sous le chapô */
+  margin-bottom: 48px;
+}
+@media (max-width: 760px) {
+  .head {
+    gap: 20px;
+    margin-bottom: 34px;
+  }
 }
 .head h2 {
   font-size: var(--titre-2);
