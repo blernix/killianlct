@@ -43,7 +43,6 @@ export default function Page() {
             <li>Forme juridique : entrepreneur individuel</li>
             <li>SIREN : 922 893 169</li>
             <li>SIRET : 922 893 169 00016</li>
-            <li>N° TVA : FR80922893169</li>
             <li>Code APE : 62.01Z — programmation informatique</li>
             <li>
               Adresse d’enregistrement : Cesson, France (l’activité est exercée

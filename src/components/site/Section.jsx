@@ -21,13 +21,25 @@ export function Section({
       id={id}
       className={`sect${avecEntete ? " sect--entete" : ""}${teinte ? " sect--teinte" : ""} ${className}`.trim()}
     >
+      {/* Le numéro en très grand, en filigrane derrière l'en-tête : il remplit la
+          moitié droite, qui était nue, et se remplit d'encre à l'arrivée.
+          Il vit AVANT le wrap pour pouvoir sortir de la colonne de texte. */}
+      {avecEntete && <span className="sect-fond" aria-hidden="true" />}
+      {avecEntete && (
+        <span className="sect-marge" aria-hidden="true">
+          <span className="sect-marge-in">
+            <span className="sect-marge-num" />
+            <span className="sect-marge-fil" />
+          </span>
+        </span>
+      )}
       <div className={`wrap${duo ? " duo" : ""}`}>
         {avecEntete && (
           <Revele className="head" style={etroit ? { maxWidth: "640px" } : undefined}>
             {/* le trait de crayon qui ouvre la section */}
             <span className="filet-section" aria-hidden="true">
               <svg viewBox="0 0 1400 12" preserveAspectRatio="none">
-                <path d="M2 7C180 3 420 10 700 6s420 5 698 1" />
+                <path d="M2 7C180 3 420 10 700 6s420 5 698 1" pathLength="1" />
               </svg>
             </span>
             <span className="sect-num" aria-hidden="true" />

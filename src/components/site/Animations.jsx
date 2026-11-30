@@ -9,7 +9,7 @@ export function Animations() {
   const chemin = usePathname();
 
   useEffect(() => {
-    const elements = Array.from(document.querySelectorAll(".reveal"));
+    const elements = Array.from(document.querySelectorAll(".reveal, .sect-fond"));
     const reduire =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;

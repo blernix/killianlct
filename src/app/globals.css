@@ -4060,3 +4060,206 @@ body {
 .orientation .btn {
   flex: none;
 }
+
+/* ==========================================================================
+   MATIÈRE — ce qui remplit les vides sans ajouter un mot
+   Le principe : rien de rapporté. Une seule encre, une seule famille de
+   formes. Tout ce qui suit est du lettrage, du trait ou du papier.
+   ========================================================================== */
+
+/* --- Le numéro de chapitre en filigrane, derrière l'en-tête de section ---- */
+.sect-fond {
+  position: absolute;
+  top: calc(var(--rythme-section) - 0.18em);
+  right: calc(var(--pad) + 0.04em);
+  z-index: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(150px, 17vw, 250px);
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(41, 28, 14, 0.11);
+  pointer-events: none;
+  user-select: none;
+  transition:
+    color 1.8s var(--ease),
+    -webkit-text-stroke-color 1.8s var(--ease);
+}
+.sect-fond::before {
+  content: counter(sect, decimal-leading-zero);
+}
+/* Rempli = la section est lue. */
+.sect-fond.in {
+  color: rgba(41, 28, 14, 0.028);
+  -webkit-text-stroke-color: rgba(41, 28, 14, 0.08);
+}
+/* Sur les bandes teintées, l'encre doit être plus claire pour ne pas crier. */
+.sect--teinte .sect-fond {
+  -webkit-text-stroke: 1.3px rgba(41, 28, 14, 0.13);
+}
+.sect--teinte .sect-fond.in {
+  color: rgba(41, 28, 14, 0.035);
+}
+/* Sous 900 px il n'y a pas de vide à remplir, et le chiffre passerait
+   derrière le titre : on le retire. */
+@media (max-width: 900px) {
+  .sect-fond {
+    display: none;
+  }
+}
+/* Le folio de marge prend le relais du petit numéro : un seul chiffre à gauche. */
+@media (min-width: 1340px) {
+  .sect--entete .sect-num {
+    display: none;
+  }
+}
+
+/* --- La marge épinglée : le folio d'un livre, il reste pendant la lecture -- */
+.sect-marge {
+  display: none;
+}
+@media (min-width: 1340px) {
+  .sect--entete .sect-marge {
+    display: block;
+    position: absolute;
+    top: var(--rythme-section);
+    bottom: 0;
+    left: calc((100vw - var(--maxw)) / 2 - 68px);
+    width: 44px;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .sect-marge-in {
+    position: sticky;
+    top: 108px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .sect-marge-num {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--muet);
+    opacity: 0.75;
+  }
+  .sect-marge-num::before {
+    content: counter(sect, decimal-leading-zero);
+  }
+  .sect-marge-fil {
+    width: 1px;
+    height: 96px;
+    background: linear-gradient(to bottom, rgba(41, 28, 14, 0.22), transparent);
+  }
+}
+
+/* --- Le papier millimétré : de la matière, pas de la couleur ------------- */
+.sect--teinte {
+  background-image:
+    repeating-linear-gradient(to right, rgba(41, 28, 14, 0.045) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(to bottom, rgba(41, 28, 14, 0.045) 0 1px, transparent 1px 28px),
+    linear-gradient(180deg, #f2e6d5 0%, #e9dbc7 100%);
+}
+/* Le quadrillage s'efface sur les bords : il ne doit pas couper net. */
+.sect--teinte::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 50%, transparent 55%, #f2e6d5 100%);
+  opacity: 0.55;
+}
+
+/* --- Le trait de section se trace à l'arrivée ---------------------------- */
+.filet-section path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.1s;
+}
+.head.in .filet-section path {
+  stroke-dashoffset: 0;
+}
+
+/* --- Les marques : l'astérisque dessiné remplace la puce du label -------- */
+.label::before {
+  width: 9px;
+  height: 9px;
+  border-radius: 0;
+  background: var(--brun);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23fff' stroke-width='2.8' stroke-linecap='round'%3E%3Cpath d='M12 3.5v17M4.8 7.8l14.4 8.4M19.2 7.8L4.8 16.2'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23fff' stroke-width='2.8' stroke-linecap='round'%3E%3Cpath d='M12 3.5v17M4.8 7.8l14.4 8.4M19.2 7.8L4.8 16.2'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.7;
+  transform: rotate(-6deg);
+}
+
+/* --- Micro-interactions : le détail qui se sent sans se voir ------------- */
+.btn {
+  position: relative;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 13px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s var(--ease);
+  pointer-events: none;
+}
+.btn:hover::after,
+.btn:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* --- Le tampon du héros : encre verte, posé de travers ------------------- */
+.tampon-hero {
+  display: none;
+}
+@media (min-width: 1080px) {
+  .tampon-hero {
+    position: absolute;
+    top: 118px;
+    right: calc((100vw - var(--maxw)) / 2 + var(--pad) + 8px);
+    display: grid;
+    place-items: center;
+    width: 168px;
+    height: 168px;
+    transform: rotate(-9deg);
+    color: #2f6b4f;
+    opacity: 0.9;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .tampon-hero svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: url(#crayon);
+  }
+  .tampon-hero-texte {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.55rem;
+    line-height: 0.98;
+    text-align: center;
+    letter-spacing: -0.01em;
+  }
+  .tampon-hero small {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 0.44rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+}
