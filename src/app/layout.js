@@ -7,6 +7,7 @@ import { BoutonWhatsApp } from "@/components/site/BoutonWhatsApp";
 import { Assistant } from "@/components/site/Assistant";
 import { Animations } from "@/components/site/Animations";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { FilPage } from "@/components/site/FilPage";
 import { FiltreCrayon } from "@/components/site/FiltreCrayon";
 import { JsonLd } from "@/components/site/JsonLd";
 import { grapheGlobal } from "@/content/donnees-structurees";
@@ -136,7 +137,10 @@ export default function RootLayout({ children }) {
           Aller au contenu
         </a>
         <Nav />
-        <main id="contenu">{children}</main>
+        <main id="contenu">
+          <FilPage />
+          {children}
+        </main>
         <Footer />
         <BoutonWhatsApp />
         <Assistant />

@@ -114,6 +114,7 @@ export default function Accueil() {
       {/* -------------------------------------------------------------- offres */}
       <Section
         id="offres"
+        marque="etoile"
         label="Offres"
         teinte
         titre={<>Combien je facture<span className="serif"> ?</span></>}
@@ -130,6 +131,7 @@ export default function Accueil() {
       {/* --------------------------------------------------- ce que vous recevez */}
       <Section
         id="livrables"
+        marque="fleche"
         label="Ce que vous recevez"
         titre={
           <>
@@ -199,6 +201,7 @@ export default function Accueil() {
       {/* ---------------------------------------------------------- déroulement */}
       <Section
         id="deroulement"
+        marque="vague"
         label="Comment ça se passe"
         titre={
           <>
@@ -212,6 +215,7 @@ export default function Accueil() {
       {/* ---------------------------------------------------------------- avis */}
       <Section
         id="avis"
+        marque="point"
         label="Ils ont fait le pas"
         teinte
         titre={
@@ -270,6 +274,7 @@ export default function Accueil() {
       {/* ----------------------------------------------------------------- faq */}
       <Section
         id="faq"
+        marque="spirale"
         label="Questions"
         titre={
           <>

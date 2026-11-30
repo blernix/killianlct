@@ -38,6 +38,7 @@ export function BlocSituations() {
   return (
     <Section
       id="situations"
+      marque="asterisque"
       label="Votre situation"
       titre={
         <>

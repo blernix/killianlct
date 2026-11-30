@@ -1,4 +1,5 @@
 import { Revele } from "./Revele";
+import { Marque } from "./Marque";
 
 // Section de page : un titre de section cohérent partout (label + h2 + chapô).
 // `etroit` limite la largeur du texte. Le rythme vertical, lui, ne se règle plus
@@ -14,6 +15,7 @@ export function Section({
   entete = true,
   duo = false,
   teinte = false,
+  marque = null,
 }) {
   const avecEntete = entete && (label || titre || chapo);
   return (
@@ -44,6 +46,11 @@ export function Section({
             </span>
             <span className="sect-num" aria-hidden="true" />
             {label && <p className="label">{label}</p>}
+            {marque && label && (
+              <span className="sect-marque" aria-hidden="true">
+                <Marque nom={marque} />
+              </span>
+            )}
             {titre && <h2>{titre}</h2>}
             {chapo && <p>{chapo}</p>}
           </Revele>
