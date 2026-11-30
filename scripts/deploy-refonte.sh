@@ -12,7 +12,9 @@ URL="https://refonte.killian-lecrut.com/"
 npm run build
 test -f out/index.html || { echo "build incomplet : out/index.html absent" >&2; exit 1; }
 
-tar czf - -C out . | ssh vps "tar xzf - -C $TARGET"
+# Le dossier appartient à webapp (uid 1001) : on passe par le poseur commun,
+# qui écrit via un conteneur et remet le propriétaire.
+/opt/data/bin/poser-site.sh "$TARGET" ./out
 
 code=$(curl -s -o /dev/null -w '%{http_code}' "$URL")
 echo "$URL -> $code"
