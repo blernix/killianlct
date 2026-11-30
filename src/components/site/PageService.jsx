@@ -97,7 +97,7 @@ export function PageService({ offreId }) {
               n'apparaissait qu'après quatre écrans de lecture. */}
           <Revele delai={160} className="btn-row entete-actions">
             <Bouton href={lienContact(`${offre.nom} — prise de contact`)} variante="solid">
-              Prendre contact
+              Parler de mon projet
             </Bouton>
             <Bouton href={site.telephoneHref} variante="ghost">
               Appeler le {site.telephone}
@@ -199,7 +199,7 @@ export function PageService({ offreId }) {
                 variante="solid"
                 large
               >
-                Prendre contact
+                Parler de mon projet
               </Bouton>
             </Revele>
           </div>
@@ -290,7 +290,7 @@ export function PageService({ offreId }) {
                 variante="solid"
                 large
               >
-                Prendre contact
+                Parler de mon projet
               </Bouton>
               <Bouton href={site.telephoneHref} variante="ghost" large>
                 Appeler le {site.telephone}
