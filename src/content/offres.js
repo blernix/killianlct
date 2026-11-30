@@ -139,6 +139,11 @@ export const detailsOffres = {
       },
     ],
     /* Le prix se raconte : c'est un ordre de grandeur, pas un forfait. */
+    orientation: {
+      texte: "Vous vendez des produits ? Une boutique va plus loin qu’une vitrine : commandes, paiement, livraison.",
+      href: "/services/boutique-en-ligne",
+      libelle: "Voir la boutique en ligne",
+    },
     prixChapo:
       "Ce n’est pas un forfait. C’est un point de départ, discuté avec vous.",
     prixTexte: [
@@ -156,12 +161,13 @@ export const detailsOffres = {
     cas: {
       client: "Univers Clean",
       contexte:
-        "Univers Clean, entreprise de nettoyage en Seine-et-Marne. Son site, il l’avait fait lui-même sur Wix quelques années plus tôt : il ne s’affichait pas sur un téléphone, et personne ne le trouvait.",
+        "Univers Clean, entreprise de nettoyage en Seine-et-Marne. Il avait fait son site lui-même, sur Wix, quelques années plus tôt. Sur son ordinateur, ça tenait debout. Dans la main d’un client, c’était autre chose : le texte débordait, les boutons se touchaient, et sur Google, il n’existait pas.",
       avant:
-        "Un site Wix fait maison, pensé sur ordinateur, illisible sur téléphone. Aucune base technique, aucun référencement.",
-      fait: "Refonte complète : structure lisible, version mobile soignée, bases propres pour être trouvé.",
+        "Un site fait maison, joli sur l’écran d’ordinateur, illisible sur un téléphone. Rien de posé pour être trouvé.",
+      fait:
+        "On a tout repris ensemble : l’ordre des pages, les textes, les photos, la version téléphone. Et les bases propres — titres, descriptions, fiche Google.",
       apres:
-        "Un site qu’il peut envoyer à un client, qui se lit sur un téléphone et qui tient debout sans être retouché.",
+        "Un site qu’il envoie maintenant sans hésiter, qui se lit dans la main, et qui tient debout sans être retouché chaque semaine.",
     },
     exemples: ["Univers Clean", "Cabinet Mérieux", "Lea Sgiaravello"],
     pourQui: [

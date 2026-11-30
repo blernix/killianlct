@@ -13,39 +13,6 @@ import {
 import { JsonLd } from "@/components/site/JsonLd";
 import { servicePage, filAriane } from "@/content/donnees-structurees";
 
-/* Mention à rendre cliquable dans un texte fourni par le contenu.
-   Le texte n'est pas réécrit : on ne remplace qu'un nom de produit par un lien
-   vers sa page, en gardant les mots exacts. */
-const LIENS_CONNUS = [{ nom: "Ti-Boutik", href: "https://ti-boutik.fr" }];
-
-function TexteLie({ texte }) {
-  const trouve = LIENS_CONNUS.filter((lien) => texte.includes(lien.nom));
-  if (trouve.length === 0) return texte;
-
-  /* Un seul lien connu par phrase aujourd'hui ; le découpage reste générique
-     pour que l'ajout d'un deuxième nom ne demande pas de code. */
-  let morceaux = [texte];
-  for (const lien of trouve) {
-    morceaux = morceaux.flatMap((morceau, index) => {
-      if (typeof morceau !== "string" || !morceau.includes(lien.nom)) return [morceau];
-      const [avant, ...reste] = morceau.split(lien.nom);
-      return [
-        avant,
-        <a
-          key={`${lien.nom}-${index}`}
-          href={lien.href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {lien.nom}
-        </a>,
-        reste.join(lien.nom),
-      ];
-    });
-  }
-  return morceaux;
-}
-
 // Gabarit commun aux trois pages d'offre. Une seule mise en page, trois
 // contenus : la donnée vient de src/content/offres.js.
 //
@@ -211,6 +178,17 @@ export function PageService({ offreId }) {
                 <li key={point}>{point}</li>
               ))}
             </ul>
+
+            {/* Ni « pour qui », ni exclusion : une orientation, pour celui qui
+                vend des produits et se trompe de page. */}
+            {offre.orientation && (
+              <p className="orientation">
+                {offre.orientation.texte}{" "}
+                <LienDiscret href={offre.orientation.href}>
+                  {offre.orientation.libelle}
+                </LienDiscret>
+              </p>
+            )}
           </Revele>
         </Section>
       )}
@@ -262,22 +240,6 @@ export function PageService({ offreId }) {
                 </p>
               </Revele>
 
-              <Revele delai={60} id="pour-qui">
-                <h2>Pour qui c’est fait.</h2>
-                <ul className="puces">
-                  {offre.pourQui.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-                <p className="nuance">
-                  <TexteLie texte={offre.pasPourQui} />
-                </p>
-                {offre.pasPourQuiLien && (
-                  <Bouton href={offre.pasPourQuiLien.href} variante="ghost">
-                    {offre.pasPourQuiLien.libelle}
-                  </Bouton>
-                )}
-              </Revele>
 
             </div>
 
