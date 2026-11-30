@@ -145,6 +145,76 @@ export function PageService({ offreId }) {
         </ul>
       </Section>
 
+      {/* 3 bis. Ce qu'on trouve sur le site — le contenu, pas le catalogue.
+          Le bloc n'apparaît que si l'offre a son contenu écrit. */}
+      {offre.contenu && (
+        <Section
+          id="ce-quon-trouve"
+          titre={
+            <>
+              Ce qu’on y trouve, <span className="serif">en clair.</span>
+            </>
+          }
+          chapo="Cinq choses. Si votre site les dit, il fait son travail — le reste, c’est du décor."
+        >
+          <ul className="trouve">
+            {offre.contenu.map((item, index) => (
+              <Revele as="li" key={item.titre} delai={index * 50}>
+                <h3>{item.titre}</h3>
+                <p>{item.texte}</p>
+              </Revele>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      {/* 3 ter. Le prix : un ordre de grandeur, pas un forfait. Seul le devis
+          fixe les choses — c'est écrit noir sur blanc, et c'est vrai. */}
+      {offre.prixTexte && (
+        <Section
+          id="prix"
+          titre={
+            <>
+              Le prix, <span className="serif">et comment il se décide.</span>
+            </>
+          }
+          chapo={offre.prixChapo}
+        >
+          <div className="prix-duo">
+            <Revele className="prix-texte">
+              {offre.prixTexte.map((paragraphe) => (
+                <p key={paragraphe}>{paragraphe}</p>
+              ))}
+            </Revele>
+
+            <Revele delai={80} className="prix-encadre">
+              <p className="label">Le devis</p>
+              <p>
+                Seul le devis fait foi. Il fixe le prix, ce qui est compris et
+                les délais. Il est écrit après notre échange, et il ne vous
+                engage que le jour où vous l’acceptez.
+              </p>
+              <Bouton
+                href={lienContact(`${offre.nom} — devis`)}
+                variante="solid"
+                large
+              >
+                Demander un devis
+              </Bouton>
+            </Revele>
+          </div>
+
+          <Revele delai={120} className="prix-socle">
+            <h3>Ce qui est compris dans le prix</h3>
+            <ul className="puces deux-colonnes">
+              {offre.inclus.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </Revele>
+        </Section>
+      )}
+
       {/* 4. Un cas réel — encart, pas une citation */}
       <Section
         id="cas"
@@ -179,22 +249,6 @@ export function PageService({ offreId }) {
         <div className="wrap">
           <div className="fiche">
             <div className="corps">
-              <Revele>
-                <h2 style={{ marginTop: 0 }}>Ce qui est compris dans le prix</h2>
-                <ul className="puces">
-                  {offre.inclus.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-                {/* Ce n'est pas un forfait fermé : le devis liste le détail, et
-                    c'est lui qui fait foi. */}
-                <p className="nuance">
-                  Cette liste, c’est le socle. Le devis reprend chaque ligne, y
-                  ajoute ce qui vous est propre et dit ce qui n’est pas compris :
-                  c’est lui qui fait foi, pas la carte.
-                </p>
-              </Revele>
-
               <Revele delai={30} className="etapes">
                 <h2>Comment ça se passe <span className="serif">?</span></h2>
                 {/* Le déroulé complet vit sur l'accueil : ici, le résumé et le lien.

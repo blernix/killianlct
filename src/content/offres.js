@@ -97,20 +97,53 @@ export const detailsOffres = {
     },
     changement: [
       {
-        titre: "On vous trouve, et on comprend en dix secondes",
+        titre: "Il est là quand vous ne l’êtes pas",
         texte:
-          "Vos pages disent ce que vous faites, pour qui, à quel prix et où vous êtes. Une personne pressée comprend sans vous appeler.",
+          "Le bouche-à-oreille s’arrête à une personne. Un site continue de répondre le soir, le week-end, pendant que vous travaillez.",
       },
       {
-        titre: "Vous envoyez un lien au lieu d’expliquer",
+        titre: "Il répond avant qu’on vous appelle",
         texte:
-          "Un nouveau client demande des détails : vous envoyez l’adresse du site. Les photos, les tarifs et les horaires y sont déjà.",
+          "Horaires, tarifs, zone, délais : ce qu’on vous demande vingt fois par semaine est écrit. Chaque question réglée est un appel que vous ne décrochez pas.",
       },
       {
-        titre: "Le site est à vous",
+        titre: "Il filtre les demandes",
         texte:
-          "Le code et le nom de domaine sont à votre nom. Si un jour vous partez, vous partez avec tout.",
+          "Celui qui appelle après avoir lu le site sait déjà ce qu’il veut. Vous passez moins de temps à expliquer, plus à travailler.",
       },
+    ],
+    /* Ce qu'on trouve sur le site — pas ce que je fais, ce que le visiteur lit. */
+    contenu: [
+      {
+        titre: "Une phrase qui dit ce que vous faites, pour qui et où",
+        texte: "Si le visiteur doit chercher, il est déjà parti.",
+      },
+      {
+        titre: "Des photos de votre travail, pas de banque d’images",
+        texte:
+          "C’est la différence entre « il dit qu’il fait ça » et « il le fait ».",
+      },
+      {
+        titre: "Le concret : tarifs, horaires, zone, délais",
+        texte:
+          "Les quatre questions qu’on vous pose au téléphone, écrites une fois pour toutes.",
+      },
+      {
+        titre: "Votre visage, et deux lignes sur vous",
+        texte: "On achète à quelqu’un, pas à une enseigne.",
+      },
+      {
+        titre: "Comment vous joindre, sans réfléchir",
+        texte:
+          "Téléphone, WhatsApp, formulaire, l’adresse — visibles, tout de suite.",
+      },
+    ],
+    /* Le prix se raconte : c'est un ordre de grandeur, pas un forfait. */
+    prixChapo:
+      "Ce n’est pas un forfait. C’est un point de départ, discuté avec vous.",
+    prixTexte: [
+      "500 €, c’est un ordre de grandeur pour un site vitrine. Le prix dépend de votre activité et de ce que le site doit faire : le nombre de pages, les photos, les textes, ce que vos clients doivent pouvoir faire dessus. Il peut descendre, pour un site simple. Il peut monter, pour un projet plus large.",
+      "On le décide ensemble : un appel, vos objectifs, vos contraintes, ce que vous voulez dire. Je vous envoie ensuite un devis détaillé, poste par poste — sans surprise au milieu du chantier.",
     ],
     inclus: [
       "Autant de pages que le site en a besoin — le devis les liste une par une",
@@ -190,6 +223,12 @@ export const detailsOffres = {
           "Un produit n’est plus disponible ? Vous le désactivez en deux clics. Le prix change ? Vous le changez, le site suit.",
       },
     ],
+    prixChapo:
+      "Ce n’est pas un forfait. C’est un point de départ, discuté avec vous.",
+    prixTexte: [
+      "800 €, c’est un ordre de grandeur pour une boutique en ligne. Le prix dépend de ce que vous vendez, du nombre de produits, des photos, des moyens de paiement et de livraison. Il peut descendre, pour un catalogue simple. Il peut monter, si vos règles sont particulières — tailles, options, acomptes, retrait selon les produits.",
+      "On le décide ensemble : un appel, vos produits, vos contraintes, la façon dont vous voulez encaisser. Je vous envoie ensuite un devis détaillé, poste par poste — sans surprise au milieu du chantier.",
+    ],
     inclus: [
       "Catalogue avec photos, prix et disponibilités",
       "Panier et commande",
@@ -267,6 +306,12 @@ export const detailsOffres = {
         texte:
           "Confirmation, rappel, annulation : les emails partent sans vous. Un rendez-vous déplacé prévient la personne concernée.",
       },
+    ],
+    prixChapo:
+      "Un site de réservation se chiffre toujours sur devis. Rien n’y est standard.",
+    prixTexte: [
+      "Le prix dépend de votre agenda, du nombre de prestations, des règles de réservation, de l’acompte et des rappels automatiques. Deux activités qui prennent des rendez-vous n’ont jamais le même besoin.",
+      "On le décide ensemble : un appel, vos horaires, vos règles, ce que vous voulez automatiser. Je vous envoie ensuite un devis détaillé, poste par poste.",
     ],
     inclus: [
       "Choix de la prestation, de la durée et du créneau",
