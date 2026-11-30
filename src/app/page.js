@@ -89,22 +89,6 @@ export default function Accueil() {
 
         </div>
 
-        {/* Le tampon : posé de travers, à l'encre verte, comme sur un devis.
-            Il ne dit rien de plus que ce que la page promet déjà — le prix est
-            écrit avant de commencer, et il ne bouge plus. */}
-        <span className="tampon-hero" aria-hidden="true">
-          <svg viewBox="0 0 168 168">
-            <circle cx="84" cy="84" r="76" fill="none" stroke="currentColor" strokeWidth="2.4" />
-            <circle cx="84" cy="84" r="69" fill="none" stroke="currentColor" strokeWidth="0.9" opacity="0.55" />
-          </svg>
-          <span className="tampon-hero-texte">
-            sans
-            <br />
-            surprise
-            <small>prix écrit d’avance</small>
-          </span>
-        </span>
-
       </section>
 
 
