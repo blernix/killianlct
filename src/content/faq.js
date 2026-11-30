@@ -28,7 +28,7 @@ export const faq = [
   {
     question: "Vous êtes où ?",
     reponse:
-      "En Guadeloupe, et je travaille à distance partout en France.",
+      "En Guadeloupe, et je travaille à distance partout en France hexagonale.",
   },
   {
     question: "Le site m’appartient ?",

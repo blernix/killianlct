@@ -75,7 +75,7 @@ export default function Page() {
             </div>
 
             <p className="delai" style={{ marginTop: "18px" }}>
-              {site.lieu}. Je travaille à distance partout en France, et je
+              {site.lieu}. Je travaille à distance partout en France hexagonale, et je
               réponds moi-même, du lundi au vendredi.
             </p>
           </Revele>

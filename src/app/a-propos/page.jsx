@@ -54,14 +54,11 @@ export default function Page() {
               src="/avatars/killian-buste-420.webp"
               srcSet="/avatars/killian-buste-420.webp 420w, /avatars/killian-buste-647.webp 647w"
               sizes="(max-width: 760px) 100vw, 420px"
-              alt="Killian Lecrut, développeur web indépendant — avatar généré d'après ses photos."
+              alt="Killian Lecrut, développeur web indépendant."
               width="647"
               height="479"
               decoding="async"
             />
-            <figcaption className="portrait-legende">
-              Avatar généré d&rsquo;après mes photos.
-            </figcaption>
           </Revele>
 
           <div className="about-txt">
@@ -136,7 +133,7 @@ export default function Page() {
         label="Guadeloupe"
         titre={
           <>
-            D’ici, et <span className="serif">partout en France.</span>
+            D’ici, et <span className="serif">partout en France hexagonale.</span>
           </>
         }
         duo
@@ -158,8 +155,8 @@ export default function Page() {
           Je vis et travaille en Guadeloupe. Le décalage horaire n’a jamais
           empêché un projet d’avancer : les échanges se font par message, par
           appel, et sur une adresse de préproduction que vous pouvez ouvrir à
-          tout moment. Mes clients sont en Guadeloupe, à Bordeaux, à Melun, en
-          Savoie : la distance n’a jamais été le sujet.
+          tout moment. Mes clients sont ici et dans l’Hexagone — Bordeaux, Melun,
+          la Savoie : la distance n’a jamais été le sujet.
         </Revele>
       </Section>
 
@@ -176,7 +173,7 @@ export default function Page() {
           </p>
           <div className="btn-row">
             <Bouton href={lienContact("Mon site — à propos")} variante="solid">
-              Me dire ce qu’il me faut
+              Parler de mon projet
             </Bouton>
             <Bouton href={site.telephoneHref} variante="ghost">
               Appeler le {site.telephone}
