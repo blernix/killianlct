@@ -2,6 +2,8 @@ import Link from "next/link";
 
 import { Revele } from "./Revele";
 import { Section } from "./Section";
+import { LienDiscret } from "./PanneauOffre";
+import { lienContact } from "@/content/site";
 
 /* Trois situations, trois réponses. Remplace le rail de réalisations sur
    l'accueil : le portfolio vit sur /realisations, pas ici. */
@@ -39,11 +41,16 @@ export function BlocSituations() {
       label="Votre situation"
       titre={
         <>
-          Trois situations. <span className="serif">Laquelle est la vôtre ?</span>
+          L’une de ces situations <span className="serif">est la vôtre ?</span>
         </>
       }
-      chapo="Dites-moi où vous en êtes. Je vous réponds ce qui vous aiderait, ce que ça coûte, et ce qui ne servirait à rien."
+      chapo="Peu importe où vous en êtes : il existe plusieurs façons de répondre à votre besoin. Vous me racontez la vôtre, je vous dis laquelle — et ce qu’elle coûte."
     >
+      <Revele as="p" className="sect-lien">
+        <LienDiscret href={lienContact("Ma situation — racontez-moi")}>
+          Racontez-moi votre situation
+        </LienDiscret>
+      </Revele>
       <div className="situations">
         {situations.map((s, i) => (
           <Revele as="article" key={s.titre} delai={i * 60} className="situation">

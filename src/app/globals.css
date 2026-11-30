@@ -3871,3 +3871,20 @@ body {
 .essai-gloock dt {
   font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
 }
+
+/* Lien posé juste sous le chapô d'une section (avant le contenu) : il doit se
+   lire comme la fin de la phrase, pas comme un bouton posé au milieu du vide. */
+.head:has(+ .sect-lien) {
+  margin-bottom: 20px;
+}
+.sect-lien {
+  margin: 0 0 44px;
+}
+.sect-lien .more {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .sect-lien {
+    margin-bottom: 30px;
+  }
+}
