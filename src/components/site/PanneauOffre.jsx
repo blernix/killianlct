@@ -10,10 +10,6 @@ export function PanneauOffre({ offre, delai = 0 }) {
       delai={delai}
       className={`panel ${offre.sombre ? "panel-dark" : ""}`.trim()}
     >
-      <p className="tier">
-        <span>{offre.rang}</span>
-        <span>{offre.famille}</span>
-      </p>
       <h3>{offre.nom}</h3>
       <p className="price">
         {offre.prixPrefixe && <small>{offre.prixPrefixe}</small>}

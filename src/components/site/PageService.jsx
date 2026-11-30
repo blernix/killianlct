@@ -186,6 +186,13 @@ export function PageService({ offreId }) {
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
+                {/* Ce n'est pas un forfait fermé : le devis liste le détail, et
+                    c'est lui qui fait foi. */}
+                <p className="nuance">
+                  Cette liste, c’est le socle. Le devis reprend chaque ligne, y
+                  ajoute ce qui vous est propre et dit ce qui n’est pas compris :
+                  c’est lui qui fait foi, pas la carte.
+                </p>
               </Revele>
 
               <Revele delai={30} className="etapes">

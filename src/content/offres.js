@@ -14,7 +14,7 @@ export const offres = [
     prix: "500 €",
     accroche: "Pour être trouvé, et répondre avant le premier appel.",
     inclus: [
-      "5 pages, écrites avec vous",
+      "Les pages qu’il faut, écrites avec vous",
       "Lisible et rapide sur téléphone",
       "Vos pages et votre fiche Google prêtes à être trouvées",
       "Formulaire de contact qui arrive dans votre boîte",
@@ -33,7 +33,7 @@ export const offres = [
     prix: "800 €",
     accroche: "Les commandes arrivent écrites, pas au téléphone.",
     inclus: [
-      "Catalogue avec photos et disponibilités",
+      "Vos produits, avec photos et disponibilités",
       "Panier et commande",
       "Paiement en ligne ou commande WhatsApp",
       "Acompte possible à la commande",
@@ -52,7 +52,7 @@ export const offres = [
     prix: "Sur devis",
     accroche: "Vos rendez-vous se prennent sans que vous décrochiez.",
     inclus: [
-      "Prise de rendez-vous en ligne",
+      "Prise de rendez-vous en ligne, autant de créneaux que nécessaire",
       "Agenda synchronisé avec le vôtre",
       "Emails de confirmation, rappel et annulation",
       "Paiement en ligne possible",
@@ -113,7 +113,7 @@ export const detailsOffres = {
       },
     ],
     inclus: [
-      "5 pages : accueil, ce que vous proposez, à propos, contact, mentions légales",
+      "Autant de pages que le site en a besoin — le devis les liste une par une",
       "Mise en page pensée pour le téléphone, pas seulement réduite à l’écran",
       "Bases de référencement local : titres, descriptions, fiche Google, plan du site",
       "Formulaire de contact qui arrive dans votre boîte mail",

@@ -44,7 +44,7 @@ Dans ces cas-là, je le dis : ce serait 500 € dépensés pour satisfaire une i
 
 ## Ce que contient le forfait vitrine
 
-Cinq pages : accueil, ce que vous faites, à propos, contact, mentions légales. Mobile d'abord, parce que l'essentiel des visites vient du téléphone. Le référencement local de base est compris : titres et descriptions, fiche Google, plan du site, chargement rapide. La mise en ligne, le nom de domaine et le HTTPS aussi, avec la première année d'hébergement.
+Les pages dont le site a besoin — le devis les liste une par une. Mobile d'abord, parce que l'essentiel des visites vient du téléphone. Le référencement local de base est compris : titres et descriptions, fiche Google, plan du site, chargement rapide. La mise en ligne, le nom de domaine et le HTTPS aussi, avec la première année d'hébergement.
 
 Le prix de départ est de **500 €**, et un devis le précise avant de commencer. La date de livraison se cale ensemble au démarrage : ce qui prend du temps, ce sont vos textes et vos photos, pas le code.
 
