@@ -21,7 +21,7 @@ export const offres = [
     ],
     exemple: null,
     href: "/services/site-vitrine",
-    cta: "Voir ce qui est compris",
+    cta: "En savoir plus",
     sombre: false,
   },
   {
@@ -40,7 +40,7 @@ export const offres = [
     ],
     exemple: "mim0sa.fr",
     href: "/services/boutique-en-ligne",
-    cta: "Voir ce qui est compris",
+    cta: "En savoir plus",
     sombre: true,
   },
   {
@@ -59,7 +59,7 @@ export const offres = [
     ],
     exemple: "terrasigne.fr",
     href: "/services/site-de-reservation",
-    cta: "Voir ce qui est compris",
+    cta: "En savoir plus",
     sombre: false,
   },
 ];
