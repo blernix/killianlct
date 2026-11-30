@@ -100,8 +100,8 @@ export default function Accueil() {
         id="offres"
         label="Offres"
         teinte
-        titre={<>Combien coûte un site&nbsp;?</>}
-        chapo="Trois façons de travailler ensemble. Le prix est écrit avant de commencer, et il ne bouge plus. Si vous hésitez entre deux, dites-le-moi : je vous dis ce qui suffit pour votre métier."
+        titre={<>Combien je facture <span className="serif">mes prestations</span> ?</>}
+        chapo="Un site internet sert le plus souvent à trois choses : montrer votre activité, permettre à vos clients de commander ce que vous vendez, et prendre des rendez-vous pour une prestation. Ces trois offres suivent ces trois objectifs — et ce ne sont pas des cases : chaque besoin est différent, on part de la plus proche et on l’ajuste au vôtre."
       >
         <div className="offers">
           {offres.map((offre, index) => (
