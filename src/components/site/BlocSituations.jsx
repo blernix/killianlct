@@ -44,11 +44,11 @@ export function BlocSituations() {
           L’une de ces situations <span className="serif">est la vôtre ?</span>
         </>
       }
-      chapo="Peu importe où vous en êtes : il existe plusieurs façons de répondre à votre besoin. Vous me racontez la vôtre, je vous dis laquelle — et ce qu’elle coûte."
+      chapo="Peu importe où vous en êtes : il y a plusieurs façons de répondre à votre besoin. Racontez-moi votre histoire, et on trouve ensemble la solution la plus adaptée."
     >
       <Revele as="p" className="sect-lien">
         <LienDiscret href={lienContact("Ma situation — racontez-moi")}>
-          Racontez-moi votre situation
+          Écrire un message
         </LienDiscret>
       </Revele>
       <div className="situations">
