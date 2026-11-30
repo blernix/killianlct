@@ -20,7 +20,7 @@ const situations = [
     titre: "Vous prenez vos commandes au téléphone, entre deux clients",
     texte:
       "Votre client choisit, voit ce qui reste et envoie sa commande. Elle arrive écrite : les produits, les quantités, son nom, et l’acompte s’il en faut un. Vous ne la recopiez plus.",
-    offre: "Boutique en ligne",
+    offre: "Boutique",
     prix: "dès 800 €",
     href: "/services/boutique-en-ligne",
   },
@@ -28,7 +28,7 @@ const situations = [
     titre: "Vous arrêtez une coupe ou une séance pour noter un rendez-vous",
     texte:
       "Votre client voit vos vrais créneaux et prend le sien. Votre agenda se met à jour, les confirmations partent sans vous, et deux personnes ne tombent pas sur le même créneau.",
-    offre: "Site de réservation",
+    offre: "Réservation",
     prix: "sur devis",
     href: "/services/site-de-reservation",
   },
@@ -57,7 +57,10 @@ export function BlocSituations() {
             <h3>{s.titre}</h3>
             <p>{s.texte}</p>
             <Link href={s.href} className="situation-lien">
-              {s.offre} <span className="situation-prix">· {s.prix}</span>
+              {s.offre}{" "}
+              <span className="situation-prix">
+                · {s.prix} <span className="situation-fleche">→</span>
+              </span>
             </Link>
           </Revele>
         ))}

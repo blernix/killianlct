@@ -3447,14 +3447,15 @@ ul.changements p {
   align-self: flex-start;
   transition: border-color 0.18s ease, color 0.18s ease;
 }
-.situation-lien::after {
-  content: "→";
-  margin-left: 5px;
-  transition: transform 0.18s ease;
+/* La flèche vit à l'intérieur du prix : quand la ligne est trop étroite, c'est
+   le prix qui descend avec elle, jamais la flèche toute seule. */
+.situation-fleche {
   display: inline-block;
+  margin-left: 3px;
+  transition: transform 0.18s ease;
 }
-.situation-lien:hover::after,
-.situation-lien:focus-visible::after {
+.situation-lien:hover .situation-fleche,
+.situation-lien:focus-visible .situation-fleche {
   transform: translateX(3px);
 }
 .situation-lien:hover,
@@ -3465,6 +3466,7 @@ ul.changements p {
 .situation-prix {
   font-weight: 400;
   color: var(--brown-mid);
+  white-space: nowrap;
 }
 @media (max-width: 900px) {
   .situations { grid-template-columns: 1fr; gap: 14px; }
