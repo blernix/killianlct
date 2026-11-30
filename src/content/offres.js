@@ -260,6 +260,7 @@ export const detailsOffres = {
       texte: "Budget serré et règles simples ? Ti-Boutik, mon propre outil, vous met en vente pour 39 €/mois, sans engagement. Le sur-mesure, c’est quand il vous faut vos propres règles et un site à votre nom.",
       href: "https://ti-boutik.fr",
       libelle: "Voir Ti-Boutik",
+      variante: "tiboutik",
     },
     prixChapo:
       "Ce n’est pas un forfait. C’est un point de départ, discuté avec vous.",

@@ -185,12 +185,15 @@ export function PageService({ offreId }) {
             {/* Ni « pour qui », ni exclusion : une orientation, pour celui qui
                 vend des produits et se trompe de page. */}
             {offre.orientation && (
-              <p className="orientation">
-                {offre.orientation.texte}{" "}
-                <LienDiscret href={offre.orientation.href}>
+              <div className="orientation">
+                <p>{offre.orientation.texte}</p>
+                <Bouton
+                  href={offre.orientation.href}
+                  variante={offre.orientation.variante || "ghost"}
+                >
                   {offre.orientation.libelle}
-                </LienDiscret>
-              </p>
+                </Bouton>
+              </div>
             )}
           </Revele>
         </Section>
@@ -289,8 +292,8 @@ export function PageService({ offreId }) {
           
           titre={
             <>
-              {unSeulExemple ? "Un site qui fait ça," : "Des sites qui font ça,"}{" "}
-              <span className="serif">en ligne aujourd’hui.</span>
+              {unSeulExemple ? "Un site qu’on peut" : "Des sites qu’on peut"}{" "}
+              <span className="serif">ouvrir.</span>
             </>
           }
         >
