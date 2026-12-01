@@ -51,6 +51,11 @@ const INVITATION_SORTIE = 260; // ms de l'animation de retour
 const CLE_OUVERTE = "assistant-ouverte"; // localStorage : date de la première ouverture
 const CLE_PASTILLE = "assistant-pastille"; // localStorage : une notification attend
 const CLE_PAGE = "assistant-page"; // localStorage : la page qui a invité
+/* Le visiteur, pas la session : un identifiant qui reste d'une visite à
+   l'autre, avec la date de la première et le nombre de passages. Sert à
+   saluer quelqu'un qui revient, et à dire à l'assistant qu'il connaît déjà
+   le site. Aucun nom, aucune adresse : juste un compteur. */
+const CLE_VISITEUR = "assistant-visiteur";
 const TRENTE_JOURS = 30 * 24 * 60 * 60 * 1000;
 
 /* Ce que l'assistant dit selon la page où la bulle sort, et les questions
@@ -58,6 +63,8 @@ const TRENTE_JOURS = 30 * 24 * 60 * 60 * 1000;
    on parle de panier sur la boutique, de créneaux sur les rendez-vous. */
 const INVITATIONS = {
   accueil: {
+    texteRetour:
+      "Content de vous revoir. On avait commencé à parler de votre projet — on continue ?",
     texte:
       "Hey, je suis l’assistant de Killian. Je suis là pour répondre à vos questions, ou vous mettre en relation rapidement avec lui.",
     relance:
@@ -69,6 +76,8 @@ const INVITATIONS = {
     ],
   },
   vitrine: {
+    texteRetour:
+      "Content de vous revoir. Vous étiez sur l’offre site vitrine : vous avez pu y voir plus clair ?",
     texte:
       "Vous regardez l’offre site vitrine. Le 500 € affiché est un point de départ, pas un forfait : dites-moi ce que vous faites, et je vous raconte à quoi ça ressemblerait.",
     relance:
@@ -80,6 +89,8 @@ const INVITATIONS = {
     ],
   },
   boutique: {
+    texteRetour:
+      "Content de vous revoir. Vous regardiez la boutique en ligne — c’est toujours d’actualité ?",
     texte:
       "Vous regardez la boutique en ligne. Le 800 € affiché est un ordre de grandeur : tout dépend de ce que vous vendez. Vous vendez quoi, aujourd’hui ?",
     relance:
@@ -91,6 +102,8 @@ const INVITATIONS = {
     ],
   },
   rdv: {
+    texteRetour:
+      "Content de vous revoir. Vous vous renseigniez sur la prise de rendez-vous — on reprend ?",
     texte:
       "Vous regardez la prise de rendez-vous. Vous gérez vos rendez-vous à la main en ce moment ?",
     relance:
@@ -102,6 +115,8 @@ const INVITATIONS = {
     ],
   },
   realisations: {
+    texteRetour:
+      "Content de vous revoir. Vous étiez sur les réalisations — quelque chose vous a plu ?",
     texte:
       "Ces sites, c’est le travail de Killian. Vous cherchez un style, ou vous voulez voir ce que ça donne dans votre métier ?",
     relance:
@@ -113,6 +128,8 @@ const INVITATIONS = {
     ],
   },
   apropos: {
+    texteRetour:
+      "Content de vous revoir. Vous vouliez en savoir plus sur Killian — je peux répondre.",
     texte:
       "Vous voulez en savoir plus sur Killian ? Une question sur sa façon de travailler, ou vous préférez qu’on parle de votre projet ?",
     relance:
@@ -161,6 +178,30 @@ function effacer(cle) {
   }
 }
 
+/* Lit la fiche du visiteur, la met à jour, et rend ce qu'il faut savoir :
+   est-ce qu'il revient, combien de fois, depuis quand. */
+function visiter() {
+  const maintenant = Date.now();
+  let fiche = null;
+  try {
+    fiche = JSON.parse(lire(CLE_VISITEUR) || "null");
+  } catch {
+    fiche = null;
+  }
+  const neuve =
+    fiche && typeof fiche.premiere === "number"
+      ? fiche
+      : { premiere: maintenant, visites: 0 };
+  neuve.visites = Number(neuve.visites || 0) + 1;
+  neuve.derniere = maintenant;
+  ecrire(CLE_VISITEUR, JSON.stringify(neuve));
+  return {
+    revient: neuve.visites > 1,
+    visites: neuve.visites,
+    jours: Math.max(0, Math.floor((maintenant - neuve.premiere) / 86400000)),
+  };
+}
+
 function dejaOuverte() {
   const quand = Number(lire(CLE_OUVERTE));
   return Number.isFinite(quand) && quand > 0 && Date.now() - quand < TRENTE_JOURS;
@@ -197,12 +238,12 @@ const ERREURS = {
 
 /* Hors du composant : l'appel et l'attente ne sont pas du rendu, et les
    fonctions impures (horloge, hasard) n'ont rien à y faire. */
-async function demanderReponse(session, message, page) {
+async function demanderReponse(session, message, page, retour) {
   const depart = performance.now();
   const reponse = await fetch("/api/chat", {
     method: "POST",
     headers: { "content-type": "application/json", accept: "application/json" },
-    body: JSON.stringify({ session, message, page }),
+    body: JSON.stringify({ session, message, page, retour }),
   });
   const donnees = await reponse.json().catch(() => null);
   const reel = performance.now() - depart;
@@ -249,6 +290,7 @@ export function Assistant() {
   const [invitation, setInvitation] = useState(false);
   const [invitationSortie, setInvitationSortie] = useState(false);
   const [pastille, setPastille] = useState(false);
+  const [visiteur, setVisiteur] = useState({ revient: false, visites: 1, jours: 0 });
 
   const session = useRef(null);
   const panneau = useRef(null);
@@ -265,6 +307,12 @@ export function Assistant() {
   useEffect(() => {
     ouvertRef.current = ouvert;
   }, [ouvert]);
+
+  /* Une seule fois par chargement : on note le passage et on retient s'il
+     s'agit d'un habitué. */
+  useEffect(() => {
+    setVisiteur(visiter());
+  }, []);
 
   /* Le focus va dans le champ à l'ouverture — seulement sur desktop : sur
      mobile, le clavier surgirait par-dessus la feuille. */
@@ -462,7 +510,8 @@ export function Assistant() {
       const { statut, ok, donnees, reel } = await demanderReponse(
         session.current,
         texte,
-        clePage
+        clePage,
+        visiteur.revient ? { visites: visiteur.visites, jours: visiteur.jours } : null
       );
 
       if (ok && donnees?.ok && typeof donnees.reply === "string") {
@@ -533,6 +582,9 @@ export function Assistant() {
      commencé ; ensuite il se fige, et le changement de page s'annonce par un
      message ajouté à la fin. */
   const invite = INVITATIONS[messages.length === 0 ? clePage : pageArrivee.current];
+  /* Quelqu'un qui revient n'a pas droit au même accueil : il connaît déjà le
+     site, et le lui dire évite de repartir de zéro. */
+  const accueil = visiteur.revient && invite.texteRetour ? invite.texteRetour : invite.texte;
 
   return (
     <>
@@ -628,7 +680,7 @@ export function Assistant() {
           >
             <div className="asst-ligne asst-ligne--assistant">
               <Avatar taille={28} />
-              <p className="asst-bulle asst-bulle--assistant">{invite.texte}</p>
+              <p className="asst-bulle asst-bulle--assistant">{accueil}</p>
             </div>
 
             {messages.length === 0 && !erreur && (

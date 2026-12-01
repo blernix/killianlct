@@ -6,6 +6,8 @@
 // ([[RECAP]]{...}[[/RECAP]]) que ce module transforme en email + Telegram à Killian.
 
 const crypto = require('node:crypto');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const MODEL = process.env.DEEPSEEK_MODEL || 'deepseek-flash';
 const DS_KEY = process.env.DEEPSEEK_API_KEY;
@@ -34,7 +36,7 @@ const PAGES = {
   apropos: "la page « à propos »",
 };
 
-function notePage(page, avant) {
+function notePage(page, avant, retour) {
   const ou = PAGES[page];
   if (!ou) return "";
   let note =
@@ -49,6 +51,11 @@ function notePage(page, avant) {
       "\nIl vient de passer de " + PAGES[avant] + " à " + ou +
       " sans rien dire de plus. S'il pose une question, tiens compte de ce nouveau contexte" +
       " sans commenter longuement sa navigation.";
+  }
+  if (retour) {
+    note +=
+      "\nC'est la " + retour.visites + "e visite de ce visiteur (première il y a " + retour.jours +
+      " jour(s)). Tu peux le reconnaître en une demi-phrase, sans être familier ni présumer qu'il se souvient de toi.";
   }
   return note;
 }
@@ -126,6 +133,23 @@ Merci Marc, je transmets tout ça à Killian : il revient vers vous rapidement.
 [[RECAP]]{"nom":"Marc Dupont","email":"marc.dupont@exemple.fr","telephone":"","besoin":"être trouvé sur Google, arrêter de rater des appels","metier":"plombier","ville":"Pointe-à-Pitre","type":"vitrine","notes":"aucun site aujourd'hui"}[[/RECAP]]
 
 Le bloc n'apparaît qu'une fois, à la fin, et le visiteur ne le voit jamais. Laisse "telephone" vide s'il ne l'a pas donné, et "type" à "autre" si le besoin ne rentre pas dans les trois premiers.`;
+
+/* Journal des échanges. Une ligne JSON par tour, écrite sans bloquer la
+ * réponse. Sert au bilan quotidien : ce que les gens demandent, sur quelle
+ * page, et combien repartent sans laisser de coordonnées.
+ * L'adresse IP n'est jamais écrite en clair, seulement son empreinte tronquée. */
+const JOURNAL_DIR = process.env.CHAT_JOURNAL || '/opt/api-email/journal';
+
+function journaliser(ligne) {
+  try {
+    const jour = new Date().toISOString().slice(0, 10);
+    fs.mkdirSync(JOURNAL_DIR, { recursive: true });
+    fs.appendFileSync(path.join(JOURNAL_DIR, jour + '.jsonl'), JSON.stringify(ligne) + '\n');
+  } catch (err) {
+    // Un journal qui échoue ne doit jamais empêcher de répondre.
+    console.error(JSON.stringify({ chat: 'journal_error', error: String(err).slice(0, 120) }));
+  }
+}
 
 const sessions = new Map(); // id -> { msgs, turns, ip, created, recap }
 const ipMsgs = new Map(); // ip -> [ts]
@@ -299,6 +323,11 @@ async function handleChat(req, res, ip) {
 
   const sessionId = clean(body.session).slice(0, 64);
   const pageDemandee = clean(body.page);
+  /* Le visiteur qui revient : le front envoie un compteur, jamais une identité. */
+  const retour =
+    body.retour && typeof body.retour === 'object' && Number(body.retour.visites) > 1
+      ? { visites: Math.min(Number(body.retour.visites) || 0, 999), jours: Math.min(Number(body.retour.jours) || 0, 3650) }
+      : null;
   const page = Object.prototype.hasOwnProperty.call(PAGES, pageDemandee)
     ? pageDemandee
     : null;
@@ -335,7 +364,7 @@ async function handleChat(req, res, ip) {
   let answer;
   try {
     answer = await callModel([
-      { role: 'system', content: SYSTEM_PROMPT + notePage(session.page, pageAvant) },
+      { role: 'system', content: SYSTEM_PROMPT + notePage(session.page, pageAvant, retour) },
       ...session.msgs,
     ]);
   } catch (err) {
@@ -376,6 +405,17 @@ async function handleChat(req, res, ip) {
       );
     });
   }
+
+  journaliser({
+    ts: new Date().toISOString(),
+    s: sessionId.slice(0, 8),
+    page: session.page || null,
+    retour: retour ? retour.visites : 0,
+    tour: session.turns,
+    q: message.slice(0, 300),
+    r: answer.slice(0, 400),
+    recap: recapSent,
+  });
 
   if (recapSent) {
     // Conclusion imposée par le serveur : le modèle ne doit pas poser une question
