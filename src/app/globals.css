@@ -676,6 +676,12 @@ section[id] {
   flex-direction: column;
   align-items: flex-start;
 }
+.hero-texte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
 /* Titre principal : la même échelle que les pages intérieures (--titre-1).
    L'accueil élargit sa colonne de texte à 30ch pour que le titre tienne en
    deux lignes malgré le corps plus grand : c'est la composition qui s'adapte,
@@ -4348,13 +4354,24 @@ body {
   display: none;
 }
 @media (min-width: 1000px) {
+  /* Deux colonnes : le texte à gauche, l'archipel à droite. Plus de position
+     absolue — à 1440 px la carte frôlait le texte (2 px d'écart). */
+  .hero-in {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(24px, 3.4vw, 56px);
+  }
+  .hero-texte {
+    flex: 0 1 580px;
+    min-width: 0;
+  }
   .carte-guadeloupe {
     display: block;
-    position: absolute;
-    top: 50%;
-    right: calc((100vw - var(--maxw)) / 2 + var(--pad));
-    width: clamp(340px, 33vw, 500px);
-    transform: translateY(-50%);
+    position: static;
+    flex: 0 0 auto;
+    width: clamp(320px, 27vw, 440px);
+    transform: none;
     pointer-events: none;
   }
   .carte-guadeloupe svg {

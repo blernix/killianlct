@@ -30,6 +30,7 @@ export default function Accueil() {
       {/* ---------------------------------------------------------------- héros */}
       <section className="hero">
         <div className="hero-in">
+          <div className="hero-texte">
           <Revele as="p" className="label">
             Killian Lecrut · développeur web indépendant · Guadeloupe
           </Revele>
@@ -87,10 +88,10 @@ export default function Accueil() {
             </a>
             {" "}: pas de formulaire, je réponds moi-même.
           </Revele>
+          </div>
 
+          <CarteGuadeloupe />
         </div>
-
-        <CarteGuadeloupe />
 
       </section>
 
