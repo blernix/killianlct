@@ -4321,10 +4321,13 @@ body {
   width: 100%;
 }
 @media (max-width: 760px) {
-  /* Sur un écran de téléphone, 100 % de la hauteur couperait le texte : on
-     laisse le héros respirer, sans le contraindre. */
+  /* Le héros occupe l'écran aussi sur téléphone. Le contenu (601 px mesurés
+     à 390 px de large) tient largement dans les 769 px utiles : c'est la
+     marge qui se répartit, pas le texte qui se coupe. Sur un petit écran, la
+     hauteur minimale ne joue plus et le héros reprend sa hauteur naturelle. */
   .hero {
-    min-height: auto;
+    padding-top: 10px;
+    padding-bottom: 18px;
   }
 }
 
