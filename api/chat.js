@@ -140,10 +140,34 @@ Le bloc n'apparaît qu'une fois, à la fin, et le visiteur ne le voit jamais. La
  * L'adresse IP n'est jamais écrite en clair, seulement son empreinte tronquée. */
 const JOURNAL_DIR = process.env.CHAT_JOURNAL || '/opt/api-email/journal';
 
+const JOURNAL_JOURS = 90; // ce qui est écrit ici ne reste pas indéfiniment
+
+/* Le ménage : une fois par jour, on efface les fichiers plus vieux que la
+ * durée annoncée dans la politique de confidentialité. Une durée annoncée
+ * qu'on n'applique pas est un mensonge. */
+let dernierMenage = '';
+function menageJournal() {
+  try {
+    const limite = Date.now() - JOURNAL_JOURS * 86400000;
+    for (const fichier of fs.readdirSync(JOURNAL_DIR)) {
+      if (!/^\d{4}-\d{2}-\d{2}\.jsonl$/.test(fichier)) continue;
+      if (new Date(fichier.slice(0, 10)).getTime() < limite) {
+        fs.unlinkSync(path.join(JOURNAL_DIR, fichier));
+      }
+    }
+  } catch {
+    /* rien : le ménage ne doit jamais gêner une réponse */
+  }
+}
+
 function journaliser(ligne) {
   try {
     const jour = new Date().toISOString().slice(0, 10);
     fs.mkdirSync(JOURNAL_DIR, { recursive: true });
+    if (dernierMenage !== jour) {
+      dernierMenage = jour;
+      menageJournal();
+    }
     fs.appendFileSync(path.join(JOURNAL_DIR, jour + '.jsonl'), JSON.stringify(ligne) + '\n');
   } catch (err) {
     // Un journal qui échoue ne doit jamais empêcher de répondre.

@@ -105,13 +105,29 @@ export default function Page() {
 
           <h2>L’assistant du site</h2>
           <p>
-            La fenêtre « Assistant » envoie vos messages à <strong>DeepSeek</strong>
-            (sous-traitant, serveurs hors Union européenne) pour rédiger la
-            réponse, et les coordonnées que vous laissez (nom, email, besoin) sont
-            transmises à <strong>Brevo</strong> puis à Killian. Finalité : répondre
-            à votre demande. Conservation : 12 mois. Base légale : votre
-            consentement, matérialisé par le fait d’écrire dans la fenêtre. Ces
-            messages ne servent à rien d’autre : pas de profilage, pas de revente.
+            La fenêtre « Assistant » envoie vos messages à{" "}
+            <strong>DeepSeek</strong> (sous-traitant, serveurs hors Union
+            européenne) pour rédiger la réponse. Les coordonnées que vous laissez
+            (nom, email, besoin) sont transmises à <strong>Brevo</strong> puis à
+            Killian. Finalité : répondre à votre demande. Base légale : votre
+            consentement, matérialisé par le fait d’écrire dans la fenêtre.
+          </p>
+          <p>
+            Chaque échange est aussi conservé sur mon serveur, dans un journal :
+            la question, la réponse, la page d’où elle vient et l’heure. Cela sert
+            à comprendre ce qui est demandé, et à améliorer les réponses. Aucune
+            adresse IP n’y est écrite en clair, l’identifiant de conversation ne
+            permet pas de remonter jusqu’à vous, et les coordonnées ne sont
+            jamais jointes. Conservation : 90 jours, puis suppression
+            automatique. Ces échanges ne servent à rien d’autre : pas de
+            profilage, pas de revente, pas de publicité.
+          </p>
+          <p>
+            Enfin, votre navigateur garde une fiche locale : un identifiant
+            anonyme, la date du premier passage et le nombre de visites. Elle sert
+            uniquement à vous saluer si vous revenez, et n’est jamais transmise
+            avec une identité. Vous pouvez l’effacer à tout moment en supprimant
+            les données du site dans votre navigateur.
           </p>
 
           <h2>Les polices et les images</h2>
