@@ -12,6 +12,7 @@ import { GrilleAvis } from "@/components/site/CarteAvis";
 import { BlocFaq, Deroulement } from "@/components/site/BlocFaq";
 import { BlocSituations } from "@/components/site/BlocSituations";
 import { JsonLd } from "@/components/site/JsonLd";
+import { CarteGuadeloupe } from "@/components/site/CarteGuadeloupe";
 import { faqPage } from "@/content/donnees-structurees";
 
 export const metadata = {
@@ -88,6 +89,8 @@ export default function Accueil() {
           </Revele>
 
         </div>
+
+        <CarteGuadeloupe />
 
       </section>
 

@@ -4342,3 +4342,47 @@ body {
     opacity: 1;
   }
 }
+
+/* --- L'archipel dans le héros --------------------------------------------- */
+.carte-guadeloupe {
+  display: none;
+}
+@media (min-width: 1000px) {
+  .carte-guadeloupe {
+    display: block;
+    position: absolute;
+    top: 50%;
+    right: calc((100vw - var(--maxw)) / 2 + var(--pad));
+    width: clamp(340px, 33vw, 500px);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .carte-guadeloupe svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    display: block;
+  }
+  /* Les îles se posent l'une après l'autre, les plus grandes d'abord. */
+  .carte-guadeloupe .ile {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: ile-pose 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(0.5s + var(--i) * 0.11s);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes ile-pose {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carte-guadeloupe .ile {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
