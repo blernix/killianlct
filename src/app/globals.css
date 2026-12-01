@@ -474,9 +474,10 @@ section[id] {
     visibility 0.22s;
   z-index: 55;
 }
-.nav-deroulant[data-ouvert="true"] .sous-menu,
-.nav-deroulant:hover .sous-menu,
-.nav-deroulant:focus-within .sous-menu {
+/* L'ouverture ne dépend que de l'état React, donc du même booléen qui pilote
+   aria-expanded. Avant, le survol ouvrait en CSS pendant que aria-expanded
+   restait à « false » : un lecteur d'écran annonçait un menu fermé, ouvert. */
+.nav-deroulant[data-ouvert="true"] .sous-menu {
   opacity: 1;
   visibility: visible;
   transform: none;
@@ -4099,9 +4100,11 @@ body {
 
 /* Ti-Boutik garde SES couleurs, même sur le site de KIKDEV : c'est un produit
    à part, et la tache verte dit « ceci n'est pas une offre, c'est un outil ».
-   Vert de marque ti-boutik (#16a34a), texte blanc, contraste 3,9:1 en gras. */
+   Vert ti-boutik, texte blanc. #16a34a ne donnait que 3,3:1 avec du blanc —
+   sous le seuil de 4,5 pour un texte de 16 px. #15803d monte à 5,0:1 et reste
+   le vert de la marque, celui du bouton survolé. */
 .btn-tiboutik {
-  background: #16a34a;
+  background: #15803d;
   color: #ffffff;
   border-color: #15803d;
   box-shadow:
@@ -4110,7 +4113,7 @@ body {
 }
 .btn-tiboutik:hover,
 .btn-tiboutik:focus-visible {
-  background: #15803d;
+  background: #166534;
   color: #ffffff;
 }
 

@@ -134,5 +134,13 @@ export function article(articleData, urlPage) {
     publisher: { "@id": `${BASE}/#personne` },
     mainEntityOfPage: `${BASE}${urlPage}`,
     inLanguage: "fr-FR",
+    /* Google demande une image pour un article : sans elle, pas d'aperçu riche.
+       On prend celle de l'article, sinon la carte de partage du site. */
+    image: articleData.featuredImage
+      ? `${BASE}${articleData.featuredImage}`
+      : `${BASE}/og-image.jpg`,
+    ...(articleData.tags && articleData.tags.length
+      ? { keywords: articleData.tags.join(", ") }
+      : {}),
   };
 }

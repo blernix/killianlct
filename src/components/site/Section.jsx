@@ -18,9 +18,14 @@ export function Section({
   marque = null,
 }) {
   const avecEntete = entete && (label || titre || chapo);
+  /* Un lecteur d'écran peut sauter de section en section si chacune porte un
+     nom. On l'accroche au titre, quand il y en a un et que la section a un
+     identifiant (celles qui se visitent par ancre). */
+  const idTitre = id && titre ? `${id}-titre` : undefined;
   return (
     <section
       id={id}
+      aria-labelledby={idTitre}
       className={`sect${avecEntete ? " sect--entete" : ""}${teinte ? " sect--teinte" : ""} ${className}`.trim()}
     >
       {/* Le numéro en très grand, en filigrane derrière l'en-tête : il remplit la
@@ -51,7 +56,7 @@ export function Section({
                 <Marque nom={marque} />
               </span>
             )}
-            {titre && <h2>{titre}</h2>}
+            {titre && <h2 id={idTitre}>{titre}</h2>}
             {chapo && <p>{chapo}</p>}
           </Revele>
         )}

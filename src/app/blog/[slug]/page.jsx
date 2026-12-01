@@ -18,15 +18,36 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
   if (!article) return { title: "Article introuvable" };
+  /* Le titre du haut de page reste long et évocateur ; celui de Google doit
+     tenir en une ligne, sinon il est coupé au milieu d'un mot. */
+  const titreSeo = article.titreSeo || article.title;
+  const description = article.resumeSeo || article.excerpt;
   return {
-    title: article.title,
-    description: article.excerpt,
+    title: titreSeo,
+    description,
     alternates: { canonical: `/blog/${slug}/` },
     openGraph: {
-      title: article.title,
-      description: article.excerpt,
+      title: titreSeo,
+      description,
       type: "article",
       publishedTime: article.date,
+      url: `${site.url}/blog/${slug}/`,
+      siteName: site.nom,
+      locale: "fr_FR",
+      images: [
+        {
+          url: "/og-image.jpg",
+          width: 1200,
+          height: 630,
+          alt: article.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: titreSeo,
+      description,
+      images: ["/og-image.jpg"],
     },
   };
 }

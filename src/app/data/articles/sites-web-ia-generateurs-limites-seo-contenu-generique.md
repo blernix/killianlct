@@ -1,5 +1,6 @@
 ---
 title: "Un site généré par IA : ce qui marche, et ce qui coûte cher"
+titreSeo: "Un site généré par IA : ce qui coûte cher"
 slug: "sites-web-ia-generateurs-limites-seo-contenu-generique"
 date: "2026-11-12"
 author: "Killian Lecrut"
@@ -7,6 +8,7 @@ authorRole: "Développeur web indépendant"
 category: "conseils"
 tags: ["IA", "contenu", "référencement", "site vitrine"]
 excerpt: "Un générateur peut sortir une page en dix minutes. Voilà ce qu'il fait bien, ce qu'il fait mal, et le moment où ça vous coûte plus que de partir d'une page blanche."
+resumeSeo: "Un générateur sort une page en dix minutes. Ce qu'il fait bien, ce qu'il fait mal, et le moment où il coûte plus cher qu'une page blanche."
 featuredImage: "/shots/lea.webp"
 readingTime: "6 min"
 ---

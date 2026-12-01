@@ -7,7 +7,7 @@ import { filAriane } from "@/content/donnees-structurees";
 export const metadata = {
   title: "Politique de confidentialité",
   description:
-    "Quelles données ce site collecte, pourquoi, combien de temps, et comment faire valoir vos droits : mesure d’audience sans cookie, formulaire de contact transmis par Brevo.",
+    "Quelles données ce site collecte, pourquoi, combien de temps, et comment faire valoir vos droits : mesure d’audience sans cookie, formulaire de contact.",
   alternates: { canonical: "/confidentialite/" },
 };
 

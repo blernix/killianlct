@@ -62,11 +62,22 @@ export const metadata = {
     siteName: site.nom,
     locale: "fr_FR",
     type: "website",
+    /* Carte de partage : elle se fabrique ici, pas au hasard chez WhatsApp.
+       Sans elle, un lien partagé s'affiche en texte nu. */
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Un site qui vous ressemble, que l’on trouve — killian-lecrut.com",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: site.titre,
     description: site.description,
+    images: ["/og-image.jpg"],
   },
   // Marque : anneau moka + « kl » (tracés purs, aucune police). L'anneau est moka
   // sur les onglets clairs, tout crème sur les onglets sombres ; les bitmap sont

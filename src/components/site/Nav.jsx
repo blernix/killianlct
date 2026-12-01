@@ -158,6 +158,8 @@ export function Nav() {
               className="nav-deroulant"
               ref={zoneOffres}
               data-ouvert={offresOuvertes}
+              onMouseEnter={() => setOffresOuvertes(true)}
+              onMouseLeave={() => setOffresOuvertes(false)}
             >
               <button
                 type="button"

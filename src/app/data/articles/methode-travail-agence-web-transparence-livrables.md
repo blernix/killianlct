@@ -1,5 +1,6 @@
 ---
 title: "Comment je travaille : ce que vous voyez, ce que vous recevez"
+titreSeo: "Comment je travaille, concrètement"
 slug: "methode-travail-agence-web-transparence-livrables"
 date: "2026-11-20"
 author: "Killian Lecrut"

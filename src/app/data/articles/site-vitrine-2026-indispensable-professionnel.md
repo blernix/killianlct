@@ -1,5 +1,6 @@
 ---
 title: "Un site vitrine, à quoi ça sert vraiment (et quand ça ne sert à rien)"
+titreSeo: "Un site vitrine : à quoi ça sert vraiment"
 slug: "site-vitrine-2026-indispensable-professionnel"
 date: "2026-11-27"
 author: "Killian Lecrut"
@@ -7,6 +8,7 @@ authorRole: "Développeur web indépendant"
 category: "site vitrine"
 tags: ["site vitrine", "profession libérale", "artisan", "commerçant", "référencement local"]
 excerpt: "Un site vitrine ne sert pas à « exister sur internet ». Il sert à répondre aux questions qu'on vous pose au téléphone, et à éviter d'appeler quand on n'a pas envie d'appeler."
+resumeSeo: "Un site vitrine ne sert pas à « exister sur internet ». Il sert à répondre aux questions qu'on vous pose au téléphone, avant même l'appel."
 featuredImage: "/shots/universclean.webp"
 readingTime: "5 min"
 ---
