@@ -60,55 +60,67 @@ const INVITATIONS = {
   accueil: {
     texte:
       "Hey, je suis l’assistant de Killian. Je suis là pour répondre à vos questions, ou vous mettre en relation rapidement avec lui.",
+    relance:
+      "Vous êtes revenu à l’accueil. On reprend où on en était ?",
     suggestions: [
-      "Je ne sais pas encore ce qu’il me faut",
-      "Mon site est dépassé",
+      "Je ne sais pas quel site il me faut",
+      "Mon site actuel est daté",
       "Je veux être trouvé sur Google",
     ],
   },
   vitrine: {
     texte:
-      "Vous regardez l’offre site vitrine. Je peux vous dire ce qui est compris, combien de temps ça prend, ou ce que ça donnerait pour votre activité.",
+      "Vous regardez l’offre site vitrine. Le 500 € affiché est un point de départ, pas un forfait : dites-moi ce que vous faites, et je vous raconte à quoi ça ressemblerait.",
+    relance:
+      "Je vois que vous êtes passé à l’offre site vitrine. Vous hésitez encore, ou vous regardez juste à quoi ça ressemble ?",
     suggestions: [
-      "Qu’est-ce qui est compris dans les 500 € ?",
-      "Combien de temps pour un site ?",
-      "Je pourrai le modifier moi-même ?",
+      "Pourquoi ce n’est pas un prix fixe ?",
+      "Je ne sais pas combien de pages il me faut",
+      "Je peux avoir un devis ?",
     ],
   },
   boutique: {
     texte:
-      "Vous regardez l’offre boutique en ligne. Je peux vous expliquer le panier, les paiements et le stock — ou vous dire si Ti-Boutik suffirait.",
+      "Vous regardez la boutique en ligne. Le 800 € affiché est un ordre de grandeur : tout dépend de ce que vous vendez. Vous vendez quoi, aujourd’hui ?",
+    relance:
+      "Vous regardez maintenant la boutique en ligne. C’est vendre en ligne qui vous intéresse, ou vous comparez encore ?",
     suggestions: [
-      "Comment mes clients commandent ?",
-      "Et si j’ai peu de produits ?",
-      "Qui gère le stock ?",
+      "Je vends déjà via WhatsApp",
+      "J’ai peu de produits",
+      "Comment je suis payé ?",
     ],
   },
   rdv: {
     texte:
-      "Vous regardez l’offre prise de rendez-vous. Je peux vous dire comment l’agenda se synchronise et ce que vos clients voient.",
+      "Vous regardez la prise de rendez-vous. Vous gérez vos rendez-vous à la main en ce moment ?",
+    relance:
+      "Je vois que vous êtes sur la prise de rendez-vous. Vous avez beaucoup de demandes à gérer vous-même ?",
     suggestions: [
-      "Comment ça marche avec mon agenda ?",
-      "Un client peut annuler seul ?",
-      "Et l’acompte, c’est obligatoire ?",
+      "Je gère tout par téléphone",
+      "Je perds des rendez-vous",
+      "Ça se branche sur mon agenda ?",
     ],
   },
   realisations: {
     texte:
-      "Ces sites, c’est le travail de Killian. Je peux vous raconter comment il a procédé, ou voir ce qui conviendrait à votre activité.",
+      "Ces sites, c’est le travail de Killian. Vous cherchez un style, ou vous voulez voir ce que ça donne dans votre métier ?",
+    relance:
+      "Vous êtes passé aux réalisations. Vous cherchez un style, ou vous voulez voir ce que ça donne dans votre métier ?",
     suggestions: [
-      "Combien de temps pour un site comme ça ?",
-      "Vous travaillez aussi hors Guadeloupe ?",
       "Je veux un site dans cet esprit",
+      "Vous travaillez hors Guadeloupe ?",
+      "Combien de temps pour un site ?",
     ],
   },
   apropos: {
     texte:
-      "Vous voulez en savoir plus sur Killian ? Je peux répondre, ou vous mettre en relation directement si c’est plus simple.",
+      "Vous voulez en savoir plus sur Killian ? Une question sur sa façon de travailler, ou vous préférez qu’on parle de votre projet ?",
+    relance:
+      "Vous êtes sur la page à propos. Une question sur la façon dont Killian travaille ?",
     suggestions: [
       "Il travaille seul ?",
       "Comment se passe un projet ?",
-      "Je veux lui parler",
+      "Je veux qu’il me rappelle",
     ],
   },
 };
@@ -226,7 +238,7 @@ export function Assistant() {
      décalage d'hydratation, et le changement de page est suivi. */
   const chemin = (usePathname() || "/").replace(/\/+$/, "") || "/";
   const clePage = contexteDePage(chemin) || "accueil";
-  const invite = INVITATIONS[clePage];
+
   const [ouvert, setOuvert] = useState(false);
   const [messages, setMessages] = useState([]);
   const [saisie, setSaisie] = useState("");
@@ -246,6 +258,9 @@ export function Assistant() {
   const ouvertRef = useRef(false);
   const nbEnvoyes = useRef(0);
   const invitationMontree = useRef(false);
+  /* La page d'arrivée : le premier message ne doit pas changer derrière le
+     visiteur s'il navigue en cours de discussion. */
+  const pageArrivee = useRef(clePage);
 
   useEffect(() => {
     ouvertRef.current = ouvert;
@@ -261,6 +276,18 @@ export function Assistant() {
       return () => clearTimeout(t);
     }
   }, [ouvert]);
+
+  /* Le visiteur a changé de page alors qu'il discutait : la conversation ne
+     repart pas de zéro, mais une phrase dit où il est arrivé. Sans cela, le
+     premier message changeait et la suite restait sur l'ancienne page. */
+  const pagePrecedente = useRef(clePage);
+  useEffect(() => {
+    const avant = pagePrecedente.current;
+    pagePrecedente.current = clePage;
+    if (avant === clePage || !ouvert || messages.length === 0) return;
+    const relance = INVITATIONS[clePage] && INVITATIONS[clePage].relance;
+    if (relance) setMessages((actuels) => [...actuels, { role: "assistant", texte: relance }]);
+  }, [clePage, ouvert, messages.length]);
 
   /* Le fil suit la conversation. */
   useEffect(() => {
@@ -501,6 +528,11 @@ export function Assistant() {
       envoyer(saisie);
     }
   };
+
+  /* Le premier message suit la page tant que la conversation n'a pas
+     commencé ; ensuite il se fige, et le changement de page s'annonce par un
+     message ajouté à la fin. */
+  const invite = INVITATIONS[messages.length === 0 ? clePage : pageArrivee.current];
 
   return (
     <>

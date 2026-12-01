@@ -2663,6 +2663,9 @@ section[id] {
 
 .asst-fil {
   flex: 1 1 auto;
+  /* Sans min-height: 0, un enfant de flex en colonne refuse de rétrécir :
+     le contenu poussait le panneau au lieu de défiler dedans. */
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   display: flex;
