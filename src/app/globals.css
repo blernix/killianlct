@@ -359,21 +359,15 @@ section[id] {
   font-size: 1.02rem;
   min-height: 44px;
 }
+/* La marque : le monogramme « kl » de Fraunces italique dans son cercle au
+   crayon, tracé une fois pour toutes (public/marque-kl.svg). C'était avant un
+   carré sombre avec deux lettres tapées en CSS — le logo existait, il n'était
+   simplement pas branché. */
 .brand .seal {
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
   flex: none;
-  background: linear-gradient(160deg, var(--brun-fonce), var(--ink));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 3px 6px -2px rgba(41, 28, 14, 0.6);
-  display: grid;
-  place-items: center;
-  color: var(--cream-hi);
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 0.92rem;
+  display: block;
 }
 .nav-links {
   display: flex;

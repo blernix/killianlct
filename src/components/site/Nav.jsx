@@ -140,9 +140,13 @@ export function Nav() {
       <header className="nav" data-masquee={masquee ? "true" : "false"}>
         <div className="nav-in">
           <Link className="brand" href="/" aria-label={`${site.nom} — accueil`}>
-            <span className="seal" aria-hidden="true">
-              kl
-            </span>
+            <img
+              className="seal"
+              src="/marque-kl.svg"
+              alt=""
+              width="34"
+              height="34"
+            />
             <span className="brand-name">{site.nom}</span>
           </Link>
 
@@ -241,9 +245,13 @@ export function Nav() {
       >
         <div className="menu-top">
           <span className="brand">
-            <span className="seal" aria-hidden="true">
-              kl
-            </span>
+            <img
+              className="seal"
+              src="/marque-kl.svg"
+              alt=""
+              width="34"
+              height="34"
+            />
             <span className="brand-name">{site.nom}</span>
           </span>
           <button
