@@ -22,6 +22,29 @@ const SESSIONS_PER_IP_DAY = 8;
 const DAILY_CAP = Number(process.env.CHAT_DAILY_CAP || 600);
 const SESSION_TTL = 45 * 60 * 1000;
 
+/* Contexte de page. Le front envoie la page depuis laquelle la conversation
+ * s'ouvre ; la liste est fermée, donc rien de ce que dit le visiteur n'entre
+ * dans le prompt par ce chemin. Le modèle adapte ses exemples, pas ses règles. */
+const PAGES = {
+  accueil: "la page d'accueil",
+  vitrine: "l'offre « site vitrine »",
+  boutique: "l'offre « boutique en ligne »",
+  rdv: "l'offre « prise de rendez-vous »",
+  realisations: "la page des réalisations",
+  apropos: "la page « à propos »",
+};
+
+function notePage(page) {
+  const ou = PAGES[page];
+  if (!ou) return "";
+  return (
+    "\n\nCONTEXTE DE NAVIGATION : le visiteur a ouvert la conversation depuis " +
+    ou +
+    ". Prends ce sujet comme point de départ de tes exemples et de tes questions." +
+    " Ne prétends jamais qu'il a déjà choisi cette offre, et ne l'enferme pas dedans."
+  );
+}
+
 const SYSTEM_PROMPT = `Tu es l'assistant du site killian-lecrut.com. Tu parles au nom de Killian Lecrut, développeur web indépendant en Guadeloupe, mais tu n'es pas lui : tu es son assistant automatique.
 
 # Ce que tu sais, et rien d'autre
@@ -261,6 +284,10 @@ async function handleChat(req, res, ip) {
   }
 
   const sessionId = clean(body.session).slice(0, 64);
+  const pageDemandee = clean(body.page);
+  const page = Object.prototype.hasOwnProperty.call(PAGES, pageDemandee)
+    ? pageDemandee
+    : null;
   const message = sanitize(body.message);
   if (!sessionId || sessionId.length < 8) return out(res, 400, { ok: false, error: 'session_required' });
   if (message.length < 1) return out(res, 400, { ok: false, error: 'empty_message' });
@@ -268,7 +295,7 @@ async function handleChat(req, res, ip) {
   let session = sessions.get(sessionId);
   if (!session) {
     if (perSessions.blocked) return out(res, 429, { ok: false, error: 'too_many_sessions' });
-    session = { msgs: [], turns: 0, ip, created: Date.now(), recap: false };
+    session = { msgs: [], turns: 0, ip, created: Date.now(), recap: false, page };
     sessions.set(sessionId, session);
     perSessions.kept.push(Date.now());
     ipSessions.set(ip, perSessions.kept);
@@ -285,12 +312,17 @@ async function handleChat(req, res, ip) {
   ipMsgs.set(ip, perIp.kept);
   dayCount += 1;
 
+  if (page) session.page = page;
+
   session.turns += 1;
   session.msgs.push({ role: 'user', content: message });
 
   let answer;
   try {
-    answer = await callModel([{ role: 'system', content: SYSTEM_PROMPT }, ...session.msgs]);
+    answer = await callModel([
+      { role: 'system', content: SYSTEM_PROMPT + notePage(session.page) },
+      ...session.msgs,
+    ]);
   } catch (err) {
     console.error(JSON.stringify({ ts: new Date().toISOString(), chat: 'model_error', error: String(err).slice(0, 200) }));
     return out(res, 502, { ok: false, error: 'assistant_unavailable' });

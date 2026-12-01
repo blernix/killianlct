@@ -2656,7 +2656,6 @@ section[id] {
 .asst-fermer:focus-visible,
 .asst-suggestion:focus-visible,
 .asst-envoyer:focus-visible,
-.asst-invitation-discuter:focus-visible,
 .asst-invitation-fermer:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
@@ -2975,82 +2974,138 @@ section[id] {
 .asst-invitation {
   position: fixed;
   right: max(18px, env(safe-area-inset-right));
+  /* 12 px au-dessus du bouton : la bulle a l'air posée dessus, pas à côté. */
   bottom: calc(154px + env(safe-area-inset-bottom));
   z-index: 47;
-  width: min(260px, calc(100vw - 36px));
+  width: min(280px, calc(100vw - 36px));
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 8px 10px;
-  padding: 12px 12px 10px;
+  padding: 12px 10px 12px 12px;
   border-radius: 18px;
   border: 1px solid var(--line-soft);
   background: var(--card);
   box-shadow: 0 14px 34px rgba(41, 28, 14, 0.2);
-  animation: asst-invitation-entree 0.3s var(--ease);
+  cursor: pointer;
+  /* Elle sort du bouton : le point d'origine est en bas à droite. */
+  transform-origin: 92% 118%;
+  animation: asst-invitation-sort 0.42s cubic-bezier(0.2, 1.24, 0.4, 1);
+  transition: box-shadow 0.2s var(--ease);
 }
-@keyframes asst-invitation-entree {
+/* La queue : un petit triangle qui pointe vers le bouton. Deux carrés
+   superposés, l'un pour le fond, l'autre pour le contour. */
+.asst-invitation::after {
+  content: "";
+  position: absolute;
+  right: 26px;
+  bottom: -7px;
+  width: 13px;
+  height: 13px;
+  background: var(--card);
+  border-right: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  transform: rotate(45deg);
+  border-radius: 0 0 3px 0;
+}
+.asst-invitation:hover {
+  box-shadow: 0 16px 40px rgba(41, 28, 14, 0.26);
+}
+@keyframes asst-invitation-sort {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(14px) scale(0.42);
+  }
+  60% {
+    opacity: 1;
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
+/* Le retour : elle rentre dans le bouton, comme elle en est sortie. */
+.asst-invitation--rentre {
+  animation: asst-invitation-rentre 0.26s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+  pointer-events: none;
+}
+@keyframes asst-invitation-rentre {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.45);
+  }
+}
 .asst-invitation p {
   flex: 1 1 0;
   margin: 0;
   font-size: 0.86rem;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--ink);
 }
-.asst-invitation-actions {
-  flex: 1 1 100%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-}
-.asst-invitation-discuter {
-  min-height: 34px;
-  padding: 6px 14px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--brown);
-  color: var(--cream-hi);
-  font: inherit;
-  font-size: 0.84rem;
-  cursor: pointer;
-}
-.asst-invitation-discuter:hover {
-  background: var(--brown-deep);
-}
 .asst-invitation-fermer {
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
+  margin: -4px -2px 0 0;
   display: grid;
   place-items: center;
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--brown);
+  color: var(--brown-muted, var(--muted));
   cursor: pointer;
 }
 .asst-invitation-fermer:hover {
   background: var(--surface);
   color: var(--ink);
 }
+
+/* La pastille : le message attend, sans insister. Elle survit au
+   rechargement et au changement de page jusqu'à l'ouverture. */
+.asst-bouton[data-pastille="true"]::after {
+  content: "1";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--brown);
+  background: var(--cream-hi);
+  color: var(--brown-deep, var(--brown));
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+  animation: asst-pastille-pose 0.4s cubic-bezier(0.2, 1.3, 0.4, 1) 0.08s both;
+}
+@keyframes asst-pastille-pose {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (max-width: 700px) {
   .asst-invitation {
     right: max(14px, env(safe-area-inset-right));
     bottom: calc(144px + env(safe-area-inset-bottom));
+    width: min(268px, calc(100vw - 32px));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .asst-invitation {
+  .asst-invitation,
+  .asst-invitation--rentre,
+  .asst-bouton[data-pastille="true"]::after {
     animation: none;
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
 import { Avatar } from "./Avatar";
 import { umami, useFlottantEtat } from "./use-flottant";
@@ -21,17 +22,6 @@ import { umami, useFlottantEtat } from "./use-flottant";
  * d'innerHTML, donc pas d'injection possible depuis la réponse du modèle.
  */
 
-const ACCUEIL =
-  "Bonjour, je suis l’assistant de Killian. Qu’est-ce que vous faites, et qu’est-ce qui vous amène ?";
-
-/* Des amorces ouvertes : elles aident à parler sans ranger le visiteur dans une
-   case. Le serveur ne propose plus de catalogue, l'interface non plus. */
-const SUGGESTIONS = [
-  "Je ne sais pas encore ce qu’il me faut",
-  "Mon site est dépassé",
-  "Je veux être trouvé sur Google",
-];
-
 const CLE_SESSION = "chat-session";
 // Le serveur coupe a 600 caracteres (MAX_CHARS dans api/chat.js) : on aligne
 // pour que le refus arrive avant l'envoi, pas apres.
@@ -44,14 +34,131 @@ const DELAI_PREMIER = 1800;
 const DELAI_MARGE = 300;
 const DELAI_ALEATOIRE = 700;
 
-/* Invitation proactive. Solliciter sans harceler : une fois, puis silence. */
-const CLE_VUE = "assistant-invitation-vue"; // localStorage : 30 jours
-const CLE_VUE_SESSION = "assistant-invitation-vue-session"; // sessionStorage : l'onglet
+/* Invitation proactive.
+ *
+ * Le principe : elle sort de la bulle, elle parle, puis elle rentre et laisse
+ * une pastille. Elle ne revient pas tant que la fenêtre n'a pas été ouverte.
+ *
+ * Trois états, stockés côté navigateur pour survivre au rechargement et au
+ * changement de page :
+ *   - rien : l'invitation peut encore sortir ;
+ *   - pastille : elle est sortie puis rentrée, une notification attend ;
+ *   - ouverte : le visiteur a discuté, on ne le sollicite plus (30 jours).
+ */
+const INVITATION_APRES = 5000; // ms avant que la bulle sorte
+const INVITATION_DUREE = 9000; // ms avant qu'elle rentre
+const INVITATION_SORTIE = 260; // ms de l'animation de retour
+const CLE_OUVERTE = "assistant-ouverte"; // localStorage : date de la première ouverture
+const CLE_PASTILLE = "assistant-pastille"; // localStorage : une notification attend
+const CLE_PAGE = "assistant-page"; // localStorage : la page qui a invité
 const TRENTE_JOURS = 30 * 24 * 60 * 60 * 1000;
-const INVITATION_TEXTE = "Une question ? Je peux vous aider à y voir plus clair.";
-const INVITATION_DELAI_ARTICLE = 70000; // pages où le visiteur lit
-const INVITATION_DELAI_ACCUEIL = 100000;
-const INVITATION_DEFILE = 0.4; // 40 % de la hauteur défilable
+
+/* Ce que l'assistant dit selon la page où la bulle sort, et les questions
+   qu'il propose. La porte d'entrée change le vocabulaire, pas le discours :
+   on parle de panier sur la boutique, de créneaux sur les rendez-vous. */
+const INVITATIONS = {
+  accueil: {
+    texte:
+      "Hey, je suis l’assistant de Killian. Je suis là pour répondre à vos questions, ou vous mettre en relation rapidement avec lui.",
+    suggestions: [
+      "Je ne sais pas encore ce qu’il me faut",
+      "Mon site est dépassé",
+      "Je veux être trouvé sur Google",
+    ],
+  },
+  vitrine: {
+    texte:
+      "Vous regardez l’offre site vitrine. Je peux vous dire ce qui est compris, combien de temps ça prend, ou ce que ça donnerait pour votre activité.",
+    suggestions: [
+      "Qu’est-ce qui est compris dans les 500 € ?",
+      "Combien de temps pour un site ?",
+      "Je pourrai le modifier moi-même ?",
+    ],
+  },
+  boutique: {
+    texte:
+      "Vous regardez l’offre boutique en ligne. Je peux vous expliquer le panier, les paiements et le stock — ou vous dire si Ti-Boutik suffirait.",
+    suggestions: [
+      "Comment mes clients commandent ?",
+      "Et si j’ai peu de produits ?",
+      "Qui gère le stock ?",
+    ],
+  },
+  rdv: {
+    texte:
+      "Vous regardez l’offre prise de rendez-vous. Je peux vous dire comment l’agenda se synchronise et ce que vos clients voient.",
+    suggestions: [
+      "Comment ça marche avec mon agenda ?",
+      "Un client peut annuler seul ?",
+      "Et l’acompte, c’est obligatoire ?",
+    ],
+  },
+  realisations: {
+    texte:
+      "Ces sites, c’est le travail de Killian. Je peux vous raconter comment il a procédé, ou voir ce qui conviendrait à votre activité.",
+    suggestions: [
+      "Combien de temps pour un site comme ça ?",
+      "Vous travaillez aussi hors Guadeloupe ?",
+      "Je veux un site dans cet esprit",
+    ],
+  },
+  apropos: {
+    texte:
+      "Vous voulez en savoir plus sur Killian ? Je peux répondre, ou vous mettre en relation directement si c’est plus simple.",
+    suggestions: [
+      "Il travaille seul ?",
+      "Comment se passe un projet ?",
+      "Je veux lui parler",
+    ],
+  },
+};
+
+/* Sur quelles pages la bulle sort, et avec quel discours. Ailleurs (contact,
+   pages légales), on ne sollicite pas : le visiteur y est déjà en démarche. */
+function contexteDePage(chemin) {
+  if (chemin === "/services/site-vitrine") return "vitrine";
+  if (chemin === "/services/boutique-en-ligne") return "boutique";
+  if (chemin === "/services/prise-de-rendez-vous") return "rdv";
+  if (chemin === "/realisations") return "realisations";
+  if (chemin === "/a-propos") return "apropos";
+  if (chemin === "/") return "accueil";
+  return null;
+}
+
+/* localStorage peut être bloqué (navigation privée stricte) : toutes les
+   lectures et écritures passent par ici, et un échec ne casse rien. */
+function lire(cle) {
+  try {
+    return window.localStorage.getItem(cle);
+  } catch {
+    return null;
+  }
+}
+function ecrire(cle, valeur) {
+  try {
+    window.localStorage.setItem(cle, valeur);
+  } catch {
+    /* rien : le site fonctionne sans mémoire */
+  }
+}
+function effacer(cle) {
+  try {
+    window.localStorage.removeItem(cle);
+  } catch {
+    /* rien */
+  }
+}
+
+function dejaOuverte() {
+  const quand = Number(lire(CLE_OUVERTE));
+  return Number.isFinite(quand) && quand > 0 && Date.now() - quand < TRENTE_JOURS;
+}
+
+const cheminCourant = () =>
+  (typeof window === "undefined" ? "/" : window.location.pathname).replace(
+    /\/+$/,
+    ""
+  ) || "/";
 
 const ERREURS = {
   quota: {
@@ -78,12 +185,12 @@ const ERREURS = {
 
 /* Hors du composant : l'appel et l'attente ne sont pas du rendu, et les
    fonctions impures (horloge, hasard) n'ont rien à y faire. */
-async function demanderReponse(session, message) {
+async function demanderReponse(session, message, page) {
   const depart = performance.now();
   const reponse = await fetch("/api/chat", {
     method: "POST",
     headers: { "content-type": "application/json", accept: "application/json" },
-    body: JSON.stringify({ session, message }),
+    body: JSON.stringify({ session, message, page }),
   });
   const donnees = await reponse.json().catch(() => null);
   const reel = performance.now() - depart;
@@ -112,59 +219,14 @@ function identifiantSession() {
   }
 }
 
-function invitationDejaVue() {
-  try {
-    const vu = window.localStorage.getItem(CLE_VUE);
-    if (vu) {
-      const ecoule = Date.now() - Number(vu);
-      if (Number.isFinite(ecoule) && ecoule < TRENTE_JOURS) return true;
-    }
-  } catch {
-    /* localStorage bloqué : on s'appuie sur le drapeau de session */
-  }
-  try {
-    if (window.sessionStorage.getItem(CLE_VUE_SESSION)) return true;
-  } catch {
-    /* rien */
-  }
-  return false;
-}
-
-function marquerInvitationVue() {
-  try {
-    window.localStorage.setItem(CLE_VUE, String(Date.now()));
-  } catch {
-    /* rien */
-  }
-  try {
-    window.sessionStorage.setItem(CLE_VUE_SESSION, "1");
-  } catch {
-    /* rien */
-  }
-}
-
-/* Sur quelles pages la question se pose ? Ailleurs, on ne sollicite pas. */
-function typeDePage(chemin) {
-  if (chemin === "/contact") return "aucune";
-  if (chemin === "/") return "accueil";
-  if (
-    chemin === "/realisations" ||
-    chemin === "/a-propos" ||
-    chemin.startsWith("/services/")
-  ) {
-    return "lecture";
-  }
-  return "aucune";
-}
-
-function defilementSuffisant() {
-  const hauteur = document.documentElement.scrollHeight - window.innerHeight;
-  if (hauteur <= 0) return true;
-  return window.scrollY / hauteur >= INVITATION_DEFILE;
-}
-
 export function Assistant() {
   const { defile, masque } = useFlottantEtat();
+  /* La page décide du vocabulaire de l'invitation et du premier message.
+     usePathname est résolu au rendu, côté serveur comme côté client : pas de
+     décalage d'hydratation, et le changement de page est suivi. */
+  const chemin = (usePathname() || "/").replace(/\/+$/, "") || "/";
+  const clePage = contexteDePage(chemin) || "accueil";
+  const invite = INVITATIONS[clePage];
   const [ouvert, setOuvert] = useState(false);
   const [messages, setMessages] = useState([]);
   const [saisie, setSaisie] = useState("");
@@ -173,6 +235,8 @@ export function Assistant() {
   const [bloque, setBloque] = useState(false);
   const [recap, setRecap] = useState(false);
   const [invitation, setInvitation] = useState(false);
+  const [invitationSortie, setInvitationSortie] = useState(false);
+  const [pastille, setPastille] = useState(false);
 
   const session = useRef(null);
   const panneau = useRef(null);
@@ -203,51 +267,71 @@ export function Assistant() {
     if (fil.current) fil.current.scrollTop = fil.current.scrollHeight;
   }, [messages, envoi, erreur, recap]);
 
-  /* Invitation : un seul essai par chargement de page, une fois par session,
-     jamais dans les 30 jours qui suivent une fermeture. */
+  /* La bulle rentre dans le bouton : on joue la sortie, puis on la retire et
+     on allume la pastille. La pastille survit au rechargement. */
+  const replierInvitation = useCallback(() => {
+    invitationMontree.current = false;
+    setInvitationSortie(true);
+    ecrire(CLE_PASTILLE, "1");
+    setTimeout(() => {
+      setInvitation(false);
+      setInvitationSortie(false);
+      setPastille(true);
+    }, INVITATION_SORTIE);
+  }, []);
+
+  /* Invitation : elle sort après quelques secondes, rentre toute seule, et
+     laisse une pastille. Une fois la fenêtre ouverte, on ne sollicite plus.
+     Tout passe par localStorage : un rechargement ou un changement de page
+     n'efface ni la pastille ni le fait d'avoir déjà discuté. */
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
-    const chemin = window.location.pathname.replace(/\/+$/, "") || "/";
-    const page = typeDePage(chemin);
-    if (page === "aucune" || invitationDejaVue()) return undefined;
+    const page = contexteDePage(cheminCourant());
+    if (!page || dejaOuverte() || ouvertRef.current) return undefined;
 
-    let echeance = false;
-    let affichee = false;
+    /* La pastille était restée d'une visite précédente : on la remet tout de
+       suite, sans rejouer l'animation. */
+    if (lire(CLE_PASTILLE) === "1") {
+      setPastille(true);
+      return undefined;
+    }
 
-    const montrer = () => {
-      if (affichee || ouvertRef.current) return;
-      affichee = true;
-      /* La session retient qu'elle a été vue : même en cas de rechargement,
-         pas de seconde invitation dans le même onglet. */
-      try {
-        window.sessionStorage.setItem(CLE_VUE_SESSION, "1");
-      } catch {
-        /* rien */
+    let rentree = null;
+    let ecouteDefilement = null;
+
+    /* Sur téléphone, la bulle tomberait pile sur les boutons du héros : elle
+       attend que le visiteur ait passé le premier écran. Cacher le bouton qui
+       vend pour annoncer un assistant serait une drôle d'idée. */
+    const surTelephone = () => window.matchMedia("(max-width: 700px)").matches;
+    const premier_Ecran_Passe = () => window.scrollY >= window.innerHeight * 0.85;
+
+    const sortir = () => {
+      if (ouvertRef.current) return;
+      if (surTelephone() && !premier_Ecran_Passe()) {
+        if (!ecouteDefilement) {
+          ecouteDefilement = () => {
+            if (!premier_Ecran_Passe()) return;
+            window.removeEventListener("scroll", ecouteDefilement);
+            ecouteDefilement = null;
+            sortir();
+          };
+          window.addEventListener("scroll", ecouteDefilement, { passive: true });
+        }
+        return;
       }
+      ecrire(CLE_PAGE, page);
       invitationMontree.current = true;
       setInvitation(true);
       umami("assistant-invitation-affichee");
+      /* Elle se retire d'elle-même, en laissant la notification. */
+      rentree = setTimeout(() => replierInvitation(), INVITATION_DUREE);
     };
 
-    const verifier = () => {
-      if (!echeance || affichee || ouvertRef.current) return;
-      if (page === "lecture" && !defilementSuffisant()) return;
-      montrer();
-    };
-
-    const minuterie = setTimeout(() => {
-      echeance = true;
-      verifier();
-    }, page === "lecture" ? INVITATION_DELAI_ARTICLE : INVITATION_DELAI_ACCUEIL);
-
-    /* Sur les pages de lecture, il faut aussi 40 % de défilement : on guette
-       plutôt que de renoncer, le visiteur peut défiler après l'échéance. */
-    if (page === "lecture") {
-      window.addEventListener("scroll", verifier, { passive: true });
-    }
+    const minuterie = setTimeout(sortir, INVITATION_APRES);
     return () => {
       clearTimeout(minuterie);
-      window.removeEventListener("scroll", verifier);
+      if (rentree) clearTimeout(rentree);
+      if (ecouteDefilement) window.removeEventListener("scroll", ecouteDefilement);
     };
   }, []);
 
@@ -274,19 +358,18 @@ export function Assistant() {
     session.current = session.current || identifiantSession();
     /* Si le visiteur ouvre la fenêtre de lui-même alors que l'invitation est
        affichée, elle a fait son travail : elle disparaît, et ne revient pas. */
-    if (invitationMontree.current) {
-      invitationMontree.current = false;
-      setInvitation(false);
-      marquerInvitationVue();
-    }
+    invitationMontree.current = false;
+    setInvitation(false);
+    setInvitationSortie(false);
+    setPastille(false);
+    ecrire(CLE_OUVERTE, String(Date.now()));
+    effacer(CLE_PASTILLE);
     setOuvert(true);
     umami("assistant-ouvert");
   };
 
   const fermerInvitation = () => {
-    invitationMontree.current = false;
-    setInvitation(false);
-    marquerInvitationVue();
+    replierInvitation();
   };
 
   const repondreInvitation = () => {
@@ -351,7 +434,8 @@ export function Assistant() {
     try {
       const { statut, ok, donnees, reel } = await demanderReponse(
         session.current,
-        texte
+        texte,
+        clePage
       );
 
       if (ok && donnees?.ok && typeof donnees.reply === "string") {
@@ -424,12 +508,19 @@ export function Assistant() {
         type="button"
         ref={bouton}
         className="asst-bouton"
-        data-visible={defile || ouvert || invitation ? "true" : "false"}
-        aria-label="Ouvrir l’assistant"
+        data-visible={
+          defile || ouvert || invitation || pastille ? "true" : "false"
+        }
+        data-pastille={pastille ? "true" : "false"}
+        aria-label={
+          pastille
+            ? "Ouvrir l’assistant — un message vous attend"
+            : "Ouvrir l’assistant"
+        }
         aria-expanded={ouvert}
         aria-controls="fenetre-assistant"
         title="Assistant"
-        tabIndex={defile || ouvert || invitation ? 0 : -1}
+        tabIndex={defile || ouvert || invitation || pastille ? 0 : -1}
         onClick={() => (ouvert ? fermer() : ouvrir())}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -441,28 +532,26 @@ export function Assistant() {
       </button>
 
       {invitation && !masque && (
-        <div className="asst-invitation" role="status">
-          <Avatar taille={32} tete />
-          <p>{INVITATION_TEXTE}</p>
-          <div className="asst-invitation-actions">
-            <button
-              type="button"
-              className="asst-invitation-discuter"
-              onClick={repondreInvitation}
-            >
-              Discuter
-            </button>
-            <button
-              type="button"
-              className="asst-invitation-fermer"
-              aria-label="Masquer l’invitation"
-              onClick={fermerInvitation}
-            >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
-            </button>
-          </div>
+        <div
+          className={`asst-invitation${invitationSortie ? " asst-invitation--rentre" : ""}`}
+          role="status"
+          onClick={repondreInvitation}
+        >
+          <Avatar taille={30} tete />
+          <p>{invite.texte}</p>
+          <button
+            type="button"
+            className="asst-invitation-fermer"
+            aria-label="Masquer l’invitation"
+            onClick={(evenement) => {
+              evenement.stopPropagation();
+              fermerInvitation();
+            }}
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
         </div>
       )}
 
@@ -507,12 +596,12 @@ export function Assistant() {
           >
             <div className="asst-ligne asst-ligne--assistant">
               <Avatar taille={28} />
-              <p className="asst-bulle asst-bulle--assistant">{ACCUEIL}</p>
+              <p className="asst-bulle asst-bulle--assistant">{invite.texte}</p>
             </div>
 
             {messages.length === 0 && !erreur && (
               <div className="asst-suggestions">
-                {SUGGESTIONS.map((suggestion) => (
+                {invite.suggestions.map((suggestion) => (
                   <button
                     key={suggestion}
                     type="button"
