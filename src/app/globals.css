@@ -359,15 +359,16 @@ section[id] {
   font-size: 1.02rem;
   min-height: 44px;
 }
-/* La marque : le monogramme « kl » de Fraunces italique dans son cercle au
-   crayon, tracé une fois pour toutes (public/marque-kl.svg). C'était avant un
-   carré sombre avec deux lettres tapées en CSS — le logo existait, il n'était
+/* La marque : le sceau moka retenu (V1 de la planche du 28/11), « kl » crème en
+   Fraunces italique, chevrons en pied (public/marque-kl.svg). C'était avant un
+   simple carré CSS avec deux lettres tapées — le logo existait, il n'était
    simplement pas branché. */
 .brand .seal {
   width: 34px;
   height: 34px;
   flex: none;
   display: block;
+  filter: drop-shadow(0 1px 1px rgba(41, 28, 14, 0.18));
 }
 .nav-links {
   display: flex;
