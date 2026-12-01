@@ -96,7 +96,7 @@ export function PageService({ offreId }) {
             {offre.situation.texte}
           </Revele>
           <Revele delai={80} className="signes-bloc">
-            <p className="label">Vous vous reconnaissez ?</p>
+            <p className="label">Vous vous reconnaissez ?</p>
             <ul className="signes">
               {offre.situation.signes.map((signe) => (
                 <li key={signe}>{signe}</li>

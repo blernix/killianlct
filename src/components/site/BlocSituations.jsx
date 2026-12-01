@@ -42,7 +42,7 @@ export function BlocSituations() {
       label="Votre situation"
       titre={
         <>
-          L’une de ces situations <span className="serif">est la vôtre ?</span>
+          L’une de ces situations <span className="serif">est la vôtre ?</span>
         </>
       }
       chapo="Peu importe où vous en êtes : il y a plusieurs façons de répondre à votre besoin. Racontez-moi votre histoire, et on regarde ensemble ce qu’il vous faut."

@@ -105,7 +105,7 @@ export default function Accueil() {
         marque="etoile"
         label="Offres"
         teinte
-        titre={<>Combien je facture<span className="serif"> ?</span></>}
+        titre={<>Combien je facture<span className="serif"> ?</span></>}
         chapo="Un site internet sert le plus souvent à trois choses : montrer votre activité, permettre à vos clients de commander ce que vous vendez, et prendre des rendez-vous pour une prestation. Ces trois offres suivent ces trois objectifs — et ce ne sont pas des cases : chaque besoin est différent, on part de la plus proche et on l’ajuste au vôtre."
       >
         <div className="offers">
@@ -303,7 +303,7 @@ export default function Accueil() {
         <Revele className="tib tib--clair">
           <p className="label">Contact</p>
           <h2>
-            Vous ne savez pas encore ce qu’il vous faut ?{" "}
+            Vous ne savez pas encore ce qu’il vous faut ?{" "}
             <span className="serif">C’est normal.</span>
           </h2>
           <p>

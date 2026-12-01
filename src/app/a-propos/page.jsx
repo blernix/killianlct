@@ -166,7 +166,7 @@ export default function Page() {
         <Revele className="tib tib--clair">
           <p className="label">Contact</p>
           <h2>
-            Un projet en tête ? <span className="serif">Parlons-en.</span>
+            Un projet en tête ? <span className="serif">Parlons-en.</span>
           </h2>
           <p>
             Un appel de 30 minutes, gratuit et sans engagement : on regarde ce

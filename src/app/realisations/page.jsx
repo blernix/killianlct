@@ -62,7 +62,7 @@ export default function Page() {
 
       <Section entete={false}>
         <Revele className="tib tib--clair">
-          <p className="label">Et le vôtre ?</p>
+          <p className="label">Et le vôtre ?</p>
           <h2>
             Votre métier n’est pas dans la liste.{" "}
             <span className="serif">C’est normal.</span>
