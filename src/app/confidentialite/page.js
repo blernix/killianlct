@@ -103,6 +103,17 @@ export default function Page() {
             donc pas de bandeau de consentement.
           </p>
 
+          <h2>La relecture de navigation</h2>
+          <p>
+            Pour comprendre où une page perd ses lecteurs, une partie des visites
+            est enregistrée sous forme de relecture anonyme : le défilement, les
+            clics et les mouvements dans la page. Aucune adresse IP n’est
+            conservée, le contenu saisi dans un formulaire est masqué, et cet
+            enregistrement ne quitte pas mon serveur. Il ne sert à aucune
+            publicité et ne permet pas de vous reconnaître d’une visite à
+            l’autre.
+          </p>
+
           <h2>L’assistant du site</h2>
           <p>
             La fenêtre « Assistant » envoie vos messages à{" "}

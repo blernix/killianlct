@@ -117,11 +117,19 @@ export default function RootLayout({ children }) {
           type="image/svg+xml"
           media="(prefers-color-scheme: dark)"
         />
-        {/* Mesure d'audience Umami, sans cookie. Pas de session replay :
-            enregistrer une visite demande un consentement, la mesure non. */}
+        {/* Mesure d'audience Umami, sans cookie. La relecture de navigation
+            (recorder.js) est activée : elle est anonyme — pas d'IP conservée,
+            champs de formulaire masqués — et ne sert qu'à voir où une page
+            perd ses lecteurs. Mentionnée dans la page confidentialité. */}
         <Script
           id="umami-analytics"
           src="https://analytique.killian-lecrut.com/script.js"
+          data-website-id="5a20d280-097c-4c88-b6a5-614ac5fa30a1"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="umami-recorder"
+          src="https://analytique.killian-lecrut.com/recorder.js"
           data-website-id="5a20d280-097c-4c88-b6a5-614ac5fa30a1"
           strategy="afterInteractive"
         />
