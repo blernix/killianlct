@@ -120,7 +120,13 @@ export default function RootLayout({ children }) {
         {/* Mesure d'audience Umami, sans cookie. La relecture de navigation
             (recorder.js) est activée : elle est anonyme — pas d'IP conservée,
             champs de formulaire masqués — et ne sert qu'à voir où une page
-            perd ses lecteurs. Mentionnée dans la page confidentialité. */}
+            perd ses lecteurs. Mentionnée dans la page confidentialité.
+
+            DÉSACTIVÉE À LA MAIN pendant le chantier de refonte : les visites
+            de Killian sur refonte.killian-lecrut.com ne doivent pas entrer
+            dans les statistiques du site en ligne. On réactive en retirant
+            les deux commentaires autour des balises, avant la mise en ligne. */}
+        {/*
         <Script
           id="umami-analytics"
           src="https://analytique.killian-lecrut.com/script.js"
@@ -133,6 +139,7 @@ export default function RootLayout({ children }) {
           data-website-id="5a20d280-097c-4c88-b6a5-614ac5fa30a1"
           strategy="afterInteractive"
         />
+        */}
         <JsonLd donnees={grapheGlobal()} />
       </head>
       <body>

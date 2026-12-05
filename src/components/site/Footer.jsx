@@ -31,6 +31,7 @@ export function Footer() {
             <Link href="/realisations">Réalisations</Link>
             <Link href="/a-propos">À propos</Link>
             <Link href="/blog">Journal</Link>
+            <Link href="/ti-boutik">Ti-Boutik</Link>
             <Link href="/mentions-legales">Mentions légales</Link>
             <Link href="/confidentialite">Confidentialité</Link>
             <a href={site.linkedin} target="_blank" rel="noopener noreferrer">

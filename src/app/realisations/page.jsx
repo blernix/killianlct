@@ -58,6 +58,27 @@ export default function Page() {
           Une adresse morte est retirée de cette page : elle ne s’invente pas. Si
           un lien ne répond pas, dites-le-moi.
         </Revele>
+
+        {/* Une septième entrée, mais pas un site client : le seul logiciel
+            que Killian exploite lui-même. Sa place est ici — c'est une
+            réalisation — mais il ne se mélange pas aux six autres. */}
+        <Revele className="tb-produit">
+          <p className="label">Produit · Logiciel</p>
+          <h2>
+            Ti-Boutik, <span className="serif">mon propre produit.</span>
+          </h2>
+          <p>
+            Onze modèles de boutique en ligne pour les commerçants des Antilles :
+            39 € par mois, aucune commission, une dizaine de minutes pour la
+            mettre en route. Ce n’est pas un site livré à un client — je
+            l’exploite et je le maintiens.
+          </p>
+          <div className="btn-row">
+            <Bouton href="/ti-boutik" variante="solid">
+              Comment il est né
+            </Bouton>
+          </div>
+        </Revele>
       </Section>
 
       <Section entete={false}>
