@@ -211,6 +211,13 @@ export function Nav() {
               </ul>
             </div>
 
+            {/* Le produit à côté des offres : c'est une autre porte, pas un
+                service. Sans lui dans la barre, la page n'existait que pour
+                qui descendait jusqu'au pied de page. */}
+            <Link href="/ti-boutik" aria-current={actif("/ti-boutik") ? "page" : undefined}>
+              Ti-Boutik
+            </Link>
+
             <Link href="/a-propos" aria-current={actif("/a-propos") ? "page" : undefined}>
               À propos
             </Link>
@@ -292,6 +299,10 @@ export function Nav() {
               </li>
             </ul>
           </div>
+
+          <Link href="/ti-boutik" onClick={fermer}>
+            Ti-Boutik
+          </Link>
 
           <Link href="/a-propos" onClick={fermer}>
             À propos
