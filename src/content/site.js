@@ -27,6 +27,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/killian-lecrut-a80336176/",
   malt: "https://www.malt.fr/profile/killianlecrut",
   tiBoutik: "https://ti-boutik.fr",
+  tiBoutikModeles: "https://ti-boutik.fr/modeles",
   url: "https://killian-lecrut.com",
   titre:
     "Killian Lecrut — développeur web indépendant en Guadeloupe",

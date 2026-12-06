@@ -177,21 +177,21 @@ export default function Page() {
             ouverte — à son nom, pas au mien.
           </p>
         </Revele>
-        <Revele delai={80} className="tb-large">
-          <figure className="tb-fig">
-            <img
-              src="/shots/ti-boutik-trois.webp"
-              alt="Trois des onze modèles de boutique Ti-Boutik côte à côte : diner rétro, terminal néon et bistrot nature"
-              width="1206"
-              height="798"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>
-              Trois des onze modèles — même produit, même commerçant, trois
-              univers.
-            </figcaption>
-          </figure>
+        <Revele delai={80}>
+          <a
+            className="tb-modeles"
+            href={site.tiBoutikModeles}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="tb-modeles-label">Les onze modèles</span>
+            <span className="tb-modeles-titre">
+              Les voir en vrai, avec leur carte et leurs prix
+            </span>
+            <span className="tb-modeles-fleche" aria-hidden="true">
+              →
+            </span>
+          </a>
         </Revele>
       </Section>
 

@@ -4559,6 +4559,73 @@ body {
   border-top: 1px solid var(--line-soft);
 }
 
+/* Renvoi vers les onze modèles : une carte cliquable, pas un lien bleu perdu
+   dans un paragraphe. L'image des trois boutiques ne montrait rien de ce que
+   le produit sait faire — celle-ci envoie là où on peut cliquer. */
+.tb-modeles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 28px;
+  align-items: center;
+  max-width: 720px;
+  margin-top: clamp(26px, 3vw, 40px);
+  padding: 22px 26px;
+  color: var(--brown-deep);
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.tb-modeles-label {
+  grid-column: 1;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--brown-mid);
+  text-transform: uppercase;
+}
+
+.tb-modeles-titre {
+  grid-column: 1;
+  font-family: var(--font-gloock), Georgia, serif;
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  line-height: 1.25;
+  color: var(--brown-deep);
+  text-wrap: balance;
+}
+
+.tb-modeles-fleche {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--brown-deep);
+  transition: transform 0.22s ease;
+}
+
+.tb-modeles:hover {
+  background: var(--cream-hi);
+  border-color: rgba(90, 56, 46, 0.34);
+  box-shadow: var(--shadow-raise);
+}
+
+.tb-modeles:hover .tb-modeles-fleche {
+  transform: translateX(7px);
+}
+
+.tb-modeles:focus-visible {
+  outline: 2px solid var(--brown-deep);
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .tb-modeles {
+    gap: 4px 16px;
+    padding: 18px 20px;
+  }
+}
+
 .tb-large {
   margin-top: 28px;
 }
@@ -4946,9 +5013,10 @@ body {
 }
 
 .tw-legende {
-  max-width: 68ch;
-  margin: 12px 0 0;
+  max-width: 66ch;
+  margin: 26px 0 0;
   font-size: 0.88rem;
+  line-height: 1.6;
   color: var(--brown-mid);
 }
 
