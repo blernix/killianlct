@@ -251,7 +251,7 @@ export default function Page() {
             C’est l’inverse qui s’est produit. Trop de réglages, et Ti-Boutik ne
             ressemble plus à une application qui aide à gérer un commerce : il
             ressemble à un éditeur de sites, avec un catalogue d’options à
-            remplir. Le commerçant se noie, ferme l’onglet, rappelle son neveu.
+            remplir.
           </p>
           <p>
             Ce que j’ai gardé : chaque modèle a une vraie personnalité, et c’est
