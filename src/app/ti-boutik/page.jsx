@@ -90,16 +90,24 @@ export default function Page() {
             </p>
           </Revele>
           {/* La marque accompagne le récit sur grand écran seulement : sur
-              téléphone elle volerait la première ligne au texte. */}
+              téléphone elle volerait la première ligne au texte. Elle est
+              cliquable et mène au site du produit. */}
           <figure className="tb-logo">
-            <img
-              src="/marque/ti-boutik.webp"
-              alt="Logo Ti-Boutik : un sac de courses dont le bas devient une bulle de discussion"
-              width="512"
-              height="512"
-              loading="lazy"
-              decoding="async"
-            />
+            <a
+              href={site.tiBoutik}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ti-Boutik — ouvrir ti-boutik.fr"
+            >
+              <img
+                src="/marque/ti-boutik.webp"
+                alt="Logo Ti-Boutik : un sac de courses dont le bas devient une bulle de discussion"
+                width="512"
+                height="512"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
           </figure>
         </div>
       </Section>
@@ -186,7 +194,7 @@ export default function Page() {
           >
             <span className="tb-modeles-label">Les onze modèles</span>
             <span className="tb-modeles-titre">
-              Les voir en vrai, avec leur carte et leurs prix
+              Ouvrir les onze modèles, un par un
             </span>
             <span className="tb-modeles-fleche" aria-hidden="true">
               →

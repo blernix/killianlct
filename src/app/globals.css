@@ -4514,6 +4514,21 @@ body {
     margin: 0;
   }
 
+  .tb-logo a {
+    display: block;
+    border-radius: 32px;
+    transition: transform 0.25s ease;
+  }
+
+  .tb-logo a:hover {
+    transform: translateY(-4px);
+  }
+
+  .tb-logo a:focus-visible {
+    outline: 2px solid var(--brown-deep);
+    outline-offset: 6px;
+  }
+
   .tb-logo img {
     display: block;
     width: 100%;
