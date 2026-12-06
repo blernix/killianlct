@@ -4489,6 +4489,38 @@ body {
   margin-top: var(--para-espace);
 }
 
+/* Le récit de Ti-Boutik et sa marque : côte à côte sur grand écran,
+   jamais sur téléphone (là, le logo volerait la première ligne du texte). */
+.tb-recit {
+  display: block;
+}
+
+.tb-logo {
+  display: none;
+}
+
+@media (min-width: 980px) {
+  .tb-recit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(150px, 16vw, 220px);
+    gap: clamp(40px, 6vw, 88px);
+    align-items: start;
+  }
+
+  .tb-logo {
+    position: sticky;
+    top: 120px;
+    display: block;
+    margin: 0;
+  }
+
+  .tb-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
 .tb-fig-duo {
   display: grid;
   grid-template-columns: 1.55fr 0.85fr;

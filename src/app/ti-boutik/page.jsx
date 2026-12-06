@@ -55,39 +55,53 @@ export default function Page() {
           </>
         }
       >
-        <Revele className="tb-texte">
-          <p>
-            Je suis allé démarcher une cliente pour sa crêperie, à Saint-Claude.
-            Après une rapide discussion, elle se dit ouverte à un site pour
-            promouvoir son activité. On prend rendez-vous quelques jours plus
-            tard, pour lui montrer des maquettes.
-          </p>
-          <p>
-            Une des maquettes l’arrête : elle a un panier. On peut commander
-            depuis le site, et la commande arrive sur son WhatsApp, déjà
-            rédigée.
-          </p>
-          <p>
-            L’idée lui plaît immédiatement. Mais ce n’est plus un site pour
-            promouvoir son activité qu’elle veut — c’est un outil pour organiser
-            son travail, et un nouveau canal pour trouver des clients : la
-            commande en ligne.
-          </p>
-          <p>
-            On discute, on écrit le contrat, et je me mets au travail. Paiement
-            en ligne, règles sur les boissons alcoolisées, horaires à respecter,
-            recommandations de produits, options de taille, ingrédients
-            supplémentaires. Tout ce qu’un vrai commerce exige et qu’une
-            maquette ne montre pas.
-          </p>
-          <p>
-            Une fois le site livré, je me suis fixé un objectif : que n’importe
-            quel commerçant puisse avoir la même chose, réglée selon son métier,
-            prête en dix minutes et sans moi. J’ai repris les exigences de ma
-            cliente — ce qui compte pour une professionnelle — et j’en ai fait
-            un produit.
-          </p>
-        </Revele>
+        <div className="tb-recit">
+          <Revele className="tb-texte">
+            <p>
+              Je suis allé démarcher une cliente pour sa crêperie, à Saint-Claude.
+              Après une rapide discussion, elle se dit ouverte à un site pour
+              promouvoir son activité. On prend rendez-vous quelques jours plus
+              tard, pour lui montrer des maquettes.
+            </p>
+            <p>
+              Une des maquettes l’arrête : elle a un panier. On peut commander
+              depuis le site, et la commande arrive sur son WhatsApp, déjà
+              rédigée.
+            </p>
+            <p>
+              L’idée lui plaît immédiatement. Mais ce n’est plus un site pour
+              promouvoir son activité qu’elle veut — c’est un outil pour organiser
+              son travail, et un nouveau canal pour trouver des clients : la
+              commande en ligne.
+            </p>
+            <p>
+              On discute, on écrit le contrat, et je me mets au travail. Paiement
+              en ligne, règles sur les boissons alcoolisées, horaires à respecter,
+              recommandations de produits, options de taille, ingrédients
+              supplémentaires. Tout ce qu’un vrai commerce exige et qu’une
+              maquette ne montre pas.
+            </p>
+            <p>
+              Une fois le site livré, je me suis fixé un objectif : que n’importe
+              quel commerçant puisse avoir la même chose, réglée selon son métier,
+              prête en dix minutes et sans moi. J’ai repris les exigences de ma
+              cliente — ce qui compte pour une professionnelle — et j’en ai fait
+              un produit.
+            </p>
+          </Revele>
+          {/* La marque accompagne le récit sur grand écran seulement : sur
+              téléphone elle volerait la première ligne au texte. */}
+          <figure className="tb-logo">
+            <img
+              src="/marque/ti-boutik.webp"
+              alt="Logo Ti-Boutik : un sac de courses dont le bas devient une bulle de discussion"
+              width="512"
+              height="512"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
       </Section>
 
       <Section
