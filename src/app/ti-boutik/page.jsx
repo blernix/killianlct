@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Revele } from "@/components/site/Revele";
 import { Section } from "@/components/site/Section";
 import { Bouton } from "@/components/site/Bouton";
@@ -183,6 +184,12 @@ export default function Page() {
             la carte. Le commerçant choisit celui qui ressemble à son métier,
             met ses photos et ses prix depuis son téléphone, et sa boutique est
             ouverte — à son nom, pas au mien.
+          </p>
+          <p>
+            C’est le même travail que je fais pour un client, en plus large :{" "}
+            <Link href="/services/boutique-en-ligne/">une boutique en ligne</Link>{" "}
+            avec ses propres règles, ou, quand il n’y a rien à vendre,{" "}
+            <Link href="/services/outil-en-ligne/">un site qui prend les rendez-vous</Link>.
           </p>
         </Revele>
         <Revele delai={80}>

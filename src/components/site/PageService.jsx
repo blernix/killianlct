@@ -1,4 +1,5 @@
 import { detailsOffres } from "@/content/offres";
+import Link from "next/link";
 import { site, lienContact } from "@/content/site";
 import { realisations } from "@/content/realisations";
 import { Revele } from "@/components/site/Revele";
@@ -293,6 +294,33 @@ export function PageService({ offreId }) {
           </dl>
         </Revele>
       </Section>
+
+      {/* 4 bis. À lire — deux liens choisis, pas un nuage de tags. */}
+      {offre.aVoir && (
+        <Section
+          id="a-lire"
+          marque="point"
+          label="Pour aller plus loin"
+          titre={
+            <>
+              À lire, <span className="serif">si vous voulez creuser.</span>
+            </>
+          }
+        >
+          <ul className="a-lire">
+            {offre.aVoir.map((lien) => (
+              <li key={lien.href}>
+                <Link href={lien.href}>
+                  <span>{lien.libelle}</span>
+                  <span className="a-lire-fleche" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       {/* 5 à 7 + carte de prix */}
       <section className="sect">

@@ -27,13 +27,13 @@ Pour un projet où le site est une formalité — une association locale, un év
 
 Le problème n'est pas la vitesse, c'est ce qui manque :
 
-**Les textes sentent le générique.** « Nous mettons notre expertise au service de votre réussite » ne dit rien, et surtout ne dit rien de vous. Un visiteur reconnaît cette langue de bois en trois lignes et referme l'onglet. Les six avis clients de ce site, eux, disent des choses précises : « prix honnête, grande disponibilité pour les modifications », « deux ans de travail ensemble ».
+**Les textes sentent le générique.** « Nous mettons notre expertise au service de votre réussite » ne dit rien, et surtout ne dit rien de vous. Un visiteur reconnaît cette langue de bois en trois lignes et referme l'onglet. Les [six avis clients de ce site](/realisations/), eux, disent des choses précises : « prix honnête, grande disponibilité pour les modifications », « deux ans de travail ensemble ».
 
 **Le contenu ne correspond pas au métier.** Un générateur ne sait pas qu'un avocat ne peut pas afficher de témoignages de clients de la même façon qu'un coiffeur, ni qu'une crêperie doit montrer sa carte et ses horaires avant son histoire. Ce sont ces détails qui font qu'un site sert à quelque chose.
 
 **Les mêmes images partout.** Les banques d'images générées produisent des photos de mains sur des claviers, de bureaux vides, de gens souriants dans des réunions. Vos clients vous reconnaîtront-ils ? Utilisez vos photos, même imparfaites : elles prouvent que vous existez.
 
-**Le code est difficile à faire évoluer.** Quand le site doit envoyer un formulaire, se brancher sur un agenda, ou prendre un paiement, un site monté à la va-vite devient un mur. Trois mois plus tard, personne ne sait plus où est quoi.
+**Le code est difficile à faire évoluer.** Quand le site doit envoyer un formulaire, se brancher sur [un agenda](/services/outil-en-ligne/), ou prendre un paiement, un site monté à la va-vite devient un mur. Trois mois plus tard, personne ne sait plus où est quoi.
 
 ## Ce qui coûte vraiment cher
 
@@ -43,10 +43,14 @@ Le prix affiché d'un générateur est souvent bas. Le coût réel, c'est :
 - **les prospects** perdus parce que la page ne dit pas ce que vous faites à votre ville ;
 - **le refaire**, six mois plus tard, avec quelqu'un qui vous demande de repartir de zéro, parce que l'outil du départ ne permettait pas d'aller plus loin.
 
-Un site à 500 € qui dure trois ans coûte moins qu'un site gratuit refait trois fois.
+Un [site à 500 €](/services/site-vitrine/) qui dure trois ans coûte moins qu'un site gratuit refait trois fois.
 
 ## Le bon usage : s'en servir, pas s'y fier
 
 J'utilise l'IA pour ce qu'elle fait bien — dégrossir, reformuler, chercher une idée de mise en page. Je ne lui confie ni le contenu de vos pages, ni l'architecture de votre site, ni la décision de ce qui doit être dit en premier.
 
 La différence se voit à l'écran : un site où chaque phrase a été écrite pour un métier précis, avec des captures de vrais clients. Ça ne se génère pas — ça s'écrit, et ça se vérifie.
+
+---
+
+*Écrit par [Killian Lecrut](/a-propos/), développeur web indépendant en Guadeloupe. Les six sites dont je parle sont sur la page [réalisations](/realisations/).*

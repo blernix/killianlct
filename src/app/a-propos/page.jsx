@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site, lienContact } from "@/content/site";
 import { Revele } from "@/components/site/Revele";
 import { Section } from "@/components/site/Section";
@@ -120,7 +121,14 @@ export default function Page() {
             Quatre étapes, <span className="serif">sans zone d’ombre.</span>
           </>
         }
-        chapo="La même méthode pour une vitrine, une boutique ou un site de réservation."
+        chapo={
+          <>
+            La même méthode pour{" "}
+            <Link href="/services/site-vitrine/">une vitrine</Link>,{" "}
+            <Link href="/services/boutique-en-ligne/">une boutique</Link> ou{" "}
+            <Link href="/services/outil-en-ligne/">un site qui exécute</Link>.
+          </>
+        }
         duo
       >
         <p className="nuance">
@@ -158,7 +166,8 @@ export default function Page() {
           empêché un projet d’avancer : les échanges se font par message, par
           appel, et sur une adresse de préproduction que vous pouvez ouvrir à
           tout moment. Mes clients sont ici et dans l’Hexagone — Bordeaux, Melun,
-          la Savoie : la distance n’a jamais été le sujet.
+          la Savoie : la distance n’a jamais été le sujet. Les six sites sont
+          sur la page <Link href="/realisations/">réalisations</Link>.
         </Revele>
       </Section>
 

@@ -82,6 +82,21 @@ export const detailsOffres = {
     id: "vitrine",
     nom: "Site vitrine",
     chemin: "/services/site-vitrine/",
+    /* Le maillage : une page d'offre renvoie vers ce qui la documente. */
+    aVoir: [
+      {
+        href: "/blog/site-vitrine-2026-indispensable-professionnel/",
+        libelle: "Un site vitrine, à quoi ça sert vraiment",
+      },
+      {
+        href: "/blog/methode-travail-agence-web-transparence-livrables/",
+        libelle: "Comment je travaille, concrètement",
+      },
+      {
+        href: "/blog/sites-web-ia-generateurs-limites-seo-contenu-generique/",
+        libelle: "Un site généré par IA : ce qui coûte cher",
+      },
+    ],
     minPrice: 500,
     prix: "Dès 500 €",
     chapeau:
@@ -199,6 +214,13 @@ export const detailsOffres = {
     id: "boutique",
     nom: "Boutique en ligne",
     chemin: "/services/boutique-en-ligne/",
+    aVoir: [
+      { href: "/ti-boutik/", libelle: "Ti-Boutik, ma boutique à 39 €/mois" },
+      {
+        href: "/blog/methode-travail-agence-web-transparence-livrables/",
+        libelle: "Comment je travaille, concrètement",
+      },
+    ],
     minPrice: 800,
     prix: "Dès 800 €",
     chapeau:
@@ -314,6 +336,16 @@ export const detailsOffres = {
     id: "outil",
     nom: "Outil en ligne",
     chemin: "/services/outil-en-ligne/",
+    aVoir: [
+      {
+        href: "/blog/methode-travail-agence-web-transparence-livrables/",
+        libelle: "Comment je travaille, concrètement",
+      },
+      {
+        href: "/blog/site-vitrine-2026-indispensable-professionnel/",
+        libelle: "Et quand un site vitrine suffit",
+      },
+    ],
     // Pas de prix affiché : un outil se chiffre après avoir écrit son périmètre.
     prix: "Sur devis",
     // Le nom de l'offre est une étiquette de menu ; le titre, lui, dit ce que

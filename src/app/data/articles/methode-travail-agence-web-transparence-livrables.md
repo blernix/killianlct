@@ -31,6 +31,8 @@ readingTime: "4 min"
 - Les textes écrits à partir de vos informations — vous corrigez, je rédige.
 - Le référencement local de base : titres, descriptions, fiche Google, plan du site.
 
+Le détail offert par offre — ce qui est compris, et ce qui ne l’est pas — est écrit sur les pages [site vitrine](/services/site-vitrine/) et [boutique en ligne](/services/boutique-en-ligne/).
+
 ## Ce qui ne l'est pas
 
 - Les photos : soit vous les avez, soit on parle d'un photographe (ce n'est pas mon métier).
@@ -45,4 +47,8 @@ Si vous voulez arrêter, l'hébergement s'arrête et le site reste à vous. On t
 
 ## Ce que ça donne concrètement
 
-Six sites sont en ligne aujourd'hui, dans six métiers différents : des soins holistiques, un bar crêperie, un cabinet d'avocat, une psychologue, une entreprise de nettoyage, un fabricant de palettes. Ils ne se ressemblent pas, et c'est normal : chacun répond à son métier.
+[Six sites sont en ligne aujourd'hui](/realisations/), dans six métiers différents : des soins holistiques, un bar crêperie, un cabinet d'avocat, une psychologue, une entreprise de nettoyage, un fabricant de palettes. Ils ne se ressemblent pas, et c'est normal : chacun répond à son métier.
+
+---
+
+*Écrit par [Killian Lecrut](/a-propos/), développeur web indépendant en Guadeloupe. Les six sites dont je parle sont sur la page [réalisations](/realisations/).*

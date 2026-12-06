@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { realisations } from "@/content/realisations";
 import { site, lienContact } from "@/content/site";
 import { Revele } from "@/components/site/Revele";
@@ -89,8 +90,11 @@ export default function Page() {
             <span className="serif">C’est normal.</span>
           </h2>
           <p>
-            Vitrine, boutique ou prise de rendez-vous : dites-moi ce que le site
-            doit faire, je vous dis si c’est dans mes cordes et combien ça coûte.
+            <Link href="/services/site-vitrine/">Un site vitrine</Link>,{" "}
+            <Link href="/services/boutique-en-ligne/">une boutique en ligne</Link>, ou{" "}
+            <Link href="/services/outil-en-ligne/">un site qui prend les rendez-vous</Link> :
+            dites-moi ce que le site doit faire, je vous dis si c’est dans mes
+            cordes et combien ça coûte.
           </p>
           <div className="btn-row">
             <Bouton href={lienContact("Mon projet — réalisations")} variante="solid">

@@ -5249,3 +5249,45 @@ body {
     gap: 0 44px;
   }
 }
+
+/* « À lire » sur les pages d'offre : deux liens choisis, en lignes de texte
+   plutôt qu'en boutons — on est en fin de page, le visiteur lit encore. */
+.a-lire {
+  max-width: 780px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.a-lire li {
+  border-top: 1px solid var(--line);
+}
+
+.a-lire li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.a-lire a {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 4px;
+  font-size: 1.05rem;
+  color: var(--brown-deep);
+  text-decoration: none;
+  transition: padding 0.2s ease;
+}
+
+.a-lire a:hover {
+  padding-left: 12px;
+}
+
+.a-lire-fleche {
+  color: var(--brown);
+  transition: transform 0.2s ease;
+}
+
+.a-lire a:hover .a-lire-fleche {
+  transform: translateX(6px);
+}
