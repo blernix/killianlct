@@ -114,6 +114,19 @@ const INVITATIONS = {
       "Ça se branche sur mon agenda ?",
     ],
   },
+  outil: {
+    texteRetour:
+      "Content de vous revoir. Vous vous renseigniez sur l’outil en ligne — on reprend ?",
+    texte:
+      "Vous regardez l’outil en ligne. Qu’est-ce qui vous prend le plus de temps aujourd’hui : les rendez-vous, les demandes, ou le suivi des dossiers ?",
+    relance:
+      "Je vois que vous êtes sur la page outil. C’est plutôt les rendez-vous, les demandes de devis, ou le suivi client qui vous pèse ?",
+    suggestions: [
+      "Je gère tout par téléphone",
+      "Je perds des demandes",
+      "Ça peut se brancher sur mon agenda ?",
+    ],
+  },
   realisations: {
     texteRetour:
       "Content de vous revoir. Vous étiez sur les réalisations — quelque chose vous a plu ?",
@@ -147,7 +160,7 @@ const INVITATIONS = {
 function contexteDePage(chemin) {
   if (chemin === "/services/site-vitrine") return "vitrine";
   if (chemin === "/services/boutique-en-ligne") return "boutique";
-  if (chemin === "/services/prise-de-rendez-vous") return "rdv";
+  if (chemin === "/services/outil-en-ligne") return "outil";
   if (chemin === "/realisations") return "realisations";
   if (chemin === "/a-propos") return "apropos";
   if (chemin === "/") return "accueil";

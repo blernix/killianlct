@@ -5202,3 +5202,50 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Les puces de chaque cas d'usage, sous son paragraphe (offre « Outil en
+   ligne »). `.puces` est réservé au bloc .fiche : ici, style propre. */
+.trouve .cas-puces {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  list-style: none;
+  color: var(--brown-mid);
+}
+
+.trouve .cas-puces li {
+  position: relative;
+  padding: 0 0 0 18px;
+  border-top: 0;
+}
+
+.trouve .cas-puces li::before {
+  position: absolute;
+  left: 0;
+  color: var(--brown);
+  content: "—";
+}
+
+.cas-usage-note {
+  max-width: var(--mesure);
+  margin-top: 30px;
+  padding-top: 20px;
+  color: var(--brown-mid);
+  border-top: 1px solid var(--line);
+}
+
+.cas-usage-note p {
+  margin: 0;
+}
+
+/* Trois cas côte à côte plutôt que deux et un trou. */
+@media (min-width: 1100px) {
+  .trouve--trois {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 44px;
+  }
+}

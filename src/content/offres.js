@@ -44,21 +44,22 @@ export const offres = [
     sombre: true,
   },
   {
-    id: "reservation",
+    id: "outil",
     rang: "03",
-    famille: "Agenda",
-    nom: "Prise de rendez-vous",
+    famille: "Outil",
+    nom: "Outil en ligne",
     prixPrefixe: null,
     prix: "Sur devis",
-    accroche: "Vos rendez-vous se prennent sans que vous décrochiez.",
+    accroche:
+      "Votre site ne se présente pas : il prend les rendez-vous, reçoit les demandes, garde les dossiers.",
     inclus: [
-      "Prise de rendez-vous en ligne, autant de créneaux que nécessaire",
-      "Agenda synchronisé avec le vôtre",
-      "Emails de confirmation, rappel et annulation",
-      "Paiement en ligne possible",
+      "Prise de rendez-vous reliée à votre agenda",
+      "Demandes de devis complètes, photos comprises",
+      "Espace client : documents et suivi de dossier",
+      "Emails automatiques : confirmation, rappel, changement",
     ],
     exemple: "terrasigne.fr",
-    href: "/services/prise-de-rendez-vous",
+    href: "/services/outil-en-ligne",
     cta: "En savoir plus",
     sombre: false,
   },
@@ -309,123 +310,132 @@ export const detailsOffres = {
     ],
   },
 
-  reservation: {
-    id: "reservation",
-    nom: "Prise de rendez-vous",
-    chemin: "/services/prise-de-rendez-vous/",
-    // Pas de prix : la prestation est sur devis, on n'invente rien.
+  outil: {
+    id: "outil",
+    nom: "Outil en ligne",
+    chemin: "/services/outil-en-ligne/",
+    // Pas de prix affiché : un outil se chiffre après avoir écrit son périmètre.
     prix: "Sur devis",
     description:
-      "Site de prise de rendez-vous en ligne relié à votre agenda : créneaux, emails de confirmation et de rappel, paiement possible. Prix sur devis après un appel de 30 minutes.",
+      "Un site qui prend les rendez-vous, reçoit les demandes complètes et ouvre un espace client : construit sur devis après un appel de 30 minutes. Exemple : Terrasigne.",
     chapeau:
-      "Vos clients prennent rendez-vous quand ils y pensent — vous, vous ne décrochez plus en pleine séance. Votre agenda reste la seule vérité.",
+      "Votre site ne se contente pas de se présenter : il prend les rendez-vous, reçoit les demandes complètes, garde les dossiers de vos clients. Trois cas différents, une même idée — ce que vous faites à la main, le site le fait.",
     situation: {
       titre: "Ce qui se passe aujourd’hui",
       texte:
-        "Chaque rendez-vous passe par vous. Vous interrompez une séance ou une coupe pour répondre, noter un nom, et rappeler le lendemain pour confirmer. Le soir, il faut recopier ce qui est écrit sur un papier dans l’agenda — quand on y pense.",
+        "Votre activité tourne, mais c’est vous qui faites le secrétariat. Un message pour un rendez-vous, un autre pour un devis, un troisième pour savoir où en est le dossier. Chaque demande vous interrompt, et le soir il faut recopier ce qui a été dit — dans un cahier, un tableur, ou nulle part.",
       signes: [
-        "Vous décrochez en pleine prestation pour donner un créneau",
-        "Vos rendez-vous vivent sur deux supports différents",
-        "Vous rappelez pour confirmer, puis encore pour rappeler le rendez-vous",
+        "Vous décrochez en pleine prestation pour donner un créneau ou un tarif",
+        "Les demandes arrivent sur WhatsApp, en vrac, et il manque toujours une information",
+        "Un client appelle pour savoir où en est son dossier, et vous devez aller chercher",
       ],
     },
-    changementChapo: "Trois choses qui changent, sans changer votre façon de travailler.",
+    changementChapo: "Trois choses qui sortent de votre journée, une fois en ligne.",
     changement: [
       {
-        titre: "Vos clients réservent quand ils y pensent",
+        titre: "Le répétitif se fait sans vous",
         texte:
-          "Le soir, le dimanche, pendant que vous travaillez. Ils voient vos vrais créneaux — pas une plage approximative — et prennent celui qui leur va.",
+          "Donner un créneau, confirmer, rappeler, redemander une adresse : c’est le site qui le fait. Vous gardez les décisions, pas la logistique.",
       },
       {
-        titre: "Votre agenda est la seule vérité",
+        titre: "Les demandes arrivent complètes",
         texte:
-          "Ce qui est pris n’est plus proposé. Deux personnes ne peuvent pas tomber sur le même créneau, même à dix secondes d’écart.",
+          "Le formulaire pose les questions que vous poseriez de toute façon — surface, photos, adresse, disponibilité. Vous rappelez pour travailler, plus pour compléter.",
       },
       {
-        titre: "Le client gère son rendez-vous",
+        titre: "Rien ne se perd entre deux écrans",
         texte:
-          "Il annule ou déplace lui-même, en autonomie, et vous recevez un mail. Les confirmations et les rappels partent seuls : vous n’appelez plus personne.",
+          "Ce qui est pris n’est plus proposé, ce qui est envoyé est enregistré. Le soir, il n’y a rien à recopier.",
       },
     ],
-    prixChapo:
-      "Un site de réservation se chiffre toujours sur devis. Rien n’y est standard.",
-    prixTexte: [
-      "Le prix dépend de votre agenda, du nombre de prestations, des règles de réservation, de l’acompte et des rappels automatiques. Deux activités qui prennent des rendez-vous n’ont jamais le même besoin.",
-      "On le décide ensemble : un appel, vos horaires, vos règles, ce que vous voulez automatiser. Je vous envoie ensuite un devis détaillé, poste par poste.",
-    ],
-    contenu: [
-      {
-        titre: "Vos prestations, avec leur durée et leur prix",
-        texte:
-          "Un rendez-vous de trente minutes et un de deux heures ne se calent pas pareil.",
-      },
-      {
-        titre: "Les vrais créneaux, lus dans votre agenda",
-        texte: "Ce qui est libre est proposé. Ce qui est pris disparaît.",
-      },
-      {
-        titre: "Confirmation, rappel, annulation",
-        texte:
-          "Le client annule ou déplace en autonomie, et vous recevez un mail. Personne ne rappelle personne.",
-      },
-      {
-        titre: "Un acompte, si vous en voulez un",
-        texte:
-          "Facultatif : c’est vous qui décidez. Il retient les rendez-vous qui comptent, sans freiner les autres.",
-      },
-      {
-        titre: "Vos règles, écrites et appliquées",
-        texte:
-          "Délai minimum avant le rendez-vous, temps mort entre deux, annulation possible jusqu’à telle heure.",
-      },
-      {
-        titre: "Un questionnaire avant, quand c’est utile",
-        texte:
-          "Santé, coaching, tatouage : le client renseigne, vous arrivez préparé.",
-      },
-    ],
-    orientation: {
-      texte: "Des créneaux simples, une seule prestation, l’envie d’aller vite ? Ti-Boutik gère déjà les rendez-vous pour 39 €/mois, sans engagement. Le sur-mesure, c’est quand vos règles sont particulières.",
-      href: "https://ti-boutik.fr",
-      libelle: "Voir Ti-Boutik",
-      variante: "tiboutik",
+    /* Le cœur de la page : trois cas, une même construction. */
+    casUsage: {
+      chapo:
+        "Trois cas reviennent tout le temps. Le vôtre sera peut-être un quatrième — ça se construit aussi.",
+      cas: [
+        {
+          titre: "Prendre les rendez-vous",
+          texte:
+            "Le client voit les vrais créneaux, choisit le sien, reçoit sa confirmation. Il déplace ou annule seul, sans vous appeler.",
+          puces: [
+            "Créneaux lus dans votre agenda, pas une plage approximative",
+            "Confirmation et rappel qui partent seuls",
+            "Acompte possible à la réservation",
+          ],
+        },
+        {
+          titre: "Recevoir des demandes complètes",
+          texte:
+            "Un formulaire qui pose vos questions, photos jointes et adresse comprise. La demande arrive prête à chiffrer.",
+          puces: [
+            "Questions différentes selon la prestation demandée",
+            "Photos ajoutées par le client, pas réclamées par message",
+            "Récapitulatif conservé, et envoyé à vous deux",
+          ],
+        },
+        {
+          titre: "Un espace où le client se connecte",
+          texte:
+            "Documents, historique, statut du dossier : il regarde lui-même au lieu de vous appeler.",
+          puces: [
+            "Un accès simple, par email",
+            "Documents et factures au même endroit",
+            "Le client retrouve ce qu’il a déjà envoyé",
+          ],
+        },
+      ],
+      note:
+        "Et quand il faut calculer un tarif, suivre des tournées ou tenir un stock, on le construit aussi : c’est le même travail, avec d’autres règles.",
     },
+    prixChapo: "Un site qui exécute ne se chiffre pas comme un site qui présente.",
+    prixTexte: [
+      "Le prix dépend de trois choses : le nombre d’écrans, les règles à appliquer, et ce à quoi le site doit se raccorder — un agenda, un compte de paiement, une messagerie. Un rendez-vous simple et un espace client avec comptes et documents ne demandent pas le même travail.",
+      "C’est pour ça qu’aucun prix n’est affiché : je préfère un devis juste à un forfait qui se rattrape au milieu du chantier.",
+      "On le décide ensemble : un appel de 30 minutes, vos règles écrites, un devis ferme poste par poste. Vous ne payez rien avant de l’avoir accepté.",
+    ],
     inclus: [
-      "Choix de la prestation, de la durée et du créneau",
-      "Synchronisation avec votre agenda existant",
-      "Emails de confirmation, de rappel et d’annulation",
-      "La page où votre client déplace ou annule son rendez-vous lui-même",
-      "Paiement en ligne ou acompte, selon votre activité",
+      "Un périmètre écrit : ce que le site fait, et ce qu’il ne fait pas",
+      "Les écrans dont vous avez besoin, pensés pour le téléphone d’abord",
+      "Le raccordement à votre agenda et à votre messagerie",
+      "Les emails automatiques : confirmation, rappel, changement",
+      "Un accès administrateur pour voir tout ce qui est passé",
+      "Mise en ligne, nom de domaine et certificat HTTPS",
+      "La première année d’hébergement",
     ],
     cas: {
       client: "Terrasigne",
       contexte:
-        "Terrasigne, soins holistiques en Guadeloupe. Elle venait de se lancer : pas de site, et chaque rendez-vous passait par un message, une réponse, puis un rappel la veille — entre deux clientes, le soir, le dimanche.",
+        "Terrasigne, soins holistiques en Guadeloupe. Elle venait de se lancer : pas de site, et chaque rendez-vous passait par un message, une réponse, puis un rappel la veille.",
       avant:
-        "Pas de site. Un message pour demander, un pour proposer, un pour confirmer — et un rappel à faire à la main.",
+        "Un message pour demander, un pour proposer, un pour confirmer — et un rappel à faire à la main, entre deux clientes.",
       fait:
-        "Un site avec la réservation reliée à son agenda, le paiement, et des contenus qu’elle modifie elle-même sans développeur.",
+        "Un site avec la réservation reliée à son agenda, les emails de confirmation et de rappel, et une page où la cliente déplace son rendez-vous elle-même.",
       apres:
         "Les rendez-vous se prennent seuls, l’agenda suit, et elle n’a plus à répondre à « tu as de la place samedi ? ».",
     },
-    exemples: ["Terrasigne"],
+    exemples: ["Terrasigne", "Bernier Palettes"],
     pourQui: [
-      "Vos rendez-vous se prennent par téléphone et vous interrompent",
-      "Vous notez vos rendez-vous à deux endroits différents",
-      "Vous voulez demander un acompte à la réservation",
+      "Vous passez vos journées à donner des créneaux, des tarifs ou des informations qui ne changent pas",
+      "Les demandes arrivent par téléphone ou WhatsApp, et il manque toujours une information",
+      "Vos clients vous appellent pour savoir où en est leur dossier",
     ],
     pasPourQui:
-      "Vos rendez-vous sont simples — une prestation, des créneaux réguliers — et vous n’avez pas besoin de synchroniser un agenda existant ? Ti-Boutik, mon propre outil, gère déjà les créneaux pour 39 €/mois, sans engagement et sans frais de création : c’est l’alternative rapide. Le sur-mesure se justifie quand vos règles sont particulières ou que votre agenda doit rester la seule source de vérité.",
+      "Vous voulez surtout être trouvé, et répondre aux questions qu’on vous pose déjà ? C’est un site vitrine, et il coûte moins cher. Si vous vendez des produits, c’est la boutique.",
+    pasPourQuiLien: {
+      href: "/services/site-vitrine",
+      libelle: "Voir le site vitrine",
+    },
     attendus: [
-      "Vos prestations, leurs durées, vos tarifs",
-      "Vos règles : délai d’annulation, acompte, empêchements",
-      "Un accès en lecture à votre agenda actuel",
+      "Ce que le site doit faire, raconté comme vous le racontez à vos clients",
+      "Vos règles : durées, délais, ce qui est possible et ce qui ne l’est pas",
+      "Vos outils du quotidien : agenda, boîte mail, compte de paiement",
     ],
-    delai: "Tout dépend de votre agenda et de vos règles : on cadre ensemble.",
+    delai:
+      "Le devis fixe les dates. Un outil se découpe en étapes, et chaque étape se valide avant la suivante.",
     faits: [
-      "Vous gardez la main : les règles de délai et d’annulation sont les vôtres",
-      "Aucun double rendez-vous : la disponibilité est lue dans votre agenda",
-      "Un rendez-vous déplacé prévient la personne concernée",
+      "Le périmètre est écrit noir sur blanc avant de commencer",
+      "Le code et le nom de domaine sont à votre nom",
+      "Ce qui a été construit est documenté : quelqu’un d’autre peut reprendre",
     ],
   },
 };

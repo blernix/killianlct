@@ -27,10 +27,10 @@ const situations = [
   {
     titre: "Vous arrêtez une coupe ou une séance pour noter un rendez-vous",
     texte:
-      "Votre client voit vos vrais créneaux et prend le sien. Votre agenda se met à jour, les confirmations partent sans vous, et deux personnes ne tombent pas sur le même créneau.",
-    offre: "Réservation",
+      "Votre client voit vos vrais créneaux et prend le sien : l’agenda se met à jour, les confirmations partent sans vous, et deux personnes ne tombent pas sur le même créneau. Si ce sont des demandes de devis ou des dossiers à suivre, c’est la même construction — le site s’en occupe, vous gardez les décisions.",
+    offre: "Outil",
     prix: "sur devis",
-    href: "/services/prise-de-rendez-vous",
+    href: "/services/outil-en-ligne",
   },
 ];
 

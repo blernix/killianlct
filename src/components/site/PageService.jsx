@@ -1,7 +1,6 @@
 import { detailsOffres } from "@/content/offres";
 import { site, lienContact } from "@/content/site";
 import { realisations } from "@/content/realisations";
-import { etapes, etapesReservation } from "@/content/etapes";
 import { Revele } from "@/components/site/Revele";
 import { Section } from "@/components/site/Section";
 import { Bouton } from "@/components/site/Bouton";
@@ -28,7 +27,6 @@ export function PageService({ offreId }) {
   const exemples = realisations.filter((realisation) =>
     offre.exemples.includes(realisation.nom)
   );
-  const deroule = offreId === "reservation" ? etapesReservation : etapes;
   const unSeulExemple = exemples.length === 1;
 
   return (
@@ -53,7 +51,7 @@ export function PageService({ offreId }) {
           <Revele as="h1" delai={60}>
             {offre.nom},{" "}
             <span className="serif">
-              {offreId === "reservation"
+              {offreId === "outil"
                 ? "sur devis."
                 : offreId === "boutique"
                   ? "à partir de 800 €."
@@ -129,6 +127,48 @@ export function PageService({ offreId }) {
           ))}
         </ul>
       </Section>
+
+      {/* 3 quater. Les cas d'usage — un même outil, plusieurs métiers. Le bloc
+          n'apparaît que pour l'offre qui en a un. */}
+      {offre.casUsage && (
+        <Section
+          id="cas-usage"
+          marque="fleche"
+          titre={
+            <>
+              Ce que le site fait,{" "}
+              <span className="serif">selon votre métier.</span>
+            </>
+          }
+          chapo={offre.casUsage.chapo}
+        >
+          <ul
+            className={
+              "trouve" +
+              (offre.casUsage.cas.length === 3 ? " trouve--trois" : "")
+            }
+          >
+            {offre.casUsage.cas.map((cas, index) => (
+              <Revele as="li" key={cas.titre} delai={index * 50}>
+                <h3>{cas.titre}</h3>
+                <p>{cas.texte}</p>
+                {cas.puces && (
+                  <ul className="puces cas-puces">
+                    {cas.puces.map((puce) => (
+                      <li key={puce}>{puce}</li>
+                    ))}
+                  </ul>
+                )}
+              </Revele>
+            ))}
+          </ul>
+          {offre.casUsage.note && (
+            <Revele delai={160} className="cas-usage-note">
+              <p>{offre.casUsage.note}</p>
+            </Revele>
+          )}
+        </Section>
+      )}
 
       {/* 3 bis. Ce qu'on trouve sur le site — le contenu, pas le catalogue.
           Le bloc n'apparaît que si l'offre a son contenu écrit. */}
