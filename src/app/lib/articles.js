@@ -150,12 +150,13 @@ export function getAllTags() {
   return [...new Set(tags)];
 }
 
-// Calculer le temps de lecture (mots/minute)
+// Calculer le temps de lecture (mots/minute). On renvoie « 5 min » et pas « 5 » :
+// le gabarit ajoutait « de lecture » derrière, ce qui donnait « 5 de lecture ».
 function calculateReadingTime(content) {
   const wordsPerMinute = 200;
   const wordCount = content.trim().split(/\s+/).length;
   const readingTime = Math.ceil(wordCount / wordsPerMinute);
-  return readingTime;
+  return `${readingTime} min`;
 }
 
 // Rechercher des articles par mot-clé

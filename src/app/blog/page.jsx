@@ -8,7 +8,7 @@ import { filAriane } from "@/content/donnees-structurees";
 export const metadata = {
   title: "Journal",
   description:
-    "Trois articles utiles : à quoi sert un site vitrine, comment je travaille, et ce qu’un site généré par IA ne fait pas.",
+    "Les questions qu’on me pose vraiment : à quoi sert un site vitrine, comment se passent les rendez-vous en ligne, comment je travaille, ce qu’un site généré par IA ne fait pas.",
   alternates: { canonical: "/blog/" },
 };
 
@@ -37,11 +37,11 @@ export default function Page() {
             Journal
           </Revele>
           <Revele as="h1" delai={60}>
-            Trois choses <span className="serif">à savoir avant de commander.</span>
+            Les questions qu’on me pose, <span className="serif">et mes réponses.</span>
           </Revele>
           <Revele as="p" delai={120} className="lead">
-            Pas d’actualité, pas de veille : trois textes qui répondent aux
-            questions qu’on me pose vraiment.
+            Pas d’actualité, pas de veille : des textes qui répondent aux
+            questions qu’on me pose vraiment, et des cas concrets.
           </Revele>
         </div>
       </section>

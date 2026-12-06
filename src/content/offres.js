@@ -342,6 +342,10 @@ export const detailsOffres = {
         libelle: "Comment je travaille, concrètement",
       },
       {
+        href: "/blog/prise-de-rendez-vous-en-ligne-site-ou-logiciel/",
+        libelle: "Le cas Terrasigne : les rendez-vous en ligne, concrètement",
+      },
+      {
         href: "/blog/site-vitrine-2026-indispensable-professionnel/",
         libelle: "Et quand un site vitrine suffit",
       },

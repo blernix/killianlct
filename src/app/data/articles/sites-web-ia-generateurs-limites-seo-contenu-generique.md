@@ -1,5 +1,5 @@
 ---
-title: "Un site généré par IA : ce qui marche, et ce qui coûte cher"
+title: "Un site généré par IA : ce qui marche, et ce qui coûte cher"
 titreSeo: "Un site généré par IA : ce qui coûte cher"
 slug: "sites-web-ia-generateurs-limites-seo-contenu-generique"
 date: "2026-11-12"
