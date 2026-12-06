@@ -101,19 +101,6 @@ const INVITATIONS = {
       "Comment je suis payé ?",
     ],
   },
-  rdv: {
-    texteRetour:
-      "Content de vous revoir. Vous vous renseigniez sur la prise de rendez-vous — on reprend ?",
-    texte:
-      "Vous regardez la prise de rendez-vous. Vous gérez vos rendez-vous à la main en ce moment ?",
-    relance:
-      "Je vois que vous êtes sur la prise de rendez-vous. Vous avez beaucoup de demandes à gérer vous-même ?",
-    suggestions: [
-      "Je gère tout par téléphone",
-      "Je perds des rendez-vous",
-      "Ça se branche sur mon agenda ?",
-    ],
-  },
   outil: {
     texteRetour:
       "Content de vous revoir. Vous vous renseigniez sur l’outil en ligne — on reprend ?",
