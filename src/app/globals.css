@@ -4595,3 +4595,495 @@ body {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ------------------------------------------------------------------
+   Widgets du parcours Ti-Boutik. Ils empruntent la palette du produit
+   (crème, vert profond, ambre) et pas celle du portfolio : ce sont des
+   morceaux de Ti-Boutik posés dans la page, pas des captures d'écran.
+   ------------------------------------------------------------------ */
+.tw {
+  --tw-creme: #f7f0e4;
+  --tw-creme-2: #efe4d2;
+  --tw-encre: #241a10;
+  --tw-doux: #6b5b48;
+  --tw-vert: #0f6b46;
+  --tw-vert-clair: #e3efe6;
+  --tw-ambre: #f0c24a;
+  --tw-trait: rgba(36, 26, 16, 0.12);
+  margin: 0;
+}
+
+.tw-cadre {
+  overflow: hidden;
+  background: var(--tw-creme);
+  border: 1px solid var(--tw-trait);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+}
+
+.tw-entete {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  margin: 0;
+  padding: 14px 20px;
+  font-weight: 700;
+  color: var(--tw-encre);
+  background: var(--tw-creme-2);
+  border-bottom: 1px solid var(--tw-trait);
+}
+
+.tw-entete span {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--tw-doux);
+  text-transform: none;
+}
+
+.tw-corps {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 0;
+}
+
+.tw-corps--rdv {
+  grid-template-columns: 1fr 1fr;
+}
+
+.tw-carte {
+  margin: 0;
+  padding: 8px 20px 20px;
+  list-style: none;
+}
+
+.tw-carte li {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--tw-trait);
+}
+
+.tw-carte li:last-child {
+  border-bottom: 0;
+}
+
+.tw-nom {
+  margin: 0;
+  font-weight: 650;
+  color: var(--tw-encre);
+}
+
+.tw-detail {
+  margin: 2px 0 0;
+  font-size: 0.86rem;
+  color: var(--tw-doux);
+}
+
+.tw-prix {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--tw-encre);
+}
+
+.tw-compteur {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.tw-compteur button {
+  width: 30px;
+  height: 30px;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--tw-encre);
+  cursor: pointer;
+  background: var(--tw-creme-2);
+  border: 1px solid var(--tw-trait);
+  border-radius: 999px;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.tw-compteur button:hover {
+  background: #e6d8c2;
+}
+
+.tw-compteur button:active {
+  transform: scale(0.94);
+}
+
+.tw-compteur .tw-plus {
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: var(--tw-ambre);
+  border-color: #d9a92f;
+}
+
+.tw-compteur .tw-plus:hover {
+  background: #f4cf6a;
+}
+
+.tw-compteur b {
+  min-width: 18px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.tw-panneau {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: #fffdf8;
+  border-left: 1px solid var(--tw-trait);
+}
+
+.tw-panneau[data-envoye="true"] {
+  background: var(--tw-vert-clair);
+}
+
+.tw-titre {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--tw-doux);
+  text-transform: uppercase;
+}
+
+.tw-titre--wa {
+  color: var(--tw-vert);
+}
+
+.tw-titre--vert {
+  color: var(--tw-vert);
+}
+
+.tw-vide {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--tw-doux);
+}
+
+.tw-lignes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+  list-style: none;
+  color: var(--tw-encre);
+}
+
+.tw-lignes li {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.tw-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 4px 0 0;
+  padding-top: 10px;
+  font-size: 0.86rem;
+  color: var(--tw-doux);
+  border-top: 1px solid var(--tw-trait);
+}
+
+.tw-total strong {
+  font-family: var(--font-gloock), Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--tw-encre);
+  font-variant-numeric: tabular-nums;
+}
+
+.tw-bouton {
+  width: 100%;
+  padding: 12px 16px;
+  font: inherit;
+  font-weight: 650;
+  color: #fff;
+  cursor: pointer;
+  background: var(--tw-vert);
+  border: 0;
+  border-radius: var(--radius-sm);
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.tw-bouton:hover:not(:disabled) {
+  background: #0b5538;
+}
+
+.tw-bouton:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.tw-bouton:disabled {
+  color: #6f6252;
+  cursor: not-allowed;
+  background: #e7dcc9;
+}
+
+.tw-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--tw-doux);
+}
+
+/* Le message tel qu'il arrive sur le téléphone du commerçant. */
+.tw-fil {
+  padding: 12px;
+  background: #e6ded0;
+  border-radius: var(--radius-sm);
+}
+
+.tw-bulle {
+  position: relative;
+  margin: 0;
+  padding: 10px 12px 18px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #1f1a12;
+  background: #dcf8c6;
+  border-radius: 10px 10px 10px 2px;
+  white-space: pre-line;
+}
+
+.tw-bulle em {
+  position: absolute;
+  right: 10px;
+  bottom: 4px;
+  font-size: 0.68rem;
+  font-style: normal;
+  color: #5c7a55;
+}
+
+.tw-recus {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  font-size: 0.84rem;
+  list-style: none;
+  color: var(--tw-encre);
+}
+
+.tw-recus li {
+  position: relative;
+  padding-left: 20px;
+}
+
+/* Trait dessiné, pas un caractère : « ✓ » n'existe pas dans toutes les polices
+   et sortait en radical (√) sur certaines machines. */
+.tw-recus li::before {
+  position: absolute;
+  top: 0.42em;
+  left: 1px;
+  width: 9px;
+  height: 5px;
+  content: "";
+  border-bottom: 1.7px solid var(--tw-vert);
+  border-left: 1.7px solid var(--tw-vert);
+  transform: rotate(-45deg);
+}
+
+.tw-lien {
+  align-self: flex-start;
+  padding: 0;
+  font: inherit;
+  font-size: 0.84rem;
+  color: var(--tw-vert);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.tw-legende {
+  max-width: 68ch;
+  margin: 12px 0 0;
+  font-size: 0.88rem;
+  color: var(--brown-mid);
+}
+
+/* Colonnes du widget rendez-vous */
+.tw-colonne {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+
+.tw-colonne + .tw-colonne {
+  background: #fffdf8;
+  border-left: 1px solid var(--tw-trait);
+}
+
+.tw-prestations {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tw-presta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  text-align: left;
+  color: var(--tw-encre);
+  cursor: pointer;
+  background: #fffdf8;
+  border: 1px solid var(--tw-trait);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.tw-presta span {
+  display: flex;
+  flex-direction: column;
+  font-weight: 650;
+}
+
+.tw-presta em {
+  font-size: 0.8rem;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--tw-doux);
+}
+
+.tw-presta b {
+  font-variant-numeric: tabular-nums;
+}
+
+.tw-presta:hover {
+  border-color: rgba(15, 107, 70, 0.45);
+}
+
+.tw-presta[aria-pressed="true"] {
+  background: var(--tw-vert-clair);
+  border-color: var(--tw-vert);
+}
+
+.tw-creneaux {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tw-creneaux button {
+  padding: 8px 14px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--tw-encre);
+  cursor: pointer;
+  background: #fffdf8;
+  border: 1px solid var(--tw-trait);
+  border-radius: 999px;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.tw-creneaux button:hover {
+  border-color: rgba(15, 107, 70, 0.45);
+}
+
+.tw-creneaux button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--tw-vert);
+  border-color: var(--tw-vert);
+}
+
+.tw-recap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: #fffdf8;
+  border: 1px solid rgba(15, 107, 70, 0.35);
+  border-radius: var(--radius-sm);
+}
+
+.tw-recap strong {
+  font-family: var(--font-gloock), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--tw-encre);
+}
+
+.tw-recap span {
+  font-size: 0.86rem;
+  color: var(--tw-doux);
+}
+
+/* Les quatre points du parcours, sous le widget commande. */
+.tb-suite ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 28px;
+  max-width: 940px;
+  margin: 26px 0 0;
+  padding: 0;
+  font-size: 0.94rem;
+  list-style: none;
+  color: var(--brown-mid);
+}
+
+.tb-suite li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.tb-suite li::before {
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: var(--brown-deep);
+  content: "—";
+}
+
+@media (max-width: 860px) {
+  .tw-corps,
+  .tw-corps--rdv {
+    grid-template-columns: 1fr;
+  }
+
+  .tw-panneau,
+  .tw-colonne + .tw-colonne {
+    border-top: 1px solid var(--tw-trait);
+    border-left: 0;
+  }
+
+  /* Sur 390 px, le montant en 24 px débordait de la marge et la barre oblique
+     du € se faisait couper par le coin arrondi. */
+  .tw-total strong {
+    font-size: 1.25rem;
+  }
+
+  .tw-carte li {
+    gap: 10px;
+  }
+
+  .tb-suite ul {
+    grid-template-columns: 1fr;
+  }
+}

@@ -2,13 +2,16 @@ import { Revele } from "@/components/site/Revele";
 import { Section } from "@/components/site/Section";
 import { Bouton } from "@/components/site/Bouton";
 import { JsonLd } from "@/components/site/JsonLd";
+import { WidgetCommande } from "@/components/site/WidgetCommande";
+import { WidgetRdv } from "@/components/site/WidgetRdv";
 import { site, lienContact } from "@/content/site";
 import { filAriane } from "@/content/donnees-structurees";
 
 // Page produit : ce n'est pas une réalisation client, c'est le seul logiciel
-// que Killian exploite lui-même. Elle s'adresse à ceux qui construisent un
-// produit, pas à ceux qui cherchent un site. Aucune description technique :
-// on raconte le problème du commerçant et ce qui en sort, pas la mécanique.
+// que Killian exploite lui-même. Elle raconte l'origine (une crêperie, un
+// panier, un WhatsApp), puis montre le parcours au lieu de le décrire : deux
+// widgets cliquables, dans les couleurs de Ti-Boutik. Aucune description
+// technique de l'application — Killian ne veut pas exposer sa mécanique.
 export const metadata = {
   title: "Ti-Boutik, mon propre produit",
   description:
@@ -33,13 +36,13 @@ export default function Page() {
           </Revele>
           <Revele as="h1" delai={60}>
             Une boutique en ligne,{" "}
-            <span className="serif">utilisable le soir même.</span>
+            <span className="serif">accessible en 10 min.</span>
           </Revele>
           <Revele as="p" delai={120} className="lead">
             Ti-Boutik n’est pas un site livré à un client : c’est un produit que
-            j’ai construit, que j’exploite et que je maintiens. Onze modèles de
-            boutique pour les commerçants des Antilles. Voilà d’où il vient, et
-            ce qu’il fait.
+            j’ai construit, que j’exploite et que je maintiens. Il est né d’une
+            commande passée chez une crêpière. Aujourd’hui, n’importe quel
+            commerçant peut ouvrir la sienne sans moi.
           </Revele>
         </div>
       </section>
@@ -48,70 +51,97 @@ export default function Page() {
         label="01 — Le point de départ"
         titre={
           <>
-            La commande arrive <span className="serif">au téléphone.</span>
+            Tout a commencé <span className="serif">par une crêperie.</span>
           </>
         }
       >
         <Revele className="tb-texte">
           <p>
-            Un commerçant prend ses commandes à la voix. Il les note sur un
-            cahier, ou dans un fil WhatsApp qu’il faut relire le soir pour savoir
-            quoi préparer. Le prix se redit à chaque appel, de mémoire.
+            Je suis allé démarcher une cliente pour sa crêperie, à Saint-Claude.
+            Après une rapide discussion, elle se dit ouverte à un site pour
+            promouvoir son activité. On prend rendez-vous quelques jours plus
+            tard, pour lui montrer des maquettes.
           </p>
           <p>
-            Ce n’est pas un problème de design. C’est un problème de commande :
-            la bonne information, au bon endroit, sans rien recopier deux fois.
+            Une des maquettes l’arrête : elle a un panier. On peut commander
+            depuis le site, et la commande arrive sur son WhatsApp, déjà
+            rédigée.
           </p>
           <p>
-            Les outils qui existent déjà demandent une carte bancaire, un
-            abonnement en dollars et un catalogue à remplir en anglais. Un
-            cuisinier de Sainte-Anne abandonne avant la fin de l’inscription.
-            C’est là que Ti-Boutik commence.
+            L’idée lui plaît immédiatement. Mais ce n’est plus un site pour
+            promouvoir son activité qu’elle veut — c’est un outil pour organiser
+            son travail, et un nouveau canal pour trouver des clients : la
+            commande en ligne.
+          </p>
+          <p>
+            On discute, on écrit le contrat, et je me mets au travail. Paiement
+            en ligne, règles sur les boissons alcoolisées, horaires à respecter,
+            recommandations de produits, options de taille, ingrédients
+            supplémentaires. Tout ce qu’un vrai commerce exige et qu’une
+            maquette ne montre pas.
+          </p>
+          <p>
+            Une fois le site livré, je me suis fixé un objectif : que n’importe
+            quel commerçant puisse avoir la même chose, réglée selon son métier,
+            prête en dix minutes et sans moi. J’ai repris les exigences de ma
+            cliente — ce qui compte pour une professionnelle — et j’en ai fait
+            un produit.
           </p>
         </Revele>
       </Section>
 
       <Section
-        label="02 — Ce que ça donne"
+        label="02 — La commande"
         titre={
           <>
-            Le client choisit,{" "}
-            <span className="serif">la commande part écrite.</span>
+            Le client commande,{" "}
+            <span className="serif">la boutique reçoit.</span>
           </>
         }
-        chapo="La boutique montre la carte, les horaires et les prix. Le client remplit son panier ; le commerçant reçoit la commande rédigée, avec le nom, le contenu et l’heure de retrait. Il n’a rien à recopier."
+        chapo="Le principe est celui d’une boutique en ligne classique : on choisit, on ajoute au panier, on renseigne ses informations, son adresse et son heure de retrait, puis on valide en choisissant le paiement — en ligne ou sur place."
       >
-        <Revele className="tb-fig-duo">
-          <figure className="tb-fig">
-            <img
-              src="/shots/ti-boutik-boutique.webp"
-              alt="La boutique de démonstration Ti-Boutik sur ordinateur : la carte du diner, les plats et le panier"
-              width="1440"
-              height="856"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>La boutique, côté client.</figcaption>
-          </figure>
-          <figure className="tb-fig tb-fig--tel">
-            <img
-              src="/shots/ti-boutik-mobile.webp"
-              alt="Le même commerce sur téléphone : la carte et le bouton panier en haut de l’écran"
-              width="780"
-              height="1644"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>
-              Le même commerce sur téléphone — c’est là que passent la plupart
-              des commandes.
-            </figcaption>
-          </figure>
+        <Revele delai={60}>
+          <WidgetCommande />
+        </Revele>
+
+        <Revele delai={120} className="tb-suite">
+          <ul>
+            <li>
+              Le client reçoit un <strong>email de confirmation</strong>.
+            </li>
+            <li>
+              Le commerçant est prévenu par email et sur{" "}
+              <strong>WhatsApp</strong>.
+            </li>
+            <li>
+              WhatsApp reste le canal que les îles préfèrent ; l’email
+              professionnalise la fin du parcours.
+            </li>
+            <li>
+              Produits, commandes et historique se retrouvent dans un{" "}
+              <strong>tableau de bord</strong>.
+            </li>
+          </ul>
         </Revele>
       </Section>
 
       <Section
-        label="03 — Un produit, onze métiers"
+        label="03 — Le rendez-vous"
+        titre={
+          <>
+            Et quand on ne vend pas des plats,{" "}
+            <span className="serif">mais du temps.</span>
+          </>
+        }
+        chapo="Un salon, un cabinet, un atelier : la même boutique, mais ce sont des créneaux. La cliente choisit sa prestation et son heure, le créneau disparaît de l’agenda."
+      >
+        <Revele delai={60}>
+          <WidgetRdv />
+        </Revele>
+      </Section>
+
+      <Section
+        label="04 — Un produit, onze métiers"
         titre={
           <>
             Un diner ne vend pas{" "}
@@ -152,7 +182,7 @@ export default function Page() {
       </Section>
 
       <Section
-        label="04 — Ce que ça coûte"
+        label="05 — Ce que ça coûte"
         titre={
           <>
             39 € par mois,{" "}
@@ -181,27 +211,31 @@ export default function Page() {
       </Section>
 
       <Section
-        label="05 — Ce que je referais autrement"
+        label="06 — Ce que j’ai appris"
         titre={
           <>
-            Trois choses que j’ai <span className="serif">apprises à la dure.</span>
+            Le design compte,{" "}
+            <span className="serif">mais pas comme je le croyais.</span>
           </>
         }
       >
         <Revele className="tb-texte">
           <p>
-            J’ai passé des semaines sur les modèles avant de comprendre que le
-            commerçant se moque du style. Ce qu’il veut, c’est voir arriver la
-            commande et savoir ce qu’il a encaissé. Les modèles que j’ajoute
-            aujourd’hui mettent la commande au centre et le décor autour.
+            J’ai d’abord cru qu’il fallait tout laisser régler. Des couleurs, des
+            tailles de texte, des options partout : chaque commerçant aurait
+            « sa » boutique, et personne ne ressemblerait à personne.
           </p>
           <p>
-            J’ai laissé trop de réglages. Quelqu’un qui hésite entre dix options
-            n’en choisit aucune : il ferme l’onglet et rappelle son neveu.
+            C’est l’inverse qui s’est produit. Trop de réglages, et Ti-Boutik ne
+            ressemble plus à une application qui aide à gérer un commerce : il
+            ressemble à un éditeur de sites, avec un catalogue d’options à
+            remplir. Le commerçant se noie, ferme l’onglet, rappelle son neveu.
           </p>
           <p>
-            Et j’ai appris à écrire un prix une seule fois par page. Trois
-            arguments valent moins qu’un chiffre clair.
+            Ce que j’ai gardé : chaque modèle a une vraie personnalité, et c’est
+            ça qui permet à un professionnel de se démarquer. Ce que j’ai
+            retiré : les réglages qui ne servent qu’à régler. Un modèle juste,
+            deux ou trois choix, et on passe à la commande.
           </p>
         </Revele>
       </Section>
