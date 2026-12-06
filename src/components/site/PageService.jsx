@@ -49,24 +49,32 @@ export function PageService({ offreId }) {
             Offre · {offre.nom}
           </Revele>
           <Revele as="h1" delai={60}>
-            {offre.nom},{" "}
-            <span className="serif">
-              {offreId === "outil"
-                ? "sur devis."
-                : offreId === "boutique"
-                  ? "à partir de 800 €."
-                  : "à partir de 500 €."}
-              {/* Le même geste que le héros de l'accueil : le prix est entouré
-                  au crayon, une fois, à l'arrivée. */}
-              <svg
-                className="cercle filtre-crayon"
-                viewBox="0 0 300 100"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <ellipse cx="150" cy="50" rx="145" ry="43" pathLength="1" />
-              </svg>
-            </span>
+            {offre.heroTitre ? (
+              <>
+                {offre.heroTitre[0]}{" "}
+                <span className="serif">{offre.heroTitre[1]}</span>
+              </>
+            ) : (
+              <>
+                {offre.nom},{" "}
+                <span className="serif">
+                  {offreId === "boutique"
+                    ? "à partir de 800 €."
+                    : "à partir de 500 €."}
+                  {/* Le même geste que le héros de l'accueil : le prix est
+                      entouré au crayon, une fois, à l'arrivée. Pas de cercle
+                      quand il n'y a pas de prix. */}
+                  <svg
+                    className="cercle filtre-crayon"
+                    viewBox="0 0 300 100"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <ellipse cx="150" cy="50" rx="145" ry="43" pathLength="1" />
+                  </svg>
+                </span>
+              </>
+            )}
           </Revele>
           <Revele as="p" delai={120} className="lead">
             {offre.chapeau}
@@ -351,8 +359,14 @@ export function PageService({ offreId }) {
           
           titre={
             <>
-              {unSeulExemple ? "Un site qu’on peut" : "Des sites qu’on peut"}{" "}
-              <span className="serif">ouvrir.</span>
+              Voici{" "}
+              <span className="serif">
+                {exemples.length === 1
+                  ? "un exemple."
+                  : exemples.length === 2
+                    ? "deux exemples."
+                    : "trois exemples."}
+              </span>
             </>
           }
         >

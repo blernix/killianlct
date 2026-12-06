@@ -316,6 +316,12 @@ export const detailsOffres = {
     chemin: "/services/outil-en-ligne/",
     // Pas de prix affiché : un outil se chiffre après avoir écrit son périmètre.
     prix: "Sur devis",
+    // Le nom de l'offre est une étiquette de menu ; le titre, lui, dit ce que
+    // le site fait — c'est cette phrase-là que les gens cherchent.
+    heroTitre: [
+      "Un site qui prend les rendez‑vous, reçoit les demandes",
+      "et garde les dossiers.",
+    ],
     description:
       "Un site qui prend les rendez-vous, reçoit les demandes complètes et ouvre un espace client : construit sur devis après un appel de 30 minutes. Exemple : Terrasigne.",
     chapeau:
@@ -413,7 +419,7 @@ export const detailsOffres = {
       apres:
         "Les rendez-vous se prennent seuls, l’agenda suit, et elle n’a plus à répondre à « tu as de la place samedi ? ».",
     },
-    exemples: ["Terrasigne", "Bernier Palettes"],
+    exemples: ["Terrasigne"],
     pourQui: [
       "Vous passez vos journées à donner des créneaux, des tarifs ou des informations qui ne changent pas",
       "Les demandes arrivent par téléphone ou WhatsApp, et il manque toujours une information",
