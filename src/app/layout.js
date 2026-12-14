@@ -1,7 +1,7 @@
 import { Bricolage_Grotesque, IBM_Plex_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import "./refonte.css";
+import "./nuit.css";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { BoutonWhatsApp } from "@/components/site/BoutonWhatsApp";
@@ -125,7 +125,7 @@ export default function RootLayout({ children }) {
         {/* Sans JavaScript, les éléments révélés resteraient invisibles :
             le contenu doit être lisible même si le script ne tourne pas. */}
         <noscript>
-          <style>{`.reveal{opacity:1 !important;transform:none !important;clip-path:none !important}`}</style>
+          <style>{`.reveal{opacity:1 !important;transform:none !important;clip-path:none !important;filter:none !important}.v3-horiz{height:auto !important}.v3-horiz-sticky{position:static !important;height:auto !important;overflow:visible !important;display:block !important}.v3-horiz-piste{width:auto !important;transform:none !important;display:block !important}.v3-panneau{width:auto !important;height:auto !important;padding:64px 20px !important}`}</style>
         </noscript>
         <a
           href="#contenu"
