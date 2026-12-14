@@ -789,11 +789,15 @@ a {
   color: #000;
   text-decoration-color: #000;
 }
-.v3-fenetre--grande {
-  flex: 1 1 auto;
-  min-height: 0;
+.v3-vitrine .v3-fenetre--grande {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  transition: none;
+}
+.v3-vitrine .v3-fenetre--grande:hover {
+  border-color: rgba(11, 12, 11, 0.28);
 }
 .v3-vitrine-ecran {
   position: relative;
@@ -802,13 +806,21 @@ a {
   overflow: hidden;
   background: #fff;
 }
-.v3-vitrine-ecran img {
+.v3-vitrine .v3-vitrine-ecran img,
+.v3-vitrine .v3-fenetre--grande:hover img {
   position: absolute;
   top: 0;
   left: 0;
+  right: auto;
+  bottom: auto;
   width: 100%;
   height: auto;
+  max-width: none;
+  aspect-ratio: auto;
+  object-fit: fill;
+  object-position: initial;
   display: block;
+  transition: none;
   transform: translate3d(0, calc(var(--p, 0) * var(--course, 0px) * -1), 0);
   will-change: transform;
 }
@@ -834,7 +846,8 @@ a {
     aspect-ratio: 4 / 3;
     height: auto;
   }
-  .v3-vitrine-ecran img {
+  .v3-vitrine-ecran img,
+  .v3-vitrine .v3-fenetre--grande:hover img {
     transform: none;
   }
 }
@@ -859,8 +872,16 @@ a {
     aspect-ratio: 4 / 3;
     height: auto;
   }
-  .v3-vitrine-ecran img {
+  .v3-vitrine-ecran img,
+  .v3-vitrine .v3-fenetre--grande:hover img {
     transform: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: fill;
   }
 }
 .v3-kicker {
