@@ -2,6 +2,8 @@
 
 ## Refonte v3 « Nuit » (14/12 soir, branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
 
+**Mise à jour 14/12 nuit — vitrines (commit `87e78d4`)** : la grille de 3 captures 16:9 est remplacée par `Vitrines.jsx` — chaque site occupe tout l'écran dans une fenêtre navigateur et **défile en entier à l'intérieur au rythme du scroll** (images pleine page 1280 px dans `public/shots/full/`, 1,1 Mo au total : terrasigne 5251 px, mimosa 9428 px, merieux 2675 px). Sur mobile ou en mouvement réduit : cadre 4:3 en haut du site + lien « Ouvrir le domaine ». Vérifié à 1440 (p 0,45 → translate −1880 px sur Terrasigne) et 390 (repli statique, 0 débordement).
+
 Direction demandée par Killian : élégant, minimaliste, presque haut de gamme ; moins d'informations sur l'accueil ; immersif, « des mots qui pop », on se laisse porter par le scroll ; envie de garder le noir.
 - **Palette** : encre `#0b0c0b`, os `#f2efe7`, accent ambre `#e2a856` — le cobalt de la v2 est abandonné. Contrastes : os/noir 17:1, ambre/noir 9,3:1.
 - **Accueil** : hero plein écran « Des sites qui travaillent. » ; bandeau de mots en mouvement ; 3 scènes plein écran (« On vous cherche. » / « On ne vous trouve pas. » / « Un site répond. ») ; **offres en défilement horizontal** sur ordinateur (piloté par le scroll vertical, conteneur sticky, molette jamais détournée) et empilées sur mobile — `OffresHorizontales.jsx` ; preuve sur une feuille os (3 captures en fenêtres navigateur + la citation de Cindy) ; méthode « Vous parlez. Je code. » ; « Une personne, pas une agence. » ; Ti-Boutik ; contact.
