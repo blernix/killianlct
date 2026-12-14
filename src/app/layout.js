@@ -125,7 +125,7 @@ export default function RootLayout({ children }) {
         {/* Sans JavaScript, les éléments révélés resteraient invisibles :
             le contenu doit être lisible même si le script ne tourne pas. */}
         <noscript>
-          <style>{`.reveal{opacity:1 !important;transform:none !important;clip-path:none !important;filter:none !important}.v3-horiz{height:auto !important}.v3-horiz-sticky{position:static !important;height:auto !important;overflow:visible !important;display:block !important}.v3-horiz-piste{width:auto !important;transform:none !important;display:block !important}.v3-panneau{width:auto !important;height:auto !important;padding:64px 20px !important}`}</style>
+          <style>{`.reveal{opacity:1 !important;transform:none !important;clip-path:none !important;filter:none !important}.v3-horiz{height:auto !important}.v3-horiz-sticky{position:static !important;height:auto !important;overflow:visible !important;display:block !important}.v3-horiz-piste{width:auto !important;transform:none !important;display:block !important}.v3-panneau{width:auto !important;height:auto !important;padding:64px 20px !important}.v3-vitrine{height:auto !important}.v3-vitrine-sticky{position:static !important;height:auto !important;padding:0 !important}.v3-vitrine-ecran{flex:none !important;aspect-ratio:4/3 !important}`}</style>
         </noscript>
         <a
           href="#contenu"

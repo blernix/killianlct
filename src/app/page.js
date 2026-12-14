@@ -7,6 +7,7 @@ import { realisations } from "@/content/realisations";
 import { Revele } from "@/components/site/Revele";
 import { Bouton } from "@/components/site/Bouton";
 import { OffresHorizontales } from "@/components/site/OffresHorizontales";
+import { Vitrines } from "@/components/site/Vitrines";
 
 export const metadata = {
   title: site.titre,
@@ -18,6 +19,14 @@ export const metadata = {
 const vedettes = ["terrasigne", "mimosa", "cabinet-merieux"]
   .map((slug) => realisations.find((r) => r.slug === slug))
   .filter(Boolean);
+
+// Captures pleine page (1280 px de large), prises le 14/12 sur les sites en ligne.
+const pleines = {
+  terrasigne: { src: "/shots/full/terrasigne.webp", l: 1280, h: 5251 },
+  mimosa: { src: "/shots/full/mimosa.webp", l: 1280, h: 9428 },
+  "cabinet-merieux": { src: "/shots/full/merieux.webp", l: 1280, h: 2675 },
+};
+const vitrines = vedettes.map((r) => ({ ...r, plein: pleines[r.slug] }));
 
 // Une seule citation sur l'accueil — les six restent sur les pages concernées.
 const citation = avis[0];
@@ -124,42 +133,13 @@ export default function Accueil() {
           <Revele>
             <p className="v3-kicker v3-kicker--sombre">Réalisations</p>
             <h2 className="v3-dit v3-dit--sombre">Six sites sont déjà en ligne.</h2>
+            <p className="v3-sous v3-sous--sombre">
+              Trois d’entre eux, en entier : le site défile dans son cadre à
+              mesure que vous descendez.
+            </p>
           </Revele>
 
-          <div className="v3-vitres">
-            {vedettes.map((r, i) => (
-              <Revele as="article" key={r.slug} delai={i * 70}>
-                <a
-                  className="v3-fenetre"
-                  href={r.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Ouvrir le site ${r.nom} dans un nouvel onglet`}
-                >
-                  <span className="v3-barre" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                    <span className="v3-url">{r.domaine}</span>
-                  </span>
-                  <img
-                    src={r.image}
-                    alt={r.alt}
-                    width="1280"
-                    height="800"
-                    loading={i === 0 ? "eager" : "lazy"}
-                    decoding="async"
-                  />
-                </a>
-                <p className="v3-vitre-legende">
-                  <b>{r.nom}</b>
-                  <span>
-                    {r.metier} · {r.ville}
-                  </span>
-                </p>
-              </Revele>
-            ))}
-          </div>
+          <Vitrines sites={vitrines} />
 
           <Revele as="figure" delai={80} className="v3-citation">
             <blockquote>« {citation.texte} »</blockquote>
