@@ -1,5 +1,14 @@
 # DOUTES — ce qui reste à trancher
 
+## Refonte v3 « Nuit » (14/12 soir, branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
+
+Direction demandée par Killian : élégant, minimaliste, presque haut de gamme ; moins d'informations sur l'accueil ; immersif, « des mots qui pop », on se laisse porter par le scroll ; envie de garder le noir.
+- **Palette** : encre `#0b0c0b`, os `#f2efe7`, accent ambre `#e2a856` — le cobalt de la v2 est abandonné. Contrastes : os/noir 17:1, ambre/noir 9,3:1.
+- **Accueil** : hero plein écran « Des sites qui travaillent. » ; bandeau de mots en mouvement ; 3 scènes plein écran (« On vous cherche. » / « On ne vous trouve pas. » / « Un site répond. ») ; **offres en défilement horizontal** sur ordinateur (piloté par le scroll vertical, conteneur sticky, molette jamais détournée) et empilées sur mobile — `OffresHorizontales.jsx` ; preuve sur une feuille os (3 captures en fenêtres navigateur + la citation de Cindy) ; méthode « Vous parlez. Je code. » ; « Une personne, pas une agence. » ; Ti-Boutik ; contact.
+- **Retirés de l'accueil** : FAQ (8 questions), grille des 6 avis, livrables détaillés, registre des offres. Le balisage FAQPage n'est plus posé sur `/` (le contenu `faq.js` reste dans le dépôt) — à remettre sur `/contact` si tu veux la garder consultable.
+- **Pages intérieures** : palette et typo sombres par les jetons (non refondues en structure). Boutons flottants réaccordés (WhatsApp ambre, assistant os).
+- **Umami** : toujours commenté dans `layout.js` (vérifié sur le HTML servi, 0 script analytics).
+
 ## Refonte du 14/12 (branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
 
 Proposition appliquée sur l'accueil, en attente du retour de Killian :
