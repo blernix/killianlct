@@ -7,7 +7,6 @@ import { realisations } from "@/content/realisations";
 import { Revele } from "@/components/site/Revele";
 import { Bouton } from "@/components/site/Bouton";
 import { OffresHorizontales } from "@/components/site/OffresHorizontales";
-import { Progression } from "@/components/site/Progression";
 
 export const metadata = {
   title: site.titre,
@@ -26,8 +25,6 @@ const citation = avis[0];
 export default function Accueil() {
   return (
     <div className="v3">
-      <Progression />
-
       {/* ------------------------------------------------------------- héros */}
       <section className="v3-hero">
         <div className="v3-hero-in">

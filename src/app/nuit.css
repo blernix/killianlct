@@ -1007,3 +1007,97 @@ a {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Contrôles flottants accordés au thème sombre (WhatsApp + assistant)
+   ========================================================================== */
+.wa-flottant {
+  background: var(--ambre);
+  color: var(--noir);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+.wa-flottant:hover {
+  background: var(--ambre-clair);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+.asst-bouton {
+  background: var(--os);
+  color: var(--noir);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+.asst-bouton:hover {
+  background: #ffffff;
+}
+.asst-panneau {
+  border: 1px solid var(--trait);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.asst-titre {
+  font-family: var(--font-sans);
+  font-style: normal;
+  letter-spacing: -0.02em;
+  color: var(--os);
+}
+.asst-sous-titre {
+  color: var(--encre-3);
+}
+.asst-bulle--assistant {
+  background: var(--noir-3);
+  border-color: var(--trait);
+  color: var(--os);
+}
+.asst-bulle--visiteur {
+  background: var(--ambre);
+  color: var(--noir);
+}
+.asst-attente {
+  background: var(--noir-3);
+  border-color: var(--trait);
+}
+.asst-attente span {
+  background: var(--os-3);
+}
+.asst-suggestion {
+  color: var(--os);
+  border-color: var(--trait);
+}
+.asst-suggestion:hover {
+  background: var(--noir-3);
+}
+.asst-champ {
+  background: var(--noir-3);
+  border-color: var(--trait);
+}
+.asst-champ textarea {
+  color: var(--os);
+}
+.asst-champ textarea::placeholder {
+  color: var(--os-3);
+}
+.asst-envoyer {
+  background: var(--ambre);
+  color: var(--noir);
+}
+.asst-envoyer:disabled {
+  opacity: 0.45;
+}
+.asst-note {
+  color: var(--encre-3);
+}
+.asst-erreur {
+  background: #2a1512;
+  border-color: #5b2a22;
+  color: var(--os);
+}
+.asst-recap {
+  background: #16140e;
+  border-color: var(--trait);
+  color: var(--os);
+}
+.asst-erreur a,
+.asst-recap a {
+  color: var(--ambre);
+}
+.asst-en-ligne {
+  border-color: var(--noir-2);
+}
