@@ -1,5 +1,17 @@
 # DOUTES — ce qui reste à trancher
 
+## Refonte du 14/12 (branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
+
+Proposition appliquée sur l'accueil, en attente du retour de Killian :
+- **H1 de l'accueil** : « Des sites qui prennent vos commandes et vos rendez-vous. » remplace « Votre identité digitale, à votre image. » (qui ne disait ni le métier ni pour qui). Le sous-titre est conservé.
+- **Bordereau des offres dans le hero** : les trois offres et leurs prix dès le premier écran (le prix affiché répond à la question n°1 avant de scroller) ; chaque ligne mène à la page de l'offre.
+- **Ordre de l'accueil** : hero → 3 réalisations en fenêtres navigateur → 6 avis → offres en registre (fusion situations + offres) → ce qui est compris dans tous les prix → 4 étapes → à propos → Ti-Boutik → FAQ → contact.
+- **Direction visuelle** : papier `#f2f3ef` + encre `#101712` + cobalt `#1c3dff` ; Bricolage Grotesque (titres et texte) + IBM Plex Mono (prix, libellés, métadonnées). Gloock, Fraunces et DM Sans retirées ; feuilles, carte de Guadeloupe, grain et fil de crayon retirés de l'accueil (les pages intérieures suivent la palette et la typo par les jetons).
+- **Umami** : les deux `<Script>` sont commentés dans `layout.js` pour la branche `dev` — à réactiver avant toute mise en ligne en production.
+- **« Outil en ligne »** : la ligne du bordereau résume l'offre en « Rendez-vous, demandes de devis et dossiers suivis. » (champ `court` dans `offres.js`).
+- **Journal / Ti-Boutik / pages d'offres** : non refaits en profondeur — ils ont reçu la nouvelle palette et la nouvelle typo, leur structure et leurs textes sont inchangés.
+
+
 Mis à jour le 29/11/2026, après vérification dans le code et sur le site en ligne.
 Ce qui est listé ici n'est **pas** fait : soit ça attend une décision de Killian,
 soit c'est un fait à confirmer (je ne l'invente pas).
