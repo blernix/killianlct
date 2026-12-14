@@ -71,7 +71,7 @@ export function OffresHorizontales({ offres }) {
                 </Link>
               </div>
               {index === 0 && (
-                <span className="v3-panneau-num" aria-hidden="true" style={{ position: "absolute", right: "max(var(--pad), calc((100vw - var(--maxw)) / 2))", bottom: "34px", color: "var(--encre-3)" }}>
+                <span className="v3-panneau-hint" aria-hidden="true">
                   Défilez pour voir les trois
                 </span>
               )}
