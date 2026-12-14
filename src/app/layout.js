@@ -1,45 +1,31 @@
-import { Bricolage_Grotesque, DM_Sans, Fraunces, Gloock } from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import "./refonte.css";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { BoutonWhatsApp } from "@/components/site/BoutonWhatsApp";
 import { Assistant } from "@/components/site/Assistant";
 import { Animations } from "@/components/site/Animations";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
-import { FilPage } from "@/components/site/FilPage";
-import { FiltreCrayon } from "@/components/site/FiltreCrayon";
 import { JsonLd } from "@/components/site/JsonLd";
 import { grapheGlobal } from "@/content/donnees-structurees";
 import { site } from "@/content/site";
 
-// Deux polices, auto-hébergées au build : DM Sans pour lire, Fraunces italique
-// pour les accents. Aucun appel à Google au chargement de la page.
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-// Gloock : titres. Serif à très fort contraste, un seul poids.
-const gloock = Gloock({
-  variable: "--font-gloock",
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-});
-
-// Bricolage Grotesque : lecture courante. Grotesque au trait irrégulier.
+// Refonte 14/12 — deux familles, deux rôles.
+// Bricolage Grotesque : titres et texte courant (variable, 200-800).
+// IBM Plex Mono : étiquettes, prix, chiffres, métadonnées — la part « outil ».
+// Auto-hébergées au build : aucun appel à Google au chargement.
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
   display: "swap",
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
-  style: ["italic"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -79,9 +65,7 @@ export const metadata = {
     description: site.description,
     images: ["/og-image.jpg"],
   },
-  // Marque : anneau moka + « kl » (tracés purs, aucune police). L'anneau est moka
-  // sur les onglets clairs, tout crème sur les onglets sombres ; les bitmap sont
-  // les replis pour les navigateurs qui n'affichent pas le SVG.
+  // Marque : anneau + « kl » (tracés purs, aucune police).
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -94,12 +78,12 @@ export const metadata = {
   },
 };
 
-// Couleur de la barre du navigateur mobile : crème du site en thème clair,
-// nuit du pied de page en thème sombre — les deux tons de la marque.
+// Couleur de la barre du navigateur mobile : papier du site en thème clair,
+// encre du pied de page en thème sombre.
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e1d4c2" },
-    { media: "(prefers-color-scheme: dark)", color: "#1d1307" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f3ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#101712" },
   ],
 };
 
@@ -107,9 +91,9 @@ export const viewport = {
 // src/content/donnees-structurees.js (repris en `provider` par les Service).
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" className={`${dmSans.variable} ${fraunces.variable} ${gloock.variable} ${bricolage.variable} essai-gloock`}>
+    <html lang="fr" className={`${bricolage.variable} ${plexMono.variable}`}>
       <head>
-        {/* Favicon d'onglet sombre : la variante crème, quand le navigateur est en
+        {/* Favicon d'onglet sombre : la variante claire, quand le navigateur est en
             thème sombre. Déclarée à la main, media inclus, pour être sûre d'être là. */}
         <link
           rel="icon"
@@ -117,10 +101,11 @@ export default function RootLayout({ children }) {
           type="image/svg+xml"
           media="(prefers-color-scheme: dark)"
         />
-        {/* Mesure d'audience Umami, sans cookie. La relecture de navigation
-            (recorder.js) est activée : elle est anonyme — pas d'IP conservée,
-            champs de formulaire masqués — et ne sert qu'à voir où une page
-            perd ses lecteurs. Mentionnée dans la page confidentialité. */}
+        {/* Mesure d'audience Umami — DÉSACTIVÉE PENDANT LE CHANTIER (branche dev /
+            aperçu refonte.killian-lecrut.com) : les visites de relecture ne doivent
+            pas entrer dans les statistiques du site en ligne. Réactivation avant mise
+            en ligne : retirer les deux commentaires autour des <Script>. */}
+        {/*
         <Script
           id="umami-analytics"
           src="https://analytique.killian-lecrut.com/script.js"
@@ -133,6 +118,7 @@ export default function RootLayout({ children }) {
           data-website-id="5a20d280-097c-4c88-b6a5-614ac5fa30a1"
           strategy="afterInteractive"
         />
+        */}
         <JsonLd donnees={grapheGlobal()} />
       </head>
       <body>
@@ -141,8 +127,6 @@ export default function RootLayout({ children }) {
         <noscript>
           <style>{`.reveal{opacity:1 !important;transform:none !important;clip-path:none !important}`}</style>
         </noscript>
-        <FiltreCrayon />
-        <div className="grain" aria-hidden="true" />
         <a
           href="#contenu"
           className="btn btn-ghost"
@@ -157,7 +141,6 @@ export default function RootLayout({ children }) {
         </a>
         <Nav />
         <main id="contenu">
-          <FilPage />
           {children}
         </main>
         <Footer />

@@ -13,6 +13,7 @@ export const offres = [
     prixPrefixe: "Dès",
     prix: "500 €",
     accroche: "Pour être trouvé, et répondre avant le premier appel.",
+    court: "Être trouvé, répondre avant le premier appel.",
     inclus: [
       "Les pages qu’il faut, écrites avec vous",
       "Lisible et rapide sur téléphone",
@@ -32,6 +33,7 @@ export const offres = [
     prixPrefixe: "Dès",
     prix: "800 €",
     accroche: "Les commandes arrivent écrites, pas au téléphone.",
+    court: "Les commandes arrivent écrites, pas au téléphone.",
     inclus: [
       "Vos produits, avec photos et disponibilités",
       "Panier et commande",
@@ -52,6 +54,7 @@ export const offres = [
     prix: "Sur devis",
     accroche:
       "Votre site ne se présente pas : il prend les rendez-vous, reçoit les demandes, garde les dossiers.",
+    court: "Rendez-vous, demandes de devis et dossiers suivis.",
     inclus: [
       "Prise de rendez-vous reliée à votre agenda",
       "Demandes de devis complètes, photos comprises",
