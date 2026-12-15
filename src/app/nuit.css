@@ -2698,3 +2698,92 @@ a {
   opacity: 0.5;
   mix-blend-mode: screen;
 }
+
+/* 13. Bandeau infini des logos d'outils (accueil, bande « le site est le départ »). */
+.v8-bloc {
+  margin-top: clamp(34px, 5vw, 56px);
+}
+.v8-logos {
+  position: relative;
+  overflow: hidden;
+  margin-top: 16px;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
+}
+.v8-logos-piste {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: v8-defile 38s linear infinite;
+  will-change: transform;
+}
+.v8-logos:hover .v8-logos-piste,
+.v8-logos:focus-within .v8-logos-piste {
+  animation-play-state: paused;
+}
+.v8-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--os);
+  opacity: 0.62;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: opacity 0.25s;
+}
+.v8-logo:hover {
+  opacity: 1;
+}
+.v8-logo svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.v8-logo img {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+@keyframes v8-defile {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v8-logos {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .v8-logos-piste {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .v8-logo[aria-hidden="true"] {
+    display: none;
+  }
+}

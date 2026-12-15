@@ -12,6 +12,7 @@ import { PhraseRemplie } from "@/components/site/PhraseRemplie";
 import { Portail } from "@/components/site/Portail";
 import { FractureHero } from "@/components/site/FractureHero";
 import { MotsAnimes } from "@/components/site/MotsAnimes";
+import { LogosMarquee } from "@/components/site/LogosMarquee";
 
 export const metadata = {
   title: site.titre,
@@ -49,6 +50,10 @@ export default function Accueil() {
           <Revele as="p" delai={130} className="v3-sous">
             Votre prochain client tape votre métier et votre ville. Il décide
             en quelques secondes.
+          </Revele>
+          <Revele delai={140} className="v8-bloc">
+            <p className="v3-kicker">Les outils que je peux brancher</p>
+            <LogosMarquee />
           </Revele>
         </div>
       </section>
