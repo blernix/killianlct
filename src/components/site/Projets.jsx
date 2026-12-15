@@ -20,12 +20,17 @@ export function Projets({ sites }) {
       if (e.key === "Escape") fermer();
     };
     document.addEventListener("keydown", surTouche);
-    const avant = document.body.style.overflow;
+    const avant = {
+      body: document.body.style.overflow,
+      html: document.documentElement.style.overflow,
+    };
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     panneau.current?.focus();
     return () => {
       document.removeEventListener("keydown", surTouche);
-      document.body.style.overflow = avant;
+      document.body.style.overflow = avant.body;
+      document.documentElement.style.overflow = avant.html;
       dernierFocus.current?.focus?.();
     };
   }, [actif, fermer]);
