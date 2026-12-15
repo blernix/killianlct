@@ -2440,7 +2440,6 @@ a {
 /* 11. Mots animés des scènes (accueil) : montée + flou → net, mot par mot. */
 .mv-mots .mv-mot {
   display: inline-block;
-  margin-right: 0.24em;
   opacity: 0;
   transform: translateY(0.55em) scale(0.96);
   filter: blur(8px);
@@ -2450,9 +2449,6 @@ a {
     filter 0.7s ease;
   transition-delay: calc(var(--i, 0) * 0.09s);
   will-change: transform, opacity, filter;
-}
-.mv-mots .mv-mot:last-child {
-  margin-right: 0;
 }
 .mv-mots.mv-vu .mv-mot {
   opacity: 1;

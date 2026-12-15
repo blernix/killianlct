@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 
 /* Mots d'un titre qui « poppent » un par un (montée + flou → net), dans
    l'esprit des scènes de l'accueil. Déclenchement à l'entrée dans l'écran,
@@ -45,9 +45,12 @@ export function MotsAnimes({ texte, as: Balise = "h2", className = "", apres = 0
   return (
     <Balise ref={ref} className={`mv-mots ${className}`.trim()}>
       {mots.map((mot, i) => (
-        <span className="mv-mot" key={i} style={{ "--i": i }}>
-          {mot}
-        </span>
+        <Fragment key={i}>
+          <span className="mv-mot" style={{ "--i": i }}>
+            {mot}
+          </span>
+          {i < mots.length - 1 ? " " : null}
+        </Fragment>
       ))}
     </Balise>
   );
