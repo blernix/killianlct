@@ -2764,6 +2764,11 @@ a {
   height: 24px;
   border-radius: 6px;
 }
+.v8-logo img[src="/logos/hermes.png"] {
+  width: auto;
+  height: 26px;
+  border-radius: 0;
+}
 @keyframes v8-defile {
   from {
     transform: translateX(0);

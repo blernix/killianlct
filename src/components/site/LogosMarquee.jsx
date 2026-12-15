@@ -6,7 +6,7 @@ import { logos } from "@/content/logos";
    réduit : liste statique qui passe à la ligne. Décoratif : aria-hidden sur
    la copie, chaque item porte son nom lisible. */
 const TOUS = [
-  { nom: "Hermes", img: "/marque-kl.svg" },
+  { nom: "Hermes", img: "/logos/hermes.png" },
   ...logos.map((l) => ({ nom: l.nom, inner: l.inner, cle: l.cle })),
 ];
 
