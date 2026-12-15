@@ -10,6 +10,9 @@
 
 ## Refonte v3 « Nuit » (14/12 soir, branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
 
+**15/12 — Scènes de l'accueil : animations de mots renforcées** : les 3 gestes diffèrent — 01 « On vous cherche. » mots qui sortent d'un masque en montant + filet court qui se trace ; 02 « On ne vous trouve pas. » mots qui se stabilisent depuis un flou 14 px avec décalage latéral (pas de filet) ; 03 « Un site répond. » pop en rebond (overshoot) + filet pleine largeur qui se trace. Ajout d'une lueur radiale qui dérive dans chaque scène (`v3-derive`, 18 s) et d'un numéro en filigrane qui flotte (`translate`, pas `transform`, pour préserver le centrage). Vérifié à l'image et par états calculés ; mouvement réduit coupe tout.
+
+
 **15/12 — Verre liquide (réfraction) — démo sur /themes** : Killian a montré « Liquid Glass Tab Bar » (floodesign, iOS 26) qui est très différent de notre verre dépoli : lentille réfractante, bord épais spéculaire, liseré bleu, pas de flou, fond recopié décalé à l'intérieur (astuce : repeindre le fond avec --x/--y dans la lentille), lentille qui glisse en ressort. Ajouté un bloc « Verre liquide — réfraction » sur `/themes` (`.lg-scene`, `.lg-bar`, `.lg-lentille`) pour comparaison. Décision attendue : appliquer cette recette à la nav / aux panneaux / à la fiche quand Killian aura son fond.
 
 
