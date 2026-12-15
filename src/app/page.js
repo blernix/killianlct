@@ -51,10 +51,6 @@ export default function Accueil() {
             Votre prochain client tape votre métier et votre ville. Il décide
             en quelques secondes.
           </Revele>
-          <Revele delai={140} className="v8-bloc">
-            <p className="v3-kicker">Les outils que je peux brancher</p>
-            <LogosMarquee />
-          </Revele>
         </div>
       </section>
 
@@ -130,6 +126,10 @@ export default function Accueil() {
               place. Ce qu’il vous faut dépend de ce qui vous manque — je vous
               le dis au premier appel, sans détour.
             </p>
+          </Revele>
+          <Revele delai={140} className="v8-bloc">
+            <p className="v3-kicker">Les outils que je peux brancher</p>
+            <LogosMarquee />
           </Revele>
         </div>
       </section>
