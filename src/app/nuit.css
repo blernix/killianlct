@@ -1450,6 +1450,9 @@ a {
 .v6-hero {
   position: relative;
   height: 200svh;
+  /* La piste démarre tout en haut de l'écran (sous la nav, qui reste
+     au-dessus en sticky) : le premier pixel de scroll compte déjà. */
+  margin-top: calc(-1 * var(--h-nav));
 }
 .v6-hero > .v6-dessous {
   position: sticky;
