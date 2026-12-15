@@ -7,6 +7,7 @@ import { Footer } from "@/components/site/Footer";
 import { BoutonWhatsApp } from "@/components/site/BoutonWhatsApp";
 import { Assistant } from "@/components/site/Assistant";
 import { Animations } from "@/components/site/Animations";
+import { MotsFlou } from "@/components/site/MotsFlou";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { JsonLd } from "@/components/site/JsonLd";
 import { grapheGlobal } from "@/content/donnees-structurees";
@@ -125,7 +126,7 @@ export default function RootLayout({ children }) {
         {/* Sans JavaScript, les éléments révélés resteraient invisibles :
             le contenu doit être lisible même si le script ne tourne pas. */}
         <noscript>
-          <style>{`.reveal{opacity:1 !important;transform:none !important;clip-path:none !important;filter:none !important}.v3-horiz{height:auto !important}.v3-horiz-sticky{position:static !important;height:auto !important;overflow:visible !important;display:block !important}.v3-horiz-piste{width:auto !important;transform:none !important;display:block !important}.v3-panneau{width:auto !important;height:auto !important;padding:64px 20px !important}.v3-vitrine{height:auto !important}.v3-vitrine-sticky{position:static !important;height:auto !important;padding:0 !important}.v3-vitrine-ecran{flex:none !important;aspect-ratio:4/3 !important}`}</style>
+          <style>{`.reveal{opacity:1 !important;transform:none !important;clip-path:none !important;filter:none !important}.v3-horiz{height:auto !important}.v3-horiz-sticky{position:static !important;height:auto !important;overflow:visible !important;display:block !important}.v3-horiz-piste{width:auto !important;transform:none !important;display:block !important}.v3-panneau{width:auto !important;height:auto !important;padding:64px 20px !important}.v3-vitrine{height:auto !important}.v3-vitrine-sticky{position:static !important;height:auto !important;padding:0 !important}.v3-vitrine-ecran{flex:none !important;aspect-ratio:4/3 !important}.v4-portail{height:100svh !important}.mf-mot{opacity:1 !important;filter:none !important;transform:none !important}.v4-mot{opacity:1 !important}`}</style>
         </noscript>
         <a
           href="#contenu"
@@ -147,6 +148,7 @@ export default function RootLayout({ children }) {
         <BoutonWhatsApp />
         <Assistant />
         <Animations />
+        <MotsFlou />
         <SmoothScroll />
       </body>
     </html>

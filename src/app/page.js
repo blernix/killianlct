@@ -8,6 +8,8 @@ import { Revele } from "@/components/site/Revele";
 import { Bouton } from "@/components/site/Bouton";
 import { OffresHorizontales } from "@/components/site/OffresHorizontales";
 import { Vitrines } from "@/components/site/Vitrines";
+import { PhraseRemplie } from "@/components/site/PhraseRemplie";
+import { Portail } from "@/components/site/Portail";
 
 export const metadata = {
   title: site.titre,
@@ -183,9 +185,11 @@ export default function Accueil() {
           05
         </span>
         <div className="v3-scene-in">
-          <Revele as="h2" className="v3-dit">
-            Une personne, pas une agence.
-          </Revele>
+          <PhraseRemplie
+            as="h2"
+            className="v3-dit"
+            lignes={["Une personne,", "pas une agence."]}
+          />
           <Revele as="p" delai={130} className="v3-sous">
             Killian Lecrut, développeur web indépendant en Guadeloupe. Un appel,
             un devis, un site en ligne — et c’est moi qui code chaque ligne.
@@ -224,6 +228,11 @@ export default function Accueil() {
           </Revele>
         </div>
       </section>
+
+      {/* ---------------------------------------------------------- portail */}
+      <Portail mot="BONJOUR" photo="/shots/terrasigne.webp">
+        Parlons de votre projet.
+      </Portail>
 
       {/* ---------------------------------------------------------- contact */}
       <section className="v3-contact" id="contact">

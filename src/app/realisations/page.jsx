@@ -4,6 +4,7 @@ import { site, lienContact } from "@/content/site";
 import { Revele } from "@/components/site/Revele";
 import { Section } from "@/components/site/Section";
 import { BlocRealisation } from "@/components/site/CarteRealisation";
+import { Pile } from "@/components/site/Pile";
 import { Bouton } from "@/components/site/Bouton";
 import { JsonLd } from "@/components/site/JsonLd";
 import { filAriane } from "@/content/donnees-structurees";
@@ -42,15 +43,15 @@ export default function Page() {
       </section>
 
       <Section entete={false}>
-        <div className="grille-reals">
-          {realisations.map((realisation, index) => (
+        <Pile>
+          {realisations.map((realisation) => (
             <BlocRealisation
               key={realisation.slug}
               realisation={realisation}
-              delai={(index % 2) * 60}
+              delai={0}
             />
           ))}
-        </div>
+        </Pile>
         <Revele
           as="p"
           className="aide"

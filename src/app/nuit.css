@@ -1267,3 +1267,161 @@ a {
 .asst-en-ligne {
   border-color: var(--noir-2);
 }
+
+/* =====================================================================
+   v4 — idées reprises de 21st.dev, réécrites en CSS maison (14/12 nuit)
+   1. MotsFlou       : titres des pages intérieures, flou → net (Blur Reveal)
+   2. PhraseRemplie  : mots qui s'allument au scroll (Scroll Fill Headline)
+   3. Pile           : cartes qui s'empilent (Stacking Cards)
+   4. Portail        : le O de BONJOUR s'ouvre en plein écran (Sticky Portal Reveal)
+   ===================================================================== */
+
+/* 1. MotsFlou */
+.mf-mot {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(0.06em);
+  transition:
+    opacity 0.6s ease,
+    filter 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 45ms);
+}
+.mf-in .mf-mot {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+
+/* 2. PhraseRemplie */
+.v4-remplie {
+  --p: 1;
+}
+.v4-remplie-ligne {
+  display: block;
+}
+.v4-mot {
+  display: inline-block;
+  margin-right: 0.22em;
+  opacity: clamp(0.16, calc((var(--p) * var(--n) - var(--i)) * 1.2), 1);
+}
+
+/* 3. Pile (page /realisations) */
+.pile {
+  display: flex;
+  flex-direction: column;
+  margin-top: 44px;
+}
+.pile-case {
+  position: sticky;
+  top: calc(var(--h-nav) + 24px + var(--i, 0) * 14px);
+  z-index: calc(var(--i, 0) + 1);
+  padding-bottom: 26px;
+}
+.pile-carte {
+  transform-origin: 50% 0;
+  transform: scale(calc(1 - var(--q, 0) * 0.04));
+  filter: brightness(calc(1 - var(--q, 0) * 0.3));
+  will-change: transform;
+}
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .pile {
+    gap: 26px;
+  }
+  .pile-case {
+    position: static;
+    padding-bottom: 0;
+  }
+  .pile-carte {
+    transform: none;
+    filter: none;
+  }
+}
+
+/* 4. Portail (accueil, avant le contact) */
+.v4-portail {
+  position: relative;
+  height: 280vh;
+  background: var(--noir);
+}
+.v4-portail-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--noir);
+}
+.v4-portail-mot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 650;
+  font-size: clamp(46px, 17.5vw, 280px);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--os);
+  white-space: nowrap;
+  user-select: none;
+}
+.v4-portail-l {
+  opacity: clamp(0, calc(1 - (var(--p, 0) - 0.18) * 3.4), 1);
+}
+.v4-portail-o {
+  flex: none;
+  width: 0.72em;
+  height: 0.72em;
+  border-radius: 50%;
+  background-color: #141513;
+  background-size: cover;
+  background-position: center 35%;
+  margin-inline: 0.015em;
+  box-shadow: 0 0 0 2px rgba(242, 239, 231, 0.14);
+  transform: scale(calc(1 + var(--p, 0) * var(--k, 16)));
+  will-change: transform;
+}
+.v4-portail-sticky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 12, 11, 0) 25%,
+    rgba(11, 12, 11, 0.94) 86%
+  );
+  opacity: clamp(0, calc((var(--p, 0) - 0.72) * 4), 1);
+}
+.v4-portail-suite {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14%;
+  z-index: 2;
+  padding: 0 24px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: clamp(1.2rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--os);
+  opacity: clamp(0, calc((var(--p, 0) - 0.8) * 6), 1);
+}
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .v4-portail {
+    height: 100svh;
+  }
+  .v4-portail-o {
+    transform: none;
+  }
+  .v4-portail-suite {
+    opacity: 1;
+    bottom: 14%;
+  }
+}
