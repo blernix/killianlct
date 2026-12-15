@@ -1468,6 +1468,7 @@ a {
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(3, 1fr);
   transform-style: preserve-3d;
+  background: var(--os);
 }
 .v5-tuile {
   position: relative;
