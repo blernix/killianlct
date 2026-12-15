@@ -10,6 +10,9 @@
 
 ## Refonte v3 « Nuit » (14/12 soir, branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
 
+**15/12 — Palette B (monochrome graphite) + verre (commits `a32e8d3`, puis marque/favicon)** : Killian a choisi B après la page /themes, avec du glassmorphisme « à certains endroits ». Fait : jetons `:root` de nuit.css — `--ambre` → os `#f2efe7`, `--ambre-clair` → blanc, surfaces graphite `#1a1c1b` / `#232624`, bordures os 20 %/50 %, `--signal*` en os, `--fxh` accent os ; `page.js` accent FractureHero `#f2efe7` ; marque et favicon SVG passés en os ; verre (`backdrop-filter blur + saturate`, fond translucide, bord clair, reflet haut) sur la nav (`.nav`), les panneaux d'offres (`.v3-panneau::before` + lueurs `.v3-horiz-sticky::before`) et la fiche projet (`.v7-modal`) ; repli : non prévu explicitement (le fond translucide suffit). Vérifié : plus aucun `#e2a856` dans `src/` ; hero, offres, fiche, footer, /realisations, page service relus à l'image ; wa-flottant en os (calculé rgb(242,239,231)). Killian doit fournir un fond pour faire ressortir le verre.
+
+
 **15/12 — Fiche projet en plein écran immersif (commits `8445457`, `270a1ac`)** : Killian veut garder l'immersif → le dialogue occupe 100vw × 100svh (plus de panneau centré sur fond sombre) : dégradé radial ambre en bas à droite, capture pleine page qui occupe toute la colonne gauche (737×792), titre XXL (clamp 2,4 → 4,6 rem), colonne texte centrée verticalement, entrée en fondu + léger zoom, croix fixe en haut à droite ; scroll de `html` et `body` verrouillés pendant l'ouverture. Vérifié 1440 (modal 1440×900, 0 débordement) et 390 (1 colonne, capture 42svh puis texte). Captures `v16-*`.
 
 
