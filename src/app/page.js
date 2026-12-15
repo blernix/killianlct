@@ -11,6 +11,7 @@ import { Projets } from "@/components/site/Projets";
 import { PhraseRemplie } from "@/components/site/PhraseRemplie";
 import { Portail } from "@/components/site/Portail";
 import { FractureHero } from "@/components/site/FractureHero";
+import { MotsAnimes } from "@/components/site/MotsAnimes";
 
 export const metadata = {
   title: site.titre,
@@ -44,9 +45,7 @@ export default function Accueil() {
           01
         </span>
         <div className="v3-scene-in">
-          <Revele as="h2" className="v3-dit">
-            On vous cherche.
-          </Revele>
+          <MotsAnimes as="h2" className="v3-dit" texte="On vous cherche." apres={40} />
           <Revele as="p" delai={130} className="v3-sous">
             Votre prochain client tape votre métier et votre ville.
           </Revele>
@@ -84,9 +83,7 @@ export default function Accueil() {
           02
         </span>
         <div className="v3-scene-in">
-          <Revele as="h2" className="v3-dit">
-            On ne vous trouve pas.
-          </Revele>
+          <MotsAnimes as="h2" className="v3-dit" texte="On ne vous trouve pas." />
           <Revele as="p" delai={130} className="v3-sous">
             Rien, ou une page qui ne dit ni vos horaires, ni vos tarifs, ni
             comment vous joindre.
@@ -100,9 +97,11 @@ export default function Accueil() {
           03
         </span>
         <div className="v3-scene-in">
-          <Revele as="h2" className="v3-dit v3-dit--ambre">
-            Un site répond.
-          </Revele>
+          <MotsAnimes
+            as="h2"
+            className="v3-dit v3-dit--ambre"
+            texte="Un site répond."
+          />
           <Revele as="p" delai={130} className="v3-sous">
             Horaires, tarifs, prestations, rendez-vous : dit une fois, pour
             tous ceux qui cherchent — même quand vous dormez.

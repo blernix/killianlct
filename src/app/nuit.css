@@ -2436,3 +2436,34 @@ a {
 .th-verre-petite .th-lien {
   color: #9db8dc;
 }
+
+/* 11. Mots animés des scènes (accueil) : montée + flou → net, mot par mot. */
+.mv-mots .mv-mot {
+  display: inline-block;
+  margin-right: 0.24em;
+  opacity: 0;
+  transform: translateY(0.55em) scale(0.96);
+  filter: blur(8px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.7s ease;
+  transition-delay: calc(var(--i, 0) * 0.09s);
+  will-change: transform, opacity, filter;
+}
+.mv-mots .mv-mot:last-child {
+  margin-right: 0;
+}
+.mv-mots.mv-vu .mv-mot {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mv-mots .mv-mot {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
