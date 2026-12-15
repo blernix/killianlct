@@ -7,7 +7,7 @@ import { realisations } from "@/content/realisations";
 import { Revele } from "@/components/site/Revele";
 import { Bouton } from "@/components/site/Bouton";
 import { OffresHorizontales } from "@/components/site/OffresHorizontales";
-import { Vitrines } from "@/components/site/Vitrines";
+import { Projets } from "@/components/site/Projets";
 import { PhraseRemplie } from "@/components/site/PhraseRemplie";
 import { Portail } from "@/components/site/Portail";
 import { FractureHero } from "@/components/site/FractureHero";
@@ -133,12 +133,12 @@ export default function Accueil() {
             <p className="v3-kicker v3-kicker--sombre">Réalisations</p>
             <h2 className="v3-dit v3-dit--sombre">Six sites sont déjà en ligne.</h2>
             <p className="v3-sous v3-sous--sombre">
-              Trois d’entre eux, en entier : le site défile dans son cadre à
-              mesure que vous descendez.
+              Trois d’entre eux, en un clic : ce que le site fait, ce qu’il y a
+              dedans, et le site entier.
             </p>
           </Revele>
 
-          <Vitrines sites={vitrines} />
+          <Projets sites={vitrines} />
 
           <Revele as="figure" delai={80} className="v3-citation">
             <blockquote>« {citation.texte} »</blockquote>
