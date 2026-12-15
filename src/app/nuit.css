@@ -1507,32 +1507,26 @@ a {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: max(3600px, 200%);
-  height: clamp(260px, 42vw, 500px);
-  display: flex;
-  animation: v6-vague 15s linear infinite;
-  will-change: transform;
-}
-.v6-foot-vague svg {
   display: block;
-  flex: 0 0 50%;
-  width: 50%;
-  height: 100%;
+  width: 100%;
+  height: clamp(260px, 42vw, 500px);
 }
 .v6-vague-1 {
   color: var(--ambre);
-  opacity: 0.06;
+  opacity: 0.065;
+  animation: v6-houle 9s ease-in-out infinite alternate;
 }
 .v6-vague-2 {
   color: var(--ambre);
   opacity: 0.12;
+  animation: v6-houle 7s ease-in-out -2.5s infinite alternate;
 }
-@keyframes v6-vague {
+@keyframes v6-houle {
   from {
-    transform: translateX(0);
+    transform: translateY(10px);
   }
   to {
-    transform: translateX(-50%);
+    transform: translateY(-14px);
   }
 }
 .v6-foot-in {

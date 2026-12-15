@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { site, lienContact } from "@/content/site";
 
@@ -7,35 +10,72 @@ import { site, lienContact } from "@/content/site";
    passées dans la palette Nuit ; en double pour une boucle sans couture.
    La colonne « newsletter » devient un appel à parler du projet : il n'y a
    pas de lettre d'information sur ce site. */
-const VAGUE_1 =
+// Trois états de la même courbe (mêmes commandes, mêmes points d'accroche) :
+// le tracé passe de l'un à l'autre en douceur → la vague monte et descend
+// comme une houle, sans défiler de gauche à droite.
+const A =
   "M0 250C200 150 400 50 600 100C800 150 1000 350 1200 300C1400 250 1600 150 1800 250V500H0V250Z";
-const VAGUE_2 =
-  "M0 250C200 200 400 100 600 150C800 200 1000 350 1200 300C1400 250 1600 200 1800 250V500H0V250Z";
+const B =
+  "M0 250C200 190 400 80 600 130C800 180 1000 320 1200 270C1400 230 1600 190 1800 250V500H0V250Z";
+const C =
+  "M0 250C200 120 400 40 600 90C800 140 1000 370 1200 320C1400 270 1600 120 1800 250V500H0V250Z";
 
-function Vagues() {
+function Vagues({ anime }) {
   return (
     <div className="v6-foot-vagues" aria-hidden="true">
-      <div className="v6-foot-vague">
-        {[0, 1].map((n) => (
-          <svg
-            key={n}
-            viewBox="0 0 1800 500"
-            preserveAspectRatio="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path d={VAGUE_1} fill="currentColor" className="v6-vague-1" />
-            <path d={VAGUE_2} fill="currentColor" className="v6-vague-2" />
-          </svg>
-        ))}
-      </div>
+      <svg
+        className="v6-foot-vague"
+        viewBox="0 0 1800 500"
+        preserveAspectRatio="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d={A} fill="currentColor" className="v6-vague-1">
+          {anime && (
+            <animate
+              attributeName="d"
+              dur="12s"
+              begin="-2s"
+              repeatCount="indefinite"
+              calcMode="spline"
+              keyTimes="0;0.5;1"
+              keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
+              values={`${A};${B};${A}`}
+            />
+          )}
+        </path>
+        <path d={C} fill="currentColor" className="v6-vague-2">
+          {anime && (
+            <animate
+              attributeName="d"
+              dur="8s"
+              begin="-1s"
+              repeatCount="indefinite"
+              calcMode="spline"
+              keyTimes="0;0.5;1"
+              keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
+              values={`${C};${A};${C}`}
+            />
+          )}
+        </path>
+      </svg>
     </div>
   );
 }
 
 export function Footer() {
+  const [anime, setAnime] = useState(true);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const maj = () => setAnime(!mq.matches);
+    maj();
+    mq.addEventListener("change", maj);
+    return () => mq.removeEventListener("change", maj);
+  }, []);
+
   return (
     <footer className="v6-foot" data-masque-flottant="pied">
-      <Vagues />
+      <Vagues anime={anime} />
       <div className="v6-foot-in">
         <div className="v6-foot-colonnes">
           <div className="v6-foot-col">
