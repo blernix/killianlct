@@ -45,7 +45,7 @@ export default function Accueil() {
           01
         </span>
         <div className="v3-scene-in">
-          <MotsAnimes as="h2" className="v3-dit" texte="On vous cherche." apres={40} />
+          <MotsAnimes as="h2" className="v3-dit" texte="On vous cherche." apres={40} variante={1} />
           <Revele as="p" delai={130} className="v3-sous">
             Votre prochain client tape votre métier et votre ville. Il décide
             en quelques secondes.
@@ -84,7 +84,7 @@ export default function Accueil() {
           02
         </span>
         <div className="v3-scene-in">
-          <MotsAnimes as="h2" className="v3-dit" texte="On ne vous trouve pas." />
+          <MotsAnimes as="h2" className="v3-dit" texte="On ne vous trouve pas." variante={2} />
           <Revele as="p" delai={130} className="v3-sous">
             Rien, ou une page qui ne dit ni vos horaires, ni vos tarifs, ni
             comment vous joindre. Alors il passe au suivant.
@@ -102,6 +102,7 @@ export default function Accueil() {
             as="h2"
             className="v3-dit v3-dit--ambre"
             texte="Un site répond."
+            variante={3}
           />
           <Revele as="p" delai={130} className="v3-sous">
             Horaires, tarifs, prestations, rendez-vous : dit une fois, pour

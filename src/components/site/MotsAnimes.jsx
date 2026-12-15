@@ -7,7 +7,7 @@ import { Fragment, useEffect, useRef } from "react";
    ou après un nombre de pixels de scroll (`apres`), utile pour la scène 01
    qui attend derrière le héros Fracture.
    Mouvement réduit : tout est visible d'emblée, sans transition. */
-export function MotsAnimes({ texte, as: Balise = "h2", className = "", apres = 0 }) {
+export function MotsAnimes({ texte, as: Balise = "h2", className = "", apres = 0, variante = 1 }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -43,11 +43,16 @@ export function MotsAnimes({ texte, as: Balise = "h2", className = "", apres = 0
 
   const mots = texte.split(/\s+/).filter(Boolean);
   return (
-    <Balise ref={ref} className={`mv-mots ${className}`.trim()}>
+    <Balise
+      ref={ref}
+      className={`mv-mots mv-v${variante} ${className}`.trim()}
+    >
       {mots.map((mot, i) => (
         <Fragment key={i}>
-          <span className="mv-mot" style={{ "--i": i }}>
-            {mot}
+          <span className="mv-cache">
+            <span className="mv-mot" style={{ "--i": i }}>
+              {mot}
+            </span>
           </span>
           {i < mots.length - 1 ? " " : null}
         </Fragment>
