@@ -68,7 +68,7 @@ export default function Accueil() {
         accent="#e2a856"
         rows={5}
         cols={5}
-        scrollLength={220}
+        scrollLength={200}
         replayLabel=""
         scrollHint="Défiler"
         fontFamily="var(--font-sans)"

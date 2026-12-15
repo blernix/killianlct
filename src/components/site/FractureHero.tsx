@@ -256,8 +256,8 @@ export function FractureHero({
         // Le premier scroll déclenche la fracture : le centre part tout de
         // suite, les bords suivent de peu, tout est sorti avant la fin de la piste.
         const lead = maxRing ? (tile.ring / maxRing) * 0.1 : 0;
-        const eLin = clamp((p - lead) / 0.9);
-        const e = eLin * eLin;
+        const eLin = clamp((p - lead) / (1 - lead));
+        const e = eLin * Math.sqrt(eLin);
 
         const x = tile.sx * W * sp * rest + tile.ex * far * e;
         const y = tile.sy * H * sp * rest + tile.ey * far * e;

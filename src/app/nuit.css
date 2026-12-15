@@ -1443,25 +1443,38 @@ a {
 }
 
 /* 7. Héros Fracture en surimpression (15/12) : la scène 01 est placée derrière
-   le héros collant et se révèle quand l'écran se brise. */
+   le héros (collée en haut, z-index 1) et se révèle quand l'écran se brise.
+   Le héros lui-même est en position absolue dans la piste (il mesure sa propre
+   hauteur pour calculer sa progression). Après la piste, la scène 01 pinned
+   se libère et la scène 02 entre normalement. */
 .v6-hero {
   position: relative;
+  height: 200svh;
 }
 .v6-hero > .v6-dessous {
   position: sticky;
   top: 0;
   height: 100svh;
   z-index: 1;
-  margin-bottom: -100svh;
 }
 .v6-hero > .fxh {
+  position: absolute;
+  inset: 0;
+  height: 100% !important;
   z-index: 2;
 }
 @media (prefers-reduced-motion: reduce) {
+  .v6-hero {
+    height: auto;
+  }
   .v6-hero > .v6-dessous {
     position: static;
     height: auto;
     min-height: 100svh;
-    margin-bottom: 0;
+  }
+  .v6-hero > .fxh {
+    position: relative;
+    inset: auto;
+    height: 100svh !important;
   }
 }
