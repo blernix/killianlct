@@ -10,6 +10,9 @@
 
 ## Refonte v3 « Nuit » (14/12 soir, branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
 
+**15/12 — Fracture : délai de démarrage corrigé (commits `fcac431`, `c8fba44`)** : la piste `.v6-hero` démarrait 69 px sous le haut de l'écran (hauteur de la nav en flux) → les 69 premiers pixels de scroll ne comptaient pas, d'où le délai (surtout visible sur mobile). Corrigé par `margin-top: calc(-1 * var(--h-nav))` sur `.v6-hero` : `p` répond dès le premier pixel (vérifié : à 40 px, grille ×1,0099 sur mobile, UI déjà en fondu). En plus : lissage du composant 0,14 → 0,32, courbe `eLin^1.15`, `lead` 0,10 → 0,06, `rippleDelay 0,13 → 0,07`, `tileDuration 1,15 → 0,85`. Vérifié mobile 390 (p=0,047 à 40 px, tuiles centrales −70 px à 120 px) et 1440.
+
+
 **15/12 — Fracture : 2e passe sur retour de Killian (commit `97d934b`)** :
 - La dispersion démarre au premier scroll (délai 0,14 supprimé, easing `eLin^1.5`, `eLin = (p-lead)/(1-lead)`), l'UI du héros s'efface dans les premiers pixels.
 - La scène 01 est désormais **derrière** le héros dans la même piste de 200svh : `.v6-hero` (relative, 200svh), scène 01 `sticky top 0` (z 1), `.fxh` en `position:absolute; inset:0; height:100% !important` (z 2) ; le stage du composant passe en fond transparent dès `p>0,004` → les tuiles qui s'écartent révèlent « On vous cherche » directement. Le bandeau mouvant est déplacé avant les offres (plus entre héros et scène 01). Après la piste, la scène 01 se libère et la scène 02 arrive normalement (vérifié : plus de chevauchement, tops -181 / 719 à scroll 1150).
