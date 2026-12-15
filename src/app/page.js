@@ -47,7 +47,8 @@ export default function Accueil() {
         <div className="v3-scene-in">
           <MotsAnimes as="h2" className="v3-dit" texte="On vous cherche." apres={40} />
           <Revele as="p" delai={130} className="v3-sous">
-            Votre prochain client tape votre métier et votre ville.
+            Votre prochain client tape votre métier et votre ville. Il décide
+            en quelques secondes.
           </Revele>
         </div>
       </section>
@@ -58,7 +59,7 @@ export default function Accueil() {
         brand=""
         eyebrow="Killian Lecrut — développeur web · Guadeloupe"
         title="Des sites qui travaillent."
-        subtitle="Vitrine, boutique en ligne, prise de rendez-vous. Je conçois et code chaque site moi-même, pour les artisans, les commerçants et les indépendants."
+        subtitle="Pour que vos clients vous trouvent, réservent ou commandent — au moment où ils vous cherchent. Je code chaque site moi-même, pour les artisans, les commerçants et les indépendants."
         primaryAction={{
           label: "Parler de mon projet",
           href: lienContact("Parler de mon projet"),
@@ -86,7 +87,7 @@ export default function Accueil() {
           <MotsAnimes as="h2" className="v3-dit" texte="On ne vous trouve pas." />
           <Revele as="p" delai={130} className="v3-sous">
             Rien, ou une page qui ne dit ni vos horaires, ni vos tarifs, ni
-            comment vous joindre.
+            comment vous joindre. Alors il passe au suivant.
           </Revele>
         </div>
       </section>
@@ -104,7 +105,25 @@ export default function Accueil() {
           />
           <Revele as="p" delai={130} className="v3-sous">
             Horaires, tarifs, prestations, rendez-vous : dit une fois, pour
-            tous ceux qui cherchent — même quand vous dormez.
+            tous ceux qui cherchent — même quand vous dormez. Et quand ça vaut
+            le coup : fiche Google, réseaux, réservations, relances — jusqu’à
+            un agent qui répond à votre place.
+          </Revele>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------- le reste */}
+      <section className="v3-bascule">
+        <div className="v3-w">
+          <Revele>
+            <p className="v3-kicker">Et après le site</p>
+            <h2 className="v3-dit">Le site est le départ.</h2>
+            <p className="v3-sous">
+              Le reste, je le code aussi : fiche Google, réservations, relances
+              et devis automatiques, jusqu’à un agent IA qui répond à votre
+              place. Ce qu’il vous faut dépend de ce qui vous manque — je vous
+              le dis au premier appel, sans détour.
+            </p>
           </Revele>
         </div>
       </section>
@@ -116,7 +135,8 @@ export default function Accueil() {
           {[0, 1].map((n) => (
             <span key={n}>
               Site vitrine <i>·</i> Boutique en ligne <i>·</i> Prise de
-              rendez-vous <i>·</i> Outil sur mesure <i>·</i>&nbsp;
+              rendez-vous <i>·</i> Outil sur mesure <i>·</i> Automatisation{" "}
+              <i>·</i> Agent IA <i>·</i>&nbsp;
             </span>
           ))}
         </div>
@@ -189,6 +209,7 @@ export default function Accueil() {
           <Revele as="p" delai={130} className="v3-sous">
             Killian Lecrut, développeur web indépendant en Guadeloupe. Un appel,
             un devis, un site en ligne — et c’est moi qui code chaque ligne.
+            Parfois aussi ce qui vient après : automatisations, agents IA.
           </Revele>
           <Revele delai={190} className="v3-humain-liens">
             <Link className="v3-lien-discret" href="/a-propos">
@@ -234,7 +255,7 @@ export default function Accueil() {
       <section className="v3-contact" id="contact">
         <div className="v3-w">
           <Revele as="h2" className="v3-dit v3-dit--contact">
-            Parlons de votre projet.
+            Parlons de ce qui vous manque.
           </Revele>
           <Revele as="p" delai={110} className="v3-sous">
             Racontez-moi votre activité en deux lignes. Je vous réponds ce qui

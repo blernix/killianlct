@@ -2467,3 +2467,17 @@ a {
     transition: none;
   }
 }
+
+/* 12. Bande « Le site est le départ » (accueil, après la scène 03). */
+.v3-bascule {
+  position: relative;
+  padding-block: clamp(64px, 9vw, 120px);
+  border-top: 1px solid var(--trait);
+  background: var(--noir);
+}
+.v3-bascule .v3-dit {
+  margin: 10px 0 16px;
+}
+.v3-bascule .v3-sous {
+  max-width: 58ch;
+}
