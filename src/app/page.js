@@ -230,7 +230,7 @@ export default function Accueil() {
       </section>
 
       {/* ---------------------------------------------------------- portail */}
-      <Portail mot="BONJOUR" photo="/shots/terrasigne.webp">
+      <Portail mot="BONJOUR" photo="/portail.webp">
         Parlons de votre projet.
       </Portail>
 

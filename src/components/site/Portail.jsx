@@ -60,12 +60,16 @@ export function Portail({ mot = "BONJOUR", photo, children }) {
     };
   }, []);
 
+  const lettres = [...mot];
+  // Un seul O devient la photo : le dernier du mot (le mieux centré dans BONJOUR).
+  const rangO = lettres.reduce((acc, c, i) => (/[oO]/.test(c) ? i : acc), -1);
+
   return (
     <section className="v4-portail" ref={ref} aria-label={mot}>
       <div className="v4-portail-sticky">
         <p className="v4-portail-mot" aria-hidden="true">
-          {[...mot].map((c, i) =>
-            c === "O" || c === "o" ? (
+          {lettres.map((c, i) =>
+            i === rangO ? (
               <span
                 key={i}
                 className="v4-portail-o"
