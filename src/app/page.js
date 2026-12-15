@@ -10,6 +10,7 @@ import { OffresHorizontales } from "@/components/site/OffresHorizontales";
 import { Vitrines } from "@/components/site/Vitrines";
 import { PhraseRemplie } from "@/components/site/PhraseRemplie";
 import { Portail } from "@/components/site/Portail";
+import { Fracture } from "@/components/site/Fracture";
 
 export const metadata = {
   title: site.titre,
@@ -78,6 +79,27 @@ export default function Accueil() {
           ))}
         </div>
       </div>
+
+      {/* -------------------------------------------------------- fracture */}
+      <Fracture>
+        <p className="v5-poster-haut">
+          <span>Killian Lecrut</span>
+          <span>Développeur web · Guadeloupe</span>
+        </p>
+        <p className="v5-poster-titre">
+          <span>Un site</span>
+          <span>ne décore pas.</span>
+          <span>
+            <em>Il travaille.</em>
+          </span>
+        </p>
+        <p className="v5-poster-bas">
+          <span>Site vitrine</span>
+          <span>Boutique en ligne</span>
+          <span>Outil sur mesure</span>
+        </p>
+        <span className="v5-poster-disque" />
+      </Fracture>
 
       {/* ----------------------------------------------------------- scène 01 */}
       <section className="v3-scene">

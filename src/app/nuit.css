@@ -1425,3 +1425,138 @@ a {
     bottom: 14%;
   }
 }
+
+/* 5. Fracture (accueil, après le bandeau mouvant) — poster typographique
+   coupé en 12 tuiles (4 × 3) qui volent, se verrouillent puis éclatent. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.v5-fracture {
+  position: relative;
+  height: 320vh;
+  background: var(--noir);
+}
+.v5-fracture-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--noir);
+}
+.v5-scene {
+  position: relative;
+  width: min(1120px, 92vw);
+  aspect-ratio: 16 / 10;
+  perspective: 1500px;
+  container-type: inline-size;
+}
+.v5-tuiles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  transform-style: preserve-3d;
+}
+.v5-tuile {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  background: var(--os);
+  box-shadow: inset 0 0 0 1px rgba(11, 12, 11, 0.07);
+}
+.v5-tuile-cop {
+  position: absolute;
+  width: 400%;
+  height: 300%;
+  left: calc(var(--c, 0) * -100%);
+  top: calc(var(--r, 0) * -100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4.4cqw 4.8cqw;
+  box-sizing: border-box;
+  background: var(--os);
+  color: #0e100e;
+  pointer-events: none;
+}
+.v5-poster-haut {
+  display: flex;
+  justify-content: space-between;
+  gap: 2cqw;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: max(1.1cqw, 6.5px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4d5249;
+}
+.v5-poster-titre {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  line-height: 0.92;
+  font-size: 9.6cqw;
+  color: #0e100e;
+}
+.v5-poster-titre span {
+  display: block;
+}
+.v5-poster-titre em {
+  font-style: normal;
+  background: var(--ambre);
+  color: #0e100e;
+  padding: 0 0.05em;
+}
+.v5-poster-bas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4cqw 2.6cqw;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: max(1.1cqw, 6.5px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4d5249;
+}
+.v5-poster-disque {
+  position: absolute;
+  right: -5cqw;
+  bottom: -5cqw;
+  width: 24cqw;
+  height: 24cqw;
+  border-radius: 50%;
+  background: var(--ambre);
+}
+@media (max-width: 900px) {
+  .v5-fracture {
+    height: 260vh;
+  }
+  .v5-scene {
+    width: 92vw;
+    aspect-ratio: 4 / 5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5-fracture {
+    height: 100svh;
+  }
+  .v5-tuile {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
