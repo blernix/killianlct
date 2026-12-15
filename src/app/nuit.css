@@ -1783,30 +1783,32 @@ a {
   inset: 0;
   z-index: 90;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(12px, 3vw, 36px);
-  background: rgba(6, 7, 6, 0.74);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  animation: v7-fondu 0.25s ease both;
+  background: var(--noir);
+  animation: v7-fondu 0.3s ease both;
+}
+.v7-modal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    70% 90% at 82% 108%,
+    color-mix(in srgb, var(--ambre) 16%, transparent),
+    transparent 62%
+  );
 }
 .v7-modal-panneau {
   position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: clamp(18px, 3vw, 40px);
-  width: min(1080px, 100%);
-  max-height: min(88svh, 840px);
-  padding: clamp(16px, 2.2vw, 30px);
-  background: #101110;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 52px);
+  width: 100%;
+  height: 100svh;
+  padding: clamp(14px, 2.6vw, 40px);
   color: var(--os);
-  border: 1px solid rgba(242, 239, 231, 0.14);
-  border-radius: 18px;
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
-  overflow: auto;
-  outline: none;
-  animation: v7-panneau 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  overflow: hidden;
+  animation: v7-panneau 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 @keyframes v7-fondu {
   from {
@@ -1819,7 +1821,7 @@ a {
 @keyframes v7-panneau {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.97);
+    transform: scale(0.975);
   }
   to {
     opacity: 1;
@@ -1827,17 +1829,20 @@ a {
   }
 }
 .v7-modal-x {
-  position: absolute;
-  top: 12px;
-  right: 12px;
+  position: fixed;
+  top: clamp(14px, 2.6vw, 34px);
+  right: clamp(14px, 2.6vw, 34px);
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  border: 1px solid rgba(242, 239, 231, 0.22);
-  background: rgba(11, 12, 11, 0.55);
+  border: 1px solid rgba(242, 239, 231, 0.28);
+  background: rgba(11, 12, 11, 0.7);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   color: var(--os);
   cursor: pointer;
   transition:
@@ -1850,14 +1855,24 @@ a {
   border-color: var(--ambre);
   color: var(--noir);
 }
+.v7-modal-gauche {
+  min-height: 0;
+  display: flex;
+}
 .v7-modal-cadre {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 14px;
   background: #fff;
-  border: 1px solid rgba(242, 239, 231, 0.18);
+  border: 1px solid rgba(242, 239, 231, 0.2);
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9);
 }
 .v7-modal-ecran {
-  max-height: min(62svh, 580px);
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -1869,41 +1884,56 @@ a {
 .v7-modal-droite {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  align-content: start;
-  padding-right: 26px;
+  justify-content: center;
+  gap: 18px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 56px clamp(8px, 1vw, 16px) 16px 0;
+  animation: v7-texte 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both;
+}
+@keyframes v7-texte {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 .v7-modal-kicker {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ambre);
 }
 .v7-modal-titre {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-size: clamp(2.4rem, 5.4vw, 4.6rem);
   font-weight: 650;
-  letter-spacing: -0.03em;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
 }
 .v7-modal-fait {
   margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: rgba(242, 239, 231, 0.78);
+  max-width: 42ch;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.5;
+  color: rgba(242, 239, 231, 0.82);
 }
 .v7-modal-quoi {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
   margin: 2px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 0.9rem;
+  font-size: 0.93rem;
   line-height: 1.45;
-  color: rgba(242, 239, 231, 0.82);
+  color: rgba(242, 239, 231, 0.78);
 }
 .v7-modal-quoi li {
   display: flex;
@@ -1922,14 +1952,14 @@ a {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
-  min-height: 42px;
-  padding: 0 18px;
-  margin-top: 4px;
+  min-height: 46px;
+  padding: 0 22px;
+  margin-top: 6px;
   border-radius: 999px;
   background: var(--ambre);
   color: var(--noir);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   text-decoration: none;
   transition: background-color 0.2s;
 }
@@ -1942,13 +1972,23 @@ a {
   }
   .v7-modal-panneau {
     grid-template-columns: 1fr;
-    max-height: 92svh;
+    grid-template-rows: minmax(0, 42svh) minmax(0, 1fr);
+    gap: 18px;
+    padding: 14px 14px 0;
   }
-  .v7-modal-ecran {
-    max-height: 36svh;
+  .v7-modal-cadre .v7-barre {
+    display: none;
   }
   .v7-modal-droite {
-    padding-right: 0;
+    justify-content: flex-start;
+    padding: 0 6px 28px 0;
+    overflow-y: visible;
+  }
+  .v7-modal-panneau {
+    overflow-y: auto;
+  }
+  .v7-modal-ecran {
+    flex: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
