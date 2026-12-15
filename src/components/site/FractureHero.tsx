@@ -232,8 +232,8 @@ export function FractureHero({
       const rect = root!.getBoundingClientRect();
       const travel = rect.height - H;
       const target = scatterOn && travel > 1 ? clamp(-rect.top / travel) : 0;
-      smooth = smooth < 0 ? target : smooth + (target - smooth) * 0.14;
-      if (Math.abs(target - smooth) < 0.0004) smooth = target;
+      smooth = smooth < 0 ? target : smooth + (target - smooth) * 0.32;
+      if (Math.abs(target - smooth) < 0.0008) smooth = target;
       const p = smooth;
       // Dès que la fracture démarre, le fond du héros devient transparent :
       // la section placée derrière (scène 01) apparaît dans les brèches.
@@ -255,9 +255,9 @@ export function FractureHero({
 
         // Le premier scroll déclenche la fracture : le centre part tout de
         // suite, les bords suivent de peu, tout est sorti avant la fin de la piste.
-        const lead = maxRing ? (tile.ring / maxRing) * 0.1 : 0;
+        const lead = maxRing ? (tile.ring / maxRing) * 0.06 : 0;
         const eLin = clamp((p - lead) / (1 - lead));
-        const e = eLin * Math.sqrt(eLin);
+        const e = Math.pow(eLin, 1.15);
 
         const x = tile.sx * W * sp * rest + tile.ex * far * e;
         const y = tile.sy * H * sp * rest + tile.ey * far * e;

@@ -69,6 +69,8 @@ export default function Accueil() {
         rows={5}
         cols={5}
         scrollLength={200}
+        rippleDelay={0.07}
+        tileDuration={0.85}
         replayLabel=""
         scrollHint="Défiler"
         fontFamily="var(--font-sans)"
