@@ -10,6 +10,9 @@
 
 ## Refonte v3 « Nuit » (14/12 soir, branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
 
+**15/12 — Fiche projet en plein écran immersif (commits `8445457`, `270a1ac`)** : Killian veut garder l'immersif → le dialogue occupe 100vw × 100svh (plus de panneau centré sur fond sombre) : dégradé radial ambre en bas à droite, capture pleine page qui occupe toute la colonne gauche (737×792), titre XXL (clamp 2,4 → 4,6 rem), colonne texte centrée verticalement, entrée en fondu + léger zoom, croix fixe en haut à droite ; scroll de `html` et `body` verrouillés pendant l'ouverture. Vérifié 1440 (modal 1440×900, 0 débordement) et 390 (1 colonne, capture 42svh puis texte). Captures `v16-*`.
+
+
 **15/12 — Projets sur l'accueil : cartes compactes + fiche plein écran (commit `444951f`)** : Killian trouvait les vitrines plein écran beaucoup trop longues ; il aimait l'idée du composant Picture Rail (21st) où l'on clique sur un projet pour l'ouvrir. Remplacé `Vitrines.jsx` par `Projets.jsx` : 3 cartes (capture 16/10 + nom + métier·ville + « Voir le projet »), clic → dialogue plein écran (Échap, clic sur le fond, focus sur le panneau, scroll de page bloqué, focus rendu au bouton) avec à gauche la capture **pleine page défilable** du site, à droite `numero — métier · ville`, nom, `fait` (résumé), `quoi` (liste), bouton « Ouvrir le domaine ». Section : 6 480 px → 1 260 px ; page accueil 19 669 → 13 492 px (mobile 9 679). Vérifié 1440/390, capture `v15-*.png`.
 
 
