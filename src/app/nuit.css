@@ -1441,3 +1441,27 @@ a {
 .fxh-head {
   display: none;
 }
+
+/* 7. Héros Fracture en surimpression (15/12) : la scène 01 est placée derrière
+   le héros collant et se révèle quand l'écran se brise. */
+.v6-hero {
+  position: relative;
+}
+.v6-hero > .v6-dessous {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  z-index: 1;
+  margin-bottom: -100svh;
+}
+.v6-hero > .fxh {
+  z-index: 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v6-hero > .v6-dessous {
+    position: static;
+    height: auto;
+    min-height: 100svh;
+    margin-bottom: 0;
+  }
+}

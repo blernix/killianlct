@@ -235,6 +235,9 @@ export function FractureHero({
       smooth = smooth < 0 ? target : smooth + (target - smooth) * 0.14;
       if (Math.abs(target - smooth) < 0.0004) smooth = target;
       const p = smooth;
+      // Dès que la fracture démarre, le fond du héros devient transparent :
+      // la section placée derrière (scène 01) apparaît dans les brèches.
+      stage!.style.background = p > 0.004 ? "transparent" : "";
 
       const far = Math.hypot(W, H);
       for (let i = 0; i < tiles.length; i++) {
@@ -250,9 +253,10 @@ export function FractureHero({
         const since = t - delay - dur * 0.82;
         const rock = reduced || since < 0 ? 0 : 2.5 * Math.exp(-since * 5.5) * Math.sin(since * 17);
 
-        // Scroll scatter: centre leaves first, accelerating outward.
-        const lead = maxRing ? (tile.ring / maxRing) * 0.2 : 0;
-        const eLin = clamp((p - 0.14 - lead) / 0.5);
+        // Le premier scroll déclenche la fracture : le centre part tout de
+        // suite, les bords suivent de peu, tout est sorti avant la fin de la piste.
+        const lead = maxRing ? (tile.ring / maxRing) * 0.1 : 0;
+        const eLin = clamp((p - lead) / 0.64);
         const e = eLin * eLin * eLin;
 
         const x = tile.sx * W * sp * rest + tile.ex * far * e;
@@ -277,7 +281,7 @@ export function FractureHero({
 
       const landed = maxRing * rd + dur;
       const cIn = reduced ? 1 : clamp((t - landed * 0.62) / 0.7);
-      const cOut = clamp(p / 0.13);
+      const cOut = clamp(p / 0.07);
       const show = cIn * cIn * (3 - 2 * cIn);
       ui!.style.opacity = (show * (1 - cOut)).toFixed(3);
       ui!.style.transform = `translate3d(0,${((1 - show) * 18 - cOut * 44).toFixed(1)}px,0)`;

@@ -37,6 +37,23 @@ const citation = avis[0];
 export default function Accueil() {
   return (
     <div className="v3">
+      <div className="v6-hero">
+      {/* ----------------------------------------------------------- scène 01 */}
+      <section className="v3-scene v6-dessous">
+        <span className="v3-num" aria-hidden="true">
+          01
+        </span>
+        <div className="v3-scene-in">
+          <Revele as="h2" className="v3-dit">
+            On vous cherche.
+          </Revele>
+          <Revele as="p" delai={130} className="v3-sous">
+            Votre prochain client tape votre métier et votre ville.
+          </Revele>
+        </div>
+      </section>
+
+
       {/* ------------------------------------------------------------- héros */}
       <FractureHero
         brand=""
@@ -57,32 +74,7 @@ export default function Accueil() {
         fontFamily="var(--font-sans)"
       />
 
-      {/* -------------------------------------------------- bandeau mouvant */}
-      <div className="v3-marquee" aria-hidden="true">
-        <div className="v3-marquee-piste">
-          {[0, 1].map((n) => (
-            <span key={n}>
-              Site vitrine <i>·</i> Boutique en ligne <i>·</i> Prise de
-              rendez-vous <i>·</i> Outil sur mesure <i>·</i>&nbsp;
-            </span>
-          ))}
-        </div>
       </div>
-
-      {/* ----------------------------------------------------------- scène 01 */}
-      <section className="v3-scene">
-        <span className="v3-num" aria-hidden="true">
-          01
-        </span>
-        <div className="v3-scene-in">
-          <Revele as="h2" className="v3-dit">
-            On vous cherche.
-          </Revele>
-          <Revele as="p" delai={130} className="v3-sous">
-            Votre prochain client tape votre métier et votre ville.
-          </Revele>
-        </div>
-      </section>
 
       {/* ----------------------------------------------------------- scène 02 */}
       <section className="v3-scene">
@@ -117,6 +109,19 @@ export default function Accueil() {
       </section>
 
       {/* --------------------------------------------- offres à l'horizontale */}
+      {/* -------------------------------------------------- bandeau mouvant */}
+      <div className="v3-marquee" aria-hidden="true">
+        <div className="v3-marquee-piste">
+          {[0, 1].map((n) => (
+            <span key={n}>
+              Site vitrine <i>·</i> Boutique en ligne <i>·</i> Prise de
+              rendez-vous <i>·</i> Outil sur mesure <i>·</i>&nbsp;
+            </span>
+          ))}
+        </div>
+      </div>
+
+
       <OffresHorizontales offres={offres} />
 
       {/* --------------------------------------------------- preuve (feuille) */}
