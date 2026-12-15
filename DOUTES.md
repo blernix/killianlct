@@ -10,6 +10,9 @@
 
 ## Refonte v3 « Nuit » (14/12 soir, branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
 
+**15/12 — Pied de page « Animated Wave Footer » (commit `8089fde`)** : Killian voulait ce composant de sa liste (n°2, arihantcodes_1f7b8c4d, MIT). Quota 21st à 0 jusqu'à 20h00 AST → regardé la démo en ligne (bundle public) : vagues SVG 1800×500 aux tracés exacts (`M0 250C200 150…` et `M0 250C200 200…`), animation `translate(-50%)` 15 s linéaire infinie, 2 calques `primary/5` et `primary/10`, fond `from-background to-primary/10`. Reproduit en CSS maison dans `Footer.jsx` + `nuit.css` (`.v6-foot*`) : vagues en double pour une boucle sans couture, teinte ambre 6 % / 12 %, dégradé vers ambre 10 %, 4 colonnes (Restons en contact avec bouton au lieu de la newsletter — pas de newsletter sur ce site ; Liens rapides ; Contact ; Suivre LinkedIn/Malt avec icônes SVG inline). 0 dépendance ajoutée. Vérifié : animation tourne (−616 → −796 px en 1,5 s), 1440 + 390 sans débordement. Cron `8eb637f5` (20h05) récupère quand même la source officielle pour comparaison.
+
+
 **15/12 — Fracture : délai de démarrage corrigé (commits `fcac431`, `c8fba44`)** : la piste `.v6-hero` démarrait 69 px sous le haut de l'écran (hauteur de la nav en flux) → les 69 premiers pixels de scroll ne comptaient pas, d'où le délai (surtout visible sur mobile). Corrigé par `margin-top: calc(-1 * var(--h-nav))` sur `.v6-hero` : `p` répond dès le premier pixel (vérifié : à 40 px, grille ×1,0099 sur mobile, UI déjà en fondu). En plus : lissage du composant 0,14 → 0,32, courbe `eLin^1.15`, `lead` 0,10 → 0,06, `rippleDelay 0,13 → 0,07`, `tileDuration 1,15 → 0,85`. Vérifié mobile 390 (p=0,047 à 40 px, tuiles centrales −70 px à 120 px) et 1440.
 
 
