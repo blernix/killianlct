@@ -10,6 +10,9 @@
 
 ## Refonte v3 « Nuit » (14/12 soir, branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
 
+**15/12 — Bandeau infini de logos d'outils** : demande de Killian (montrer d'un coup d'œil les outils qu'il peut brancher). Ajouté dans la bande « Le site est le départ » : `LogosMarquee.jsx` + `src/content/logos.js` (tracés Simple Icons monochromes os, CC0) — Hermes (sceau KJ), Next.js, Fiche Google, Google Agenda, Stripe, PayPal, WhatsApp, Brevo, Umami, Hostinger. Piste dupliquée qui défile en 38 s linéaire, pause au survol, masque sur les bords, liste statique en mouvement réduit. Vérifié : 20 items, transform évolue, 0 débordement 1440/390 ; captures `v25-logos*.png`.
+
+
 **15/12 — Scènes de l'accueil : animations de mots renforcées** : les 3 gestes diffèrent — 01 « On vous cherche. » mots qui sortent d'un masque en montant + filet court qui se trace ; 02 « On ne vous trouve pas. » mots qui se stabilisent depuis un flou 14 px avec décalage latéral (pas de filet) ; 03 « Un site répond. » pop en rebond (overshoot) + filet pleine largeur qui se trace. Ajout d'une lueur radiale qui dérive dans chaque scène (`v3-derive`, 18 s) et d'un numéro en filigrane qui flotte (`translate`, pas `transform`, pour préserver le centrage). Vérifié à l'image et par états calculés ; mouvement réduit coupe tout.
 
 
