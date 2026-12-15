@@ -10,6 +10,9 @@
 
 ## Refonte v3 « Nuit » (14/12 soir, branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
 
+**15/12 — Accueil réécrit, orienté besoin (commit texte + `MotsAnimes` espaces)** : Killian a donné carte blanche. Nouvelle copie : sous-titre héros « Pour que vos clients vous trouvent, réservent ou commandent… » ; scène 01 + « Il décide en quelques secondes. » ; scène 02 + « Alors il passe au suivant. » ; scène 03 ouvre sur fiche Google, réseaux, réservations, relances, agent IA ; nouvelle bande `.v3-bascule` « Et après le site / Le site est le départ. » ; bandeau ajoute « Automatisation · Agent IA » ; humain + « Parfois aussi ce qui vient après… » ; contact h2 « Parlons de ce qui vous manque. ». Les 3 h2 des scènes gardent `MotsAnimes` (mots révélés un par un ; espaces réels corrigés pour lecture/SEO). Vérifié à l'image (héros, scène 03, bascule), 0 débordement.
+
+
 **15/12 — Mots animés des 3 scènes (+ discussion « vendre le besoin, pas la solution »)** — commit `MotsAnimes` : chaque mot des h2 « On vous cherche. / On ne vous trouve pas. / Un site répond. » monte et passe du flou au net, décalé de 90 ms (`MotsAnimes.jsx`, `.mv-mots` dans nuit.css) ; la scène 01 attend derrière le héros, son animation se déclenche après 40 px de scroll (`apres={40}`) ; mouvement réduit = visible d'emblée. Vérifié : classes `mv-vu` posées au passage du scroll, rendu OK.
 **À trancher (proposition faite, pas appliquée)** : Killian veut que l'accueil réponde à un besoin (plus de trafic, générer des leads, image en ligne) et évoque aussi automatisations / agents IA sans les mettre en avant comme solution. Proposé : retoucher le sous-titre du héros, la scène 03 (ouvrir sur « et au-delà du site : fiche Google, réseaux, réservations, relances, agent IA »), et éventuellement une ligne/renvoi vers les automatisations ; garder l'H1 et les offres.
 
