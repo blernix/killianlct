@@ -26,6 +26,20 @@ export function Fracture({ children }) {
     const section = ref.current;
     if (!section) return;
     const tuiles = Array.from(section.querySelectorAll(".v5-tuile"));
+    const scene = section.querySelector(".v5-scene");
+
+    // Largeur et hauteur calées sur des multiples de 4 et 3 px : sans ça, les
+    // rangées de 1fr tombent sur des demi-pixels et un liseré apparaît aux
+    // jointures quand le poster est verrouillé.
+    const ajusterScene = () => {
+      if (!scene) return;
+      const etroit = window.matchMedia("(max-width: 900px)").matches;
+      const largeur = Math.floor(Math.min(1120, window.innerWidth * 0.92) / 4) * 4;
+      const ratio = etroit ? 1.25 : 0.625;
+      const hauteur = Math.round((largeur * ratio) / 3) * 3;
+      scene.style.width = `${largeur}px`;
+      scene.style.height = `${hauteur}px`;
+    };
 
     const params = tuiles.map((_, i) => {
       const c = i % COLS;
@@ -100,12 +114,18 @@ export function Fracture({ children }) {
       });
     };
 
+    const surRedim = () => {
+      ajusterScene();
+      auDefilement();
+    };
+    maj();
+    ajusterScene();
     maj();
     window.addEventListener("scroll", auDefilement, { passive: true });
-    window.addEventListener("resize", auDefilement);
+    window.addEventListener("resize", surRedim);
     return () => {
       window.removeEventListener("scroll", auDefilement);
-      window.removeEventListener("resize", auDefilement);
+      window.removeEventListener("resize", surRedim);
     };
   }, []);
 
