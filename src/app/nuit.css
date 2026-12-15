@@ -1481,3 +1481,211 @@ a {
     height: 100svh !important;
   }
 }
+
+/* 8. Pied de page « Animated Wave Footer » (21st.dev — Arihant Jain, MIT).
+   Mêmes tracés de vagues, même animation (translation -50 % en 15 s linéaire),
+   palette Nuit. */
+.v6-foot {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(64px, 8vw, 96px);
+  background: linear-gradient(
+    to bottom,
+    var(--noir) 0%,
+    color-mix(in srgb, var(--ambre) 10%, var(--noir)) 100%
+  );
+  color: var(--os);
+  border-top: 1px solid var(--trait);
+}
+.v6-foot-vagues {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.v6-foot-vague {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: max(3600px, 200%);
+  height: clamp(260px, 42vw, 500px);
+  display: flex;
+  animation: v6-vague 15s linear infinite;
+  will-change: transform;
+}
+.v6-foot-vague svg {
+  display: block;
+  flex: 0 0 50%;
+  width: 50%;
+  height: 100%;
+}
+.v6-vague-1 {
+  color: var(--ambre);
+  opacity: 0.06;
+}
+.v6-vague-2 {
+  color: var(--ambre);
+  opacity: 0.12;
+}
+@keyframes v6-vague {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.v6-foot-in {
+  position: relative;
+  z-index: 1;
+  width: min(var(--maxw), 100% - var(--pad) * 2);
+  margin-inline: auto;
+  padding-bottom: 26px;
+}
+.v6-foot-colonnes {
+  display: grid;
+  grid-template-columns: 1.15fr 0.8fr 1.1fr 0.6fr;
+  gap: 36px;
+  padding-bottom: clamp(44px, 6vw, 72px);
+}
+.v6-foot-col h2,
+.v6-foot-col h3 {
+  margin: 0 0 14px;
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+  color: var(--os);
+}
+.v6-foot-col h2 {
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.v6-foot-col h3 {
+  font-size: 1rem;
+  font-weight: 650;
+}
+.v6-foot-texte {
+  margin: 0 0 18px;
+  max-width: 30ch;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--os-3);
+}
+.v6-foot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 19px;
+  border-radius: 999px;
+  background: var(--ambre);
+  color: var(--noir);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
+}
+.v6-foot-btn:hover {
+  transform: translateY(-1px);
+  background: #eec07a;
+}
+.v6-foot-liens,
+.v6-foot-adresse {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  font-size: 0.93rem;
+  font-style: normal;
+}
+.v6-foot-adresse p {
+  margin: 0;
+  color: var(--os-3);
+}
+.v6-foot-liens a,
+.v6-foot-adresse a {
+  color: var(--os-3);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.v6-foot-liens a:hover,
+.v6-foot-adresse a:hover {
+  color: var(--ambre);
+}
+.v6-foot-sociaux {
+  display: flex;
+  gap: 12px;
+}
+.v6-foot-sociaux a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--trait);
+  color: var(--os);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.v6-foot-sociaux a:hover {
+  background: var(--ambre);
+  border-color: var(--ambre);
+  color: var(--noir);
+}
+.v6-foot-sociaux svg {
+  width: 17px;
+  height: 17px;
+}
+.v6-foot-bas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid var(--trait);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--os-3);
+}
+.v6-foot-legales {
+  display: flex;
+  gap: 18px;
+}
+.v6-foot-legales a {
+  color: var(--os-3);
+  text-decoration: none;
+}
+.v6-foot-legales a:hover {
+  color: var(--os);
+}
+@media (max-width: 900px) {
+  .v6-foot-colonnes {
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 24px;
+  }
+}
+@media (max-width: 560px) {
+  .v6-foot-colonnes {
+    grid-template-columns: 1fr;
+  }
+  .v6-foot-bas {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v6-foot-vague {
+    animation: none;
+  }
+}
