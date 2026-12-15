@@ -80,6 +80,18 @@ const THEMES = [
     ],
   },
   {
+    id: "c2",
+    nom: "C′ — Bleu nuit plus foncé",
+    desc: "Même rôle que C, mais les panneaux descendent presque au niveau du noir (contraste réduit, accepté) : la carte et les panneaux se devinent au marine plus qu’ils ne s’affirment, ce sont les bordures os et les boutons blancs qui structurent.",
+    jetons: [
+      ["#0b0c0b", "encre — fond"],
+      ["#f2efe7", "os — texte et boutons"],
+      ["#0a1424", "bleu nuit — panneaux"],
+      ["#12233f", "marine — plans, halo"],
+      ["#7fa6e0", "bleu clair — liens, chiffres (7,9:1)"],
+    ],
+  },
+  {
     id: "c",
     nom: "C — Bleu nuit profond",
     desc: "Le marine porte le décor (panneaux, halo, vagues) ; le blanc porte l’action ; le bleu clair reste réservé aux liens et aux chiffres (7,9:1).",
@@ -125,6 +137,40 @@ export default function Page() {
             <Ecran theme={t.id} />
           </section>
         ))}
+
+        <section className="th th-verre">
+          <header className="th-tete">
+            <h2>Effet verre — glassmorphisme</h2>
+            <p>
+              Même base encre + bleu marine, avec des panneaux en verre dépoli
+              sur des lueurs de fond. À voir comme un aperçu : c’est une couche
+              qu’on peut poser ponctuellement (fiche projet, carte d’offre,
+              barre de nav) plus qu’un thème entier.
+            </p>
+          </header>
+          <div className="th-verre-ecran">
+            <span className="th-blob b1" aria-hidden="true" />
+            <span className="th-blob b2" aria-hidden="true" />
+            <span className="th-blob b3" aria-hidden="true" />
+            <div className="th-verre-carte">
+              <p className="th-kicker">Offre · Site vitrine</p>
+              <h3>Des sites qui travaillent.</h3>
+              <p>
+                Vitrine, boutique en ligne, prise de rendez-vous — un seul
+                interlocuteur, code et domaine chez vous.
+              </p>
+              <div className="th-btns">
+                <span className="th-btn">Parler de mon projet</span>
+                <span className="th-btn-sec">Voir les offres</span>
+              </div>
+            </div>
+            <div className="th-verre-petite">
+              <span className="th-carte-num">01 — Soins holistiques · Guadeloupe</span>
+              <strong>Terrasigne</strong>
+              <span className="th-lien">Ouvrir terrasigne.fr ↗</span>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
   );
