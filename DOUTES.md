@@ -1,5 +1,13 @@
 # DOUTES — ce qui reste à trancher
 
+## Liste « hermes » de Killian sur 21st.dev (15 favoris, lue via MCP le 15/12)
+
+- **Déjà couvert** : Sticky Portal Reveal (n°10) → notre `Portail.jsx`.
+- **Retenus (proposés)** : Slat Shutter Hero (sajad, volets qui s'ouvrent au scroll) ; Fracture Hero (automateflows, tuiles 3D, CSS pur) ; Split Panel Image-Synced FAQ (FAQ + image floue→nettte en CSS) ; Ink Ridges (paysage encre, à passer en os/ambre) ; Border Beam (bordure lumineuse sur cartes/CTA) ; Glass Fold (fond WebGL discret).
+- **Écartés** : Dynamic Animated Hero (dégradés colorés, jure avec la palette), Glow Horizon (effet SaaS IA), Studio Hero / Portfolio Hero henry / elias (papier/illustration), Perspective Tunnel Hero (3D lourd), Picture Rail Gallery (cosplay galerie).
+- **Quota** : 2 récupérations/jour en gratuit (1 restante le 15/12 après le test du Portail).
+- Liste enregistrée : `/opt/data/atelier/21st/hermes-liste.json`.
+
 ## Refonte v3 « Nuit » (14/12 soir, branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
 
 **Mise à jour 14/12 nuit — v4 : 4 effets piochés sur 21st.dev, réécrits en CSS maison (commit `4ff1724`, puis `b5b0711`)** — Killian a demandé de prendre plusieurs sections 21st (installer les deps ou tout recopier en CSS) et de se les réapproprier : animations impressionnantes, immersif, sans collage aveugle. Fait sans Tailwind ni dépendance, **sans utiliser son token** :
