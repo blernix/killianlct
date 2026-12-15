@@ -45,9 +45,9 @@ export function Fracture({ children }) {
         ry0: (a - 0.5) * 150,
         rz0: (e - 0.5) * 70,
         // sortie : éclate depuis le centre vers l'extérieur
-        x1: (cx - 0.5) * 280 + (a - 0.5) * 80,
-        y1: (cy - 0.5) * 240 + (b - 0.5) * 60,
-        z1: 560 + a * 520,
+        x1: (cx - 0.5) * 420 + (a - 0.5) * 140,
+        y1: (cy - 0.5) * 360 + (b - 0.5) * 120,
+        z1: 700 + a * 700,
         rx1: (cy - 0.5) * 170,
         ry1: (cx - 0.5) * 170,
         rz1: (a - 0.5) * 70,
@@ -83,7 +83,9 @@ export function Fracture({ children }) {
           1
         )}px, ${z.toFixed(1)}px) rotateX(${rx.toFixed(
           1
-        )}deg) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg)`;
+        )}deg) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(
+          1
+        )}deg) scale(${(1 + to * 0.1).toFixed(3)})`;
         tuile.style.opacity = borne(ti * 2).toFixed(2);
       });
     };
