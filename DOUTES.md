@@ -10,6 +10,9 @@
 
 ## Refonte v3 « Nuit » (14/12 soir, branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
 
+**15/12 — Footer, vagues en houle (commit `15ff8ba`)** : Killian ne veut pas de défilement gauche→droite. Remplacé par un morphing des tracés (SMIL `<animate attributeName="d">`, 3 états A/B/C de même structure, 12 s et 8 s en boucle) + respiration verticale CSS (±10/14 px, 9 s et 7 s) ; plus de translateX ni de doublage. `prefers-reduced-motion` coupe le morphing (état client) et les animations CSS. Vérifié : `getComputedStyle(path).d` évolue (C 200 150.8 → 200 167.7), translateY bouge, 0 débordement.
+
+
 **15/12 — Pied de page « Animated Wave Footer » (commit `8089fde`)** : Killian voulait ce composant de sa liste (n°2, arihantcodes_1f7b8c4d, MIT). Quota 21st à 0 jusqu'à 20h00 AST → regardé la démo en ligne (bundle public) : vagues SVG 1800×500 aux tracés exacts (`M0 250C200 150…` et `M0 250C200 200…`), animation `translate(-50%)` 15 s linéaire infinie, 2 calques `primary/5` et `primary/10`, fond `from-background to-primary/10`. Reproduit en CSS maison dans `Footer.jsx` + `nuit.css` (`.v6-foot*`) : vagues en double pour une boucle sans couture, teinte ambre 6 % / 12 %, dégradé vers ambre 10 %, 4 colonnes (Restons en contact avec bouton au lieu de la newsletter — pas de newsletter sur ce site ; Liens rapides ; Contact ; Suivre LinkedIn/Malt avec icônes SVG inline). 0 dépendance ajoutée. Vérifié : animation tourne (−616 → −796 px en 1,5 s), 1440 + 390 sans débordement. Cron `8eb637f5` (20h05) récupère quand même la source officielle pour comparaison.
 
 
