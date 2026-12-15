@@ -10,7 +10,7 @@ import { OffresHorizontales } from "@/components/site/OffresHorizontales";
 import { Vitrines } from "@/components/site/Vitrines";
 import { PhraseRemplie } from "@/components/site/PhraseRemplie";
 import { Portail } from "@/components/site/Portail";
-import { Fracture } from "@/components/site/Fracture";
+import { FractureHero } from "@/components/site/FractureHero";
 
 export const metadata = {
   title: site.titre,
@@ -38,35 +38,24 @@ export default function Accueil() {
   return (
     <div className="v3">
       {/* ------------------------------------------------------------- héros */}
-      <section className="v3-hero">
-        <div className="v3-hero-in">
-          <Revele as="p" className="v3-meta">
-            Killian Lecrut — développeur web · Guadeloupe
-          </Revele>
-
-          <Revele as="h1" delai={90}>
-            Des sites qui travaillent.
-          </Revele>
-
-          <Revele as="p" delai={170} className="v3-hero-sous">
-            Vitrine, boutique en ligne, prise de rendez-vous. Je conçois et code
-            chaque site moi-même, pour les artisans, les commerçants et les
-            indépendants.
-          </Revele>
-
-          <Revele delai={240} className="v3-hero-cta">
-            <Bouton href={lienContact("Parler de mon projet")} variante="solid">
-              Parler de mon projet
-            </Bouton>
-            <Link className="v3-lien-discret" href="/realisations">
-              Voir 6 sites en ligne
-            </Link>
-          </Revele>
-        </div>
-        <span className="v3-indice" aria-hidden="true">
-          Défiler
-        </span>
-      </section>
+      <FractureHero
+        brand=""
+        eyebrow="Killian Lecrut — développeur web · Guadeloupe"
+        title="Des sites qui travaillent."
+        subtitle="Vitrine, boutique en ligne, prise de rendez-vous. Je conçois et code chaque site moi-même, pour les artisans, les commerçants et les indépendants."
+        primaryAction={{
+          label: "Parler de mon projet",
+          href: lienContact("Parler de mon projet"),
+        }}
+        secondaryAction={{ label: "Voir 6 sites en ligne", href: "/realisations" }}
+        accent="#e2a856"
+        rows={5}
+        cols={5}
+        scrollLength={220}
+        replayLabel=""
+        scrollHint="Défiler"
+        fontFamily="var(--font-sans)"
+      />
 
       {/* -------------------------------------------------- bandeau mouvant */}
       <div className="v3-marquee" aria-hidden="true">
@@ -79,27 +68,6 @@ export default function Accueil() {
           ))}
         </div>
       </div>
-
-      {/* -------------------------------------------------------- fracture */}
-      <Fracture>
-        <p className="v5-poster-haut">
-          <span>Killian Lecrut</span>
-          <span>Développeur web · Guadeloupe</span>
-        </p>
-        <p className="v5-poster-titre">
-          <span>Un site</span>
-          <span>ne décore pas.</span>
-          <span>
-            <em>Il travaille.</em>
-          </span>
-        </p>
-        <p className="v5-poster-bas">
-          <span>Site vitrine</span>
-          <span>Boutique en ligne</span>
-          <span>Outil sur mesure</span>
-        </p>
-        <span className="v5-poster-disque" />
-      </Fracture>
 
       {/* ----------------------------------------------------------- scène 01 */}
       <section className="v3-scene">
