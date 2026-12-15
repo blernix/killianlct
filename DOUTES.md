@@ -2,6 +2,14 @@
 
 ## Refonte v3 « Nuit » (14/12 soir, branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
 
+**Mise à jour 14/12 nuit — v4 : 4 effets piochés sur 21st.dev, réécrits en CSS maison (commit `4ff1724`, puis `b5b0711`)** — Killian a demandé de prendre plusieurs sections 21st (installer les deps ou tout recopier en CSS) et de se les réapproprier : animations impressionnantes, immersif, sans collage aveugle. Fait sans Tailwind ni dépendance, **sans utiliser son token** :
+- **Portail** (`Portail.jsx`) — accueil, entre Ti-Boutik et contact : BONJOUR, le 2e O est un disque photo (`/portail.webp`, paysage du carrousel Terrasigne, 1800 px) ; le scroll zoome dans le O jusqu'à couvrir l'écran, les lettres s'effacent, « Parlons de votre projet. » apparaît (d'après 21st « Sticky Portal Reveal », ReactHive). Mobile / mouvement réduit / sans JS : mot statique.
+- **PhraseRemplie** (`PhraseRemplie.jsx`) — accueil, scène humain : « Une personne, / pas une agence. » en deux lignes, les mots s'allument de pâle (16 %) à plein au scroll (d'après « Scroll Fill Headline », sajad).
+- **Pile** (`Pile.jsx`) — page /realisations : les 6 cartes sont sticky et s'empilent, la précédente rétrécit (scale −4 %) et s'assombrit (brightness −30 %) (d'après « Stacking Cards », ReactHive). Mobile : colonne simple.
+- **MotsFlou** (`MotsFlou.jsx`, monté dans `layout.js`) — h1 de toutes les pages intérieures : mots révélés un par un du flou au net (d'après « Blur Reveal », tom_ui).
+- Vérifié : build RC=0, portail `--k 8,38`, O 182 px → 1 626 px à p=0,95, pile `--q` 0→1, 6 `.mf-mot` en `mf-in`, 0 débordement 1440 / 390, portail mobile statique 100svh. Captures : `/opt/data/atelier/refonte-14-12-v3/v4-*.png`.
+- **À trancher** : garder le Portail (le plus « impressionnant ») ? photo du O = paysage du carrousel Terrasigne — à confirmer (droits photo client) ; le token 21st n'a pas servi (le code des composants n'est lisible que via le registre authentifié, les effets ont été réécrits d'après leurs descriptions).
+
 **Mise à jour 14/12 nuit — vitrines (commit `87e78d4`)** : la grille de 3 captures 16:9 est remplacée par `Vitrines.jsx` — chaque site occupe tout l'écran dans une fenêtre navigateur et **défile en entier à l'intérieur au rythme du scroll** (images pleine page 1280 px dans `public/shots/full/`, 1,1 Mo au total : terrasigne 5251 px, mimosa 9428 px, merieux 2675 px). Sur mobile ou en mouvement réduit : cadre 4:3 en haut du site + lien « Ouvrir le domaine ». Vérifié à 1440 (p 0,45 → translate −1880 px sur Terrasigne) et 390 (repli statique, 0 débordement).
 
 Direction demandée par Killian : élégant, minimaliste, presque haut de gamme ; moins d'informations sur l'accueil ; immersif, « des mots qui pop », on se laisse porter par le scroll ; envie de garder le noir.
