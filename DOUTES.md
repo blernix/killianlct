@@ -10,6 +10,10 @@
 
 ## Refonte v3 « Nuit » (14/12 soir, branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
 
+**15/12 — Mots animés des 3 scènes (+ discussion « vendre le besoin, pas la solution »)** — commit `MotsAnimes` : chaque mot des h2 « On vous cherche. / On ne vous trouve pas. / Un site répond. » monte et passe du flou au net, décalé de 90 ms (`MotsAnimes.jsx`, `.mv-mots` dans nuit.css) ; la scène 01 attend derrière le héros, son animation se déclenche après 40 px de scroll (`apres={40}`) ; mouvement réduit = visible d'emblée. Vérifié : classes `mv-vu` posées au passage du scroll, rendu OK.
+**À trancher (proposition faite, pas appliquée)** : Killian veut que l'accueil réponde à un besoin (plus de trafic, générer des leads, image en ligne) et évoque aussi automatisations / agents IA sans les mettre en avant comme solution. Proposé : retoucher le sous-titre du héros, la scène 03 (ouvrir sur « et au-delà du site : fiche Google, réseaux, réservations, relances, agent IA »), et éventuellement une ligne/renvoi vers les automatisations ; garder l'H1 et les offres.
+
+
 **15/12 — Palette B (monochrome graphite) + verre (commits `a32e8d3`, puis marque/favicon)** : Killian a choisi B après la page /themes, avec du glassmorphisme « à certains endroits ». Fait : jetons `:root` de nuit.css — `--ambre` → os `#f2efe7`, `--ambre-clair` → blanc, surfaces graphite `#1a1c1b` / `#232624`, bordures os 20 %/50 %, `--signal*` en os, `--fxh` accent os ; `page.js` accent FractureHero `#f2efe7` ; marque et favicon SVG passés en os ; verre (`backdrop-filter blur + saturate`, fond translucide, bord clair, reflet haut) sur la nav (`.nav`), les panneaux d'offres (`.v3-panneau::before` + lueurs `.v3-horiz-sticky::before`) et la fiche projet (`.v7-modal`) ; repli : non prévu explicitement (le fond translucide suffit). Vérifié : plus aucun `#e2a856` dans `src/` ; hero, offres, fiche, footer, /realisations, page service relus à l'image ; wa-flottant en os (calculé rgb(242,239,231)). Killian doit fournir un fond pour faire ressortir le verre.
 
 
