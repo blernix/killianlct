@@ -171,6 +171,29 @@ export default function Page() {
             </div>
           </div>
         </section>
+
+        <section className="th th-liquide">
+          <header className="th-tete">
+            <h2>Verre liquide — réfraction (façon iOS 26)</h2>
+            <p>
+              Ce n’est pas du verre dépoli : ici la matière est une lentille.
+              Bord épais avec reflet spéculaire en haut, liseré bleu de
+              réfraction à l’intérieur, ombre portée courte — et le fond se
+              décale légèrement à travers la lentille. C’est ce que fait
+              « Liquid Glass Tab Bar » (floodesign) : il repeint le fond à
+              l’intérieur de la lentille avec un décalage, sans flou.
+            </p>
+          </header>
+          <div className="lg-scene">
+            <div className="lg-bar">
+              <span className="lg-onglet lg-actif">Accueil</span>
+              <span className="lg-onglet">Offres</span>
+              <span className="lg-onglet">Réalisations</span>
+              <span className="lg-onglet">Contact</span>
+              <span className="lg-lentille" aria-hidden="true" />
+            </div>
+          </div>
+        </section>
       </div>
     </main>
   );
