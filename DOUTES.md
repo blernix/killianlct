@@ -10,6 +10,9 @@
 
 ## Refonte v3 « Nuit » (14/12 soir, branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
 
+**15/12 — Projets sur l'accueil : cartes compactes + fiche plein écran (commit `444951f`)** : Killian trouvait les vitrines plein écran beaucoup trop longues ; il aimait l'idée du composant Picture Rail (21st) où l'on clique sur un projet pour l'ouvrir. Remplacé `Vitrines.jsx` par `Projets.jsx` : 3 cartes (capture 16/10 + nom + métier·ville + « Voir le projet »), clic → dialogue plein écran (Échap, clic sur le fond, focus sur le panneau, scroll de page bloqué, focus rendu au bouton) avec à gauche la capture **pleine page défilable** du site, à droite `numero — métier · ville`, nom, `fait` (résumé), `quoi` (liste), bouton « Ouvrir le domaine ». Section : 6 480 px → 1 260 px ; page accueil 19 669 → 13 492 px (mobile 9 679). Vérifié 1440/390, capture `v15-*.png`.
+
+
 **15/12 — Footer, vagues en houle (commit `15ff8ba`)** : Killian ne veut pas de défilement gauche→droite. Remplacé par un morphing des tracés (SMIL `<animate attributeName="d">`, 3 états A/B/C de même structure, 12 s et 8 s en boucle) + respiration verticale CSS (±10/14 px, 9 s et 7 s) ; plus de translateX ni de doublage. `prefers-reduced-motion` coupe le morphing (état client) et les animations CSS. Vérifié : `getComputedStyle(path).d` évolue (C 200 150.8 → 200 167.7), translateY bouge, 0 débordement.
 
 
