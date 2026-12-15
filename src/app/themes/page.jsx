@@ -80,18 +80,6 @@ const THEMES = [
     ],
   },
   {
-    id: "c2",
-    nom: "C′ — Bleu nuit plus foncé",
-    desc: "Même rôle que C, mais les panneaux descendent presque au niveau du noir (contraste réduit, accepté) : la carte et les panneaux se devinent au marine plus qu’ils ne s’affirment, ce sont les bordures os et les boutons blancs qui structurent.",
-    jetons: [
-      ["#0b0c0b", "encre — fond"],
-      ["#f2efe7", "os — texte et boutons"],
-      ["#0a1424", "bleu nuit — panneaux"],
-      ["#12233f", "marine — plans, halo"],
-      ["#7fa6e0", "bleu clair — liens, chiffres (7,9:1)"],
-    ],
-  },
-  {
     id: "c",
     nom: "C — Bleu nuit profond",
     desc: "Le marine porte le décor (panneaux, halo, vagues) ; le blanc porte l’action ; le bleu clair reste réservé aux liens et aux chiffres (7,9:1).",
@@ -100,6 +88,18 @@ const THEMES = [
       ["#f2efe7", "os — texte et boutons"],
       ["#0f1d33", "bleu nuit — panneaux"],
       ["#1a3050", "marine — halo, vagues"],
+      ["#7fa6e0", "bleu clair — liens, chiffres (7,9:1)"],
+    ],
+  },
+  {
+    id: "c2",
+    nom: "C′ — Bleu nuit plus foncé",
+    desc: "Même rôle que C, mais les panneaux descendent presque au niveau du noir (contraste réduit, accepté) : la carte et les panneaux se devinent au marine plus qu’ils ne s’affirment, ce sont les bordures os et les boutons blancs qui structurent.",
+    jetons: [
+      ["#0b0c0b", "encre — fond"],
+      ["#f2efe7", "os — texte et boutons"],
+      ["#0a1424", "bleu nuit — panneaux"],
+      ["#12233f", "marine — plans, halo"],
       ["#7fa6e0", "bleu clair — liens, chiffres (7,9:1)"],
     ],
   },
