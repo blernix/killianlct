@@ -10,34 +10,34 @@
    ========================================================================== */
 :root {
   --noir: #0b0c0b;
-  --noir-2: #111312;
-  --noir-3: #181b19;
+  --noir-2: #1a1c1b;
+  --noir-3: #232624;
   --os: #f2efe7;
   --os-2: #c1beb4;
   --os-3: #8f8e85;
-  --ambre: #e2a856;
-  --ambre-clair: #f0c17c;
-  --trait: rgba(242, 239, 231, 0.16);
-  --trait-fort: rgba(242, 239, 231, 0.36);
+  --ambre: #f2efe7;
+  --ambre-clair: #ffffff;
+  --trait: rgba(242, 239, 231, 0.2);
+  --trait-fort: rgba(242, 239, 231, 0.5);
   --trait-clair: rgba(242, 239, 231, 0.07);
 
   /* Jetons historiques remappés en sombre : les pages intérieures suivent. */
   --papier: #0b0c0b;
-  --papier-2: #111312;
-  --papier-3: #181b19;
-  --carte: #121513;
+  --papier-2: #1a1c1b;
+  --papier-3: #232624;
+  --carte: #1a1c1b;
   --encre: #f2efe7;
   --encre-2: #c1beb4;
   --encre-3: #8f8e85;
-  --signal: #e2a856;
-  --signal-fonce: #f0c17c;
-  --signal-clair: #f0c17c;
-  --signal-fond: #1c1a14;
+  --signal: #f2efe7;
+  --signal-fonce: #ffffff;
+  --signal-clair: #ffffff;
+  --signal-fond: #232624;
   --cream: #0b0c0b;
   --cream-hi: #f2efe7;
-  --cream-lo: #171a18;
-  --surface: #111312;
-  --card: #121513;
+  --cream-lo: #1a1c1b;
+  --surface: #151716;
+  --card: #1a1c1b;
   --ink: #f2efe7;
   --brown: #c1beb4;
   --brown-deep: #f2efe7;
@@ -45,24 +45,24 @@
   --ink-doux: #dcd9d0;
   --taupe: #7c7b73;
   --sand: #4a4c46;
-  --line: rgba(242, 239, 231, 0.16);
-  --line-soft: rgba(242, 239, 231, 0.08);
+  --line: rgba(242, 239, 231, 0.2);
+  --line-soft: rgba(242, 239, 231, 0.1);
   --nuit-haut: #0b0c0b;
   --nuit-bas: #060706;
   --nuit: #060706;
-  --brun-haut: #e2a856;
-  --brun-fonce: #e2a856;
+  --brun-haut: #f2efe7;
+  --brun-fonce: #f2efe7;
   --sur-sombre: #f2efe7;
   --sur-sombre-doux: #8f8e85;
   --sur-sombre-faible: #c9c6bd;
   --sur-sombre-lien: #f2efe7;
   --sur-sombre-appui: #ffffff;
-  --relief: #171a18;
-  --relief-clair: #111312;
+  --relief: #1a1c1b;
+  --relief-clair: #1d1f1e;
   --relief-bas: #0b0c0b;
-  --carte-haut: #151816;
-  --carte-mid: #111312;
-  --carte-bas: #0e100f;
+  --carte-haut: #1f2120;
+  --carte-mid: #1a1c1b;
+  --carte-bas: #161817;
   --encre-foncee: #f2efe7;
   --erreur: #e07a63;
 
@@ -206,11 +206,11 @@ a {
 
 /* ------------------------------------------------------------- navigation */
 .nav {
-  background: rgba(11, 12, 11, 0.86);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--trait);
-  box-shadow: none;
+  background: rgba(11, 12, 11, 0.52);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid rgba(242, 239, 231, 0.14);
+  box-shadow: inset 0 -1px 0 rgba(242, 239, 231, 0.05);
 }
 .nav-in {
   min-height: var(--h-nav);
@@ -570,6 +570,15 @@ a {
   display: flex;
   align-items: center;
 }
+.v3-horiz-sticky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 56% at 12% 16%, rgba(157, 184, 220, 0.14), transparent 70%),
+    radial-gradient(34% 50% at 88% 84%, rgba(242, 239, 231, 0.08), transparent 70%);
+}
 .v3-horiz-piste {
   display: flex;
   width: 300vw;
@@ -587,6 +596,29 @@ a {
   padding-inline: max(var(--pad), calc((100vw - var(--maxw)) / 2));
   box-sizing: border-box;
   overflow: hidden;
+}
+.v3-panneau::before {
+  content: "";
+  position: absolute;
+  inset: clamp(70px, 10vh, 120px) max(6px, calc((100vw - var(--maxw)) / 2 - 42px));
+  z-index: 0;
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(242, 239, 231, 0.075),
+    rgba(242, 239, 231, 0.02)
+  );
+  border: 1px solid rgba(242, 239, 231, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 239, 231, 0.2),
+    0 40px 70px -52px rgba(0, 0, 0, 0.85);
+  -webkit-backdrop-filter: blur(24px) saturate(130%);
+  backdrop-filter: blur(24px) saturate(130%);
+  pointer-events: none;
+}
+.v3-panneau > * {
+  position: relative;
+  z-index: 1;
 }
 .v3-panneau-fond {
   position: absolute;
@@ -1433,9 +1465,9 @@ a {
   --color-background: #0b0c0b;
   --color-foreground: #f2efe7;
   --color-muted-foreground: rgba(242, 239, 231, 0.62);
-  --color-primary: #e2a856;
+  --color-primary: #f2efe7;
   --color-primary-foreground: #0b0c0b;
-  --fxh-accent: #e2a856;
+  --fxh-accent: #f2efe7;
   --fxh-font: var(--font-sans);
 }
 .fxh-head {
@@ -1783,7 +1815,9 @@ a {
   inset: 0;
   z-index: 90;
   display: flex;
-  background: var(--noir);
+  background: rgba(11, 12, 11, 0.72);
+  -webkit-backdrop-filter: blur(26px) saturate(125%);
+  backdrop-filter: blur(26px) saturate(125%);
   animation: v7-fondu 0.3s ease both;
 }
 .v7-modal::before {
