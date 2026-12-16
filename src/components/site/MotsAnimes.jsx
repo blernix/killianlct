@@ -50,7 +50,10 @@ export function MotsAnimes({ texte, as: Balise = "h2", className = "", apres = 0
       {mots.map((mot, i) => (
         <Fragment key={i}>
           <span className="mv-cache">
-            <span className="mv-mot" style={{ "--i": i }}>
+            <span
+              className={`mv-mot${i === mots.length - 1 ? " mv-fin" : ""}`}
+              style={{ "--i": i }}
+            >
               {mot}
             </span>
           </span>

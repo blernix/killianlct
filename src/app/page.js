@@ -39,6 +39,18 @@ const citation = avis[0];
 export default function Accueil() {
   return (
     <div className="v3">
+      <div className="v3-orbites" aria-hidden="true">
+        <svg
+          viewBox="0 0 1440 3400"
+          preserveAspectRatio="xMidYMin slice"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <ellipse cx="720" cy="640" rx="1180" ry="500" />
+          <ellipse cx="720" cy="640" rx="900" ry="360" className="pointille" />
+          <ellipse cx="720" cy="1700" rx="1360" ry="560" />
+          <ellipse cx="720" cy="2700" rx="1050" ry="420" className="pointille" />
+        </svg>
+      </div>
       <div className="v6-hero">
       {/* ----------------------------------------------------------- scène 01 */}
       <section className="v3-scene v6-dessous">

@@ -2792,3 +2792,130 @@ a {
     display: none;
   }
 }
+
+/* 14. Direction « Machined » — palette (#050505 / #ededed / gris), arcs,
+   filets fins, dernier mot en italique dégradé, curseur anneau. */
+:root {
+  --noir: #050505;
+  --noir-2: #0f0f10;
+  --noir-3: #161617;
+  --os: #ededed;
+  --os-2: #b9b9be;
+  --os-3: #8a8a8f;
+  --ambre: #ededed;
+  --ambre-clair: #ffffff;
+  --trait: rgba(255, 255, 255, 0.14);
+  --trait-fort: rgba(255, 255, 255, 0.4);
+  --trait-clair: rgba(255, 255, 255, 0.06);
+  --papier: #050505;
+  --papier-2: #0f0f10;
+  --papier-3: #161617;
+  --carte: #0f0f10;
+  --card: #0f0f10;
+  --surface: #0c0c0d;
+  --encre: #ededed;
+  --encre-2: #b9b9be;
+  --encre-3: #8a8a8f;
+  --signal: #ededed;
+  --signal-fond: #161617;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-soft: rgba(255, 255, 255, 0.07);
+  --rose: #d7a3a3;
+  --cream: #050505;
+  --cream-hi: #ededed;
+  --cream-lo: #0f0f10;
+  --relief: #0f0f10;
+  --relief-clair: #141415;
+  --carte-haut: #151516;
+  --carte-mid: #0f0f10;
+  --carte-bas: #0a0a0b;
+  --nuit: #050505;
+  --nuit-haut: #050505;
+  --nuit-bas: #030303;
+}
+.v3-bascule {
+  background: transparent;
+}
+.v3-orbites {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.v3-orbites svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.v3-orbites ellipse {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.13);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.v3-orbites .pointille {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-dasharray: 1 8;
+  stroke-linecap: round;
+}
+.v3 > *:not(.v3-orbites) {
+  position: relative;
+  z-index: 1;
+}
+/* dernier mot des titres : italique dégradé façon « machined. » */
+.mv-mots .mv-fin {
+  font-style: italic;
+  font-weight: 600;
+  padding-right: 0.06em;
+  background: linear-gradient(180deg, #8a8a8f 0%, #ededed 62%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* curseur anneau (pointeurs fins) */
+.curseur-anneau,
+.curseur-point {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 120;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+.curseur-anneau {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  border: 1px solid rgba(237, 237, 237, 0.45);
+}
+.curseur-anneau::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  border-top-color: rgba(237, 237, 237, 0.95);
+  animation: curseur-tour 2.4s linear infinite;
+}
+.curseur-point {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--os);
+}
+@keyframes curseur-tour {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .curseur-anneau,
+  .curseur-point {
+    display: none;
+  }
+}

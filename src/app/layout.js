@@ -8,6 +8,7 @@ import { BoutonWhatsApp } from "@/components/site/BoutonWhatsApp";
 import { Assistant } from "@/components/site/Assistant";
 import { Animations } from "@/components/site/Animations";
 import { MotsFlou } from "@/components/site/MotsFlou";
+import { Curseur } from "@/components/site/Curseur";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { JsonLd } from "@/components/site/JsonLd";
 import { grapheGlobal } from "@/content/donnees-structurees";
@@ -150,6 +151,7 @@ export default function RootLayout({ children }) {
         <Animations />
         <MotsFlou />
         <SmoothScroll />
+        <Curseur />
       </body>
     </html>
   );
