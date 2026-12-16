@@ -145,6 +145,8 @@ export function OffresPanneaux({ offres }) {
               >
                 {offre.img ? (
                   <img src={offre.img} alt="" loading="lazy" decoding="async" />
+                ) : Visuel ? (
+                  <Visuel />
                 ) : (
                   <div className="of-ph">
                     <span className="of-ph-num">
