@@ -10,6 +10,9 @@
 
 ## Refonte v3 « Nuit » (14/12 soir, branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
 
+**15/12 — Cap « Machined » (template payant 21st.dev que Killian adore)** : tokens passés à `#050505` / `#ededed` / gris `#b9b9be`, `#8a8a8f`, filets `rgba(255,255,255,.14)`, surfaces `#0f0f10`, variable `--rose #d7a3a3` ; couche d'arcs elliptiques fines en fond (`.v3-orbites`, 4 ellipses dont 2 pointillées, dans `page.js`) ; dernier mot des 3 titres de scènes en italique dégradé (`mv-fin`) ; curseur anneau + point (`Curseur.jsx`, pointeurs fins seulement, mouvement réduit coupé). Le template lui-même n'est pas copié (source payant, seul le bundle minifié public est lisible) : ce sont ses codes visuels qui sont repris. Vérifié à l'image (héros, scène 02), 0 débordement.
+
+
 **15/12 — Bandeau infini de logos d'outils** : demande de Killian (montrer d'un coup d'œil les outils qu'il peut brancher). Ajouté dans la bande « Le site est le départ » : `LogosMarquee.jsx` + `src/content/logos.js` (tracés Simple Icons monochromes os, CC0) — Hermes (sceau KJ), Next.js, Fiche Google, Google Agenda, Stripe, PayPal, WhatsApp, Brevo, Umami, Hostinger. Piste dupliquée qui défile en 38 s linéaire, pause au survol, masque sur les bords, liste statique en mouvement réduit. Vérifié : 20 items, transform évolue, 0 débordement 1440/390 ; captures `v25-logos*.png`.
 
 
