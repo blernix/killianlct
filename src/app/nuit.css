@@ -4330,7 +4330,7 @@ a {
 
 /* 21. Nouveau héros statique (17/12) : remplace la fracture pilotée au scroll,
    qui laguait sur téléphone. Décor CSS, entrée au chargement, rien au scroll. */
-.hero {
+.hv {
   position: relative;
   min-height: 100svh;
   display: flex;
@@ -4342,7 +4342,7 @@ a {
   overflow: hidden;
   background: #070708;
 }
-.hero-fond {
+.hv-fond {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -4357,7 +4357,7 @@ a {
     ),
     linear-gradient(170deg, #0e0e10 0%, #060607 65%);
 }
-.hero-fond::before {
+.hv-fond::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -4373,22 +4373,22 @@ a {
   );
   mask-image: radial-gradient(85% 75% at 50% 45%, #000 25%, transparent 80%);
 }
-.hero-in {
+.hv-in {
   position: relative;
   z-index: 1;
   width: min(var(--maxw), 100%);
   text-align: center;
 }
-.hero-sur {
+.hv-sur {
   margin: 0 0 clamp(18px, 3vh, 34px);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--os-3);
-  animation: hero-fade 0.9s var(--ease) both;
+  animation: hv-fade 0.9s var(--ease) both;
 }
-.hero-titre {
+.hv-titre {
   margin: 0;
   font-family: var(--font-sans);
   font-size: clamp(2.9rem, 8vw, 7.4rem);
@@ -4398,40 +4398,40 @@ a {
   color: var(--os);
   text-wrap: balance;
 }
-.hero-ligne {
+.hv-ligne {
   display: block;
   overflow: hidden;
   padding-bottom: 0.1em;
   margin-bottom: -0.1em;
 }
-.hero-ligne-in {
+.hv-ligne-in {
   display: block;
-  animation: hero-rise 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: hv-rise 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(var(--i, 0) * 130ms + 120ms);
 }
-.hero-titre .sc-fin {
+.hv-titre .sc-fin {
   font-weight: 600;
   font-style: italic;
 }
-.hero-sous {
+.hv-sous {
   max-width: 62ch;
   margin: clamp(18px, 3vh, 30px) auto 0;
   font-size: clamp(0.98rem, 1.15vw, 1.1rem);
   line-height: 1.5;
   color: var(--os-2);
-  animation: hero-fade 0.9s var(--ease) both;
+  animation: hv-fade 0.9s var(--ease) both;
   animation-delay: 0.55s;
 }
-.hero-cta {
+.hv-cta {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
   margin-top: clamp(22px, 3.5vh, 36px);
-  animation: hero-fade 0.9s var(--ease) both;
+  animation: hv-fade 0.9s var(--ease) both;
   animation-delay: 0.75s;
 }
-.hero-indice {
+.hv-indice {
   position: absolute;
   left: var(--pad);
   bottom: clamp(18px, 3vh, 30px);
@@ -4440,10 +4440,10 @@ a {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--os-3);
-  animation: hero-fade 0.9s var(--ease) both;
+  animation: hv-fade 0.9s var(--ease) both;
   animation-delay: 1s;
 }
-@keyframes hero-rise {
+@keyframes hv-rise {
   from {
     transform: translateY(112%);
   }
@@ -4451,7 +4451,7 @@ a {
     transform: none;
   }
 }
-@keyframes hero-fade {
+@keyframes hv-fade {
   from {
     opacity: 0;
     transform: translateY(10px);
@@ -4462,11 +4462,11 @@ a {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-sur,
-  .hero-ligne-in,
-  .hero-sous,
-  .hero-cta,
-  .hero-indice {
+  .hv-sur,
+  .hv-ligne-in,
+  .hv-sous,
+  .hv-cta,
+  .hv-indice {
     animation: none;
   }
 }

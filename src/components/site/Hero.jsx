@@ -6,25 +6,25 @@ import { Bouton } from "./Bouton";
    ne rien coûter sur téléphone : pas de JS, pas de filtre, pas de sticky. */
 export function Hero({ eyebrow, lignes, sousTitre, primaire, secondaire, indice = "Défiler" }) {
   return (
-    <section className="hero" aria-label="Killian Lecrut, développeur web en Guadeloupe">
-      <div className="hero-fond" aria-hidden="true" />
+    <section className="hv" aria-label="Killian Lecrut, développeur web en Guadeloupe">
+      <div className="hv-fond" aria-hidden="true" />
 
-      <div className="hero-in">
-        <p className="hero-sur">{eyebrow}</p>
+      <div className="hv-in">
+        <p className="hv-sur">{eyebrow}</p>
 
-        <h1 className="hero-titre">
+        <h1 className="hv-titre">
           {lignes.map((l, i) => (
-            <span className="hero-ligne" key={i} style={{ "--i": i }}>
-              <span className={`hero-ligne-in${l.fin ? " sc-fin" : ""}`}>
+            <span className="hv-ligne" key={i} style={{ "--i": i }}>
+              <span className={`hv-ligne-in${l.fin ? " sc-fin" : ""}`}>
                 {l.texte}
               </span>
             </span>
           ))}
         </h1>
 
-        <p className="hero-sous">{sousTitre}</p>
+        <p className="hv-sous">{sousTitre}</p>
 
-        <div className="hero-cta">
+        <div className="hv-cta">
           <Bouton href={primaire.href} variante="solid">
             {primaire.label}
           </Bouton>
@@ -35,7 +35,7 @@ export function Hero({ eyebrow, lignes, sousTitre, primaire, secondaire, indice 
       </div>
 
       {indice && (
-        <span className="hero-indice" aria-hidden="true">
+        <span className="hv-indice" aria-hidden="true">
           {indice}
         </span>
       )}
