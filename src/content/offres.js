@@ -66,6 +66,27 @@ export const offres = [
     cta: "En savoir plus",
     sombre: false,
   },
+  {
+    id: "agent",
+    rang: "04",
+    famille: "Agent IA",
+    nom: "Agent IA",
+    prixPrefixe: null,
+    prix: "Sur devis",
+    accroche:
+      "Un agent qui répond à vos clients, prend les demandes et relance — jour et nuit.",
+    court: "Réponses, rendez-vous et relances automatiques, 24 h/24.",
+    inclus: [
+      "Réponses aux questions fréquentes, sur le site, WhatsApp ou par e-mail",
+      "Prise de rendez-vous ou de demande de devis, transmise avec le résumé",
+      "Relances et suivis automatiques",
+      "Périmètre défini ensemble : ce qu’il dit, ce qu’il ne dit pas",
+    ],
+    exemple: null,
+    href: "/services/agent-ia",
+    cta: "En savoir plus",
+    sombre: true,
+  },
 ];
 
 export const abonnement = {

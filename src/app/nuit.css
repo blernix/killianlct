@@ -559,7 +559,7 @@ a {
 /* --------------------------------------------------- offres à l'horizontale */
 .v3-horiz {
   position: relative;
-  height: 330vh;
+  height: calc(100vh + (var(--n, 3) - 1) * 115vh);
   border-top: 1px solid var(--trait);
 }
 .v3-horiz-sticky {
@@ -581,8 +581,12 @@ a {
 }
 .v3-horiz-piste {
   display: flex;
-  width: 300vw;
-  transform: translate3d(calc(var(--p, 0) * -200vw), 0, 0);
+  width: calc(var(--n, 3) * 100vw);
+  transform: translate3d(
+    calc(var(--p, 0) * (1 - var(--n, 3)) * 100vw),
+    0,
+    0
+  );
   will-change: transform;
 }
 .v3-panneau {
@@ -2950,4 +2954,113 @@ a {
 }
 .fxh .fxh-seam {
   display: none;
+}
+
+/* 16. Preuve (projets) en noir + avis + portrait (15/12). */
+.v3-preuve {
+  background: var(--noir);
+  color: var(--os);
+  border-top: 1px solid var(--trait);
+}
+.v3-preuve .v3-kicker--sombre {
+  color: var(--os-3);
+}
+.v3-preuve .v3-dit--sombre {
+  color: var(--os);
+}
+.v3-preuve .v3-sous--sombre {
+  color: var(--os-2);
+}
+.v3-preuve .v3-lien-discret--sombre {
+  color: var(--os);
+  text-decoration-color: rgba(237, 237, 237, 0.4);
+}
+.v3-preuve .v3-lien-discret--sombre:hover {
+  color: #fff;
+  text-decoration-color: #fff;
+}
+.v3-preuve .v3-citation blockquote {
+  color: var(--os);
+}
+.v3-preuve .v3-citation figcaption {
+  color: var(--os-3);
+}
+.v7-projet-nom {
+  color: var(--os);
+}
+.v7-projet-meta {
+  color: var(--os-3);
+}
+.v7-projet-plus {
+  color: var(--os);
+  text-decoration-color: rgba(237, 237, 237, 0.35);
+}
+.v7-fenetre {
+  border-color: rgba(237, 237, 237, 0.16);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 30px -22px rgba(0, 0, 0, 0.7);
+}
+.v7-barre {
+  background: #121214;
+  border-bottom-color: rgba(237, 237, 237, 0.1);
+}
+.v7-barre i {
+  background: rgba(237, 237, 237, 0.25);
+}
+.v7-barre span {
+  color: var(--os-3);
+}
+.v7-modal-kicker {
+  color: var(--rose);
+}
+
+.v9-avis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.v9-avis-item {
+  margin: 0;
+  padding: 4px 0 4px 16px;
+  border-left: 1px solid var(--trait);
+}
+.v9-avis-item p {
+  margin: 0 0 10px;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--os-2);
+  text-wrap: pretty;
+}
+.v9-avis-item footer {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--os-3);
+}
+.v9-avis-item b {
+  color: var(--os);
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .v9-avis {
+    grid-template-columns: 1fr;
+  }
+}
+
+.v9-portrait {
+  width: clamp(150px, 17vw, 200px);
+  margin: 0 0 22px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(237, 237, 237, 0.16);
+  background: #f4f4f2;
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.8);
+}
+.v9-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
 }

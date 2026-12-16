@@ -23,6 +23,11 @@ const entreesOffres = [
     libelle: "Outil en ligne",
     prix: "sur devis",
   },
+  {
+    href: "/services/agent-ia",
+    libelle: "Agent IA",
+    prix: "sur devis",
+  },
 ];
 
 export function Nav() {

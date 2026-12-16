@@ -71,7 +71,7 @@ export default function Accueil() {
         brand=""
         eyebrow="Killian Lecrut — développeur web · Guadeloupe"
         title="Des sites qui travaillent."
-        subtitle="Pour que vos clients vous trouvent, réservent ou commandent — au moment où ils vous cherchent. Je code chaque site moi-même, pour les artisans, les commerçants et les indépendants."
+        subtitle="Pour que vos clients vous trouvent, réservent ou commandent. Site vitrine dès 500 €, boutique dès 800 €, outil sur devis — je code chaque site moi-même, pour les artisans, les commerçants et les indépendants."
         primaryAction={{
           label: "Parler de mon projet",
           href: lienContact("Parler de mon projet"),
@@ -183,6 +183,17 @@ export default function Accueil() {
             </figcaption>
           </Revele>
 
+          <Revele delai={120} className="v9-avis">
+            {avis.slice(1, 4).map((a) => (
+              <blockquote className="v9-avis-item" key={a.nom}>
+                <p>« {a.texte} »</p>
+                <footer>
+                  <b>{a.nom}</b> — {a.contexte}
+                </footer>
+              </blockquote>
+            ))}
+          </Revele>
+
           <p className="v3-suite">
             <Link className="v3-lien-discret v3-lien-discret--sombre" href="/realisations">
               Voir les six sites, un par un
@@ -223,6 +234,18 @@ export default function Accueil() {
             className="v3-dit"
             lignes={["Une personne,", "pas une agence."]}
           />
+          <Revele as="figure" className="v9-portrait">
+            <img
+              src="/avatars/killian-buste-420.webp"
+              srcSet="/avatars/killian-buste-420.webp 420w, /avatars/killian-buste-647.webp 647w"
+              sizes="(max-width: 760px) 60vw, 200px"
+              alt="Killian Lecrut, développeur web indépendant."
+              width="647"
+              height="479"
+              loading="lazy"
+              decoding="async"
+            />
+          </Revele>
           <Revele as="p" delai={130} className="v3-sous">
             Killian Lecrut, développeur web indépendant en Guadeloupe. Un appel,
             un devis, un site en ligne — et c’est moi qui code chaque ligne.

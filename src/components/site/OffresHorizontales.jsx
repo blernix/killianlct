@@ -48,7 +48,13 @@ export function OffresHorizontales({ offres }) {
   }, []);
 
   return (
-    <section className="v3-horiz" id="offres" ref={section} aria-label="Les offres">
+    <section
+      className="v3-horiz"
+      id="offres"
+      ref={section}
+      aria-label="Les offres"
+      style={{ "--n": offres.length }}
+    >
       <div className="v3-horiz-sticky">
         <div className="v3-horiz-piste">
           {offres.map((offre, index) => (
@@ -72,7 +78,7 @@ export function OffresHorizontales({ offres }) {
               </div>
               {index === 0 && (
                 <span className="v3-panneau-hint" aria-hidden="true">
-                  Défilez pour voir les trois
+                  Défilez pour voir les offres
                 </span>
               )}
             </article>
