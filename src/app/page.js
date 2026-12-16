@@ -6,7 +6,7 @@ import { etapes } from "@/content/etapes";
 import { realisations } from "@/content/realisations";
 import { Revele } from "@/components/site/Revele";
 import { Bouton } from "@/components/site/Bouton";
-import { OffresHorizontales } from "@/components/site/OffresHorizontales";
+import { OffresPanneaux } from "@/components/site/OffresPanneaux";
 import { Projets } from "@/components/site/Projets";
 import { PhraseRemplie } from "@/components/site/PhraseRemplie";
 import { FractureHero } from "@/components/site/FractureHero";
@@ -160,7 +160,7 @@ export default function Accueil() {
       </div>
 
 
-      <OffresHorizontales offres={offres} />
+      <OffresPanneaux offres={offres} />
 
       {/* --------------------------------------------------- preuve (feuille) */}
       <section className="v3-preuve" id="realisations">

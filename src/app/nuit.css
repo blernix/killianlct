@@ -3064,3 +3064,308 @@ a {
   width: 100%;
   height: auto;
 }
+
+/* 17. Offres en panneaux à découper (adapté de Cue split panel, 21st) :
+   ouverture au défilement, lien vers chaque page d'offre. */
+.of-sec {
+  position: relative;
+  height: calc(var(--n, 4) * 100vh);
+  background: var(--noir);
+  border-top: 1px solid var(--trait);
+}
+.of-stick {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+.of-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+}
+.of-left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 4.5vw, 56px) clamp(20px, 4.5vw, 68px);
+  min-width: 0;
+  background: var(--noir);
+}
+.of-eyebrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--os-3);
+}
+.of-faq {
+  margin-top: 0;
+}
+.of-item {
+  border-bottom: 1px solid rgba(237, 237, 237, 0.2);
+}
+.of-row {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px 1fr 16px;
+  column-gap: 18px;
+  align-items: center;
+  padding: clamp(11px, 1.8vh, 20px) 0;
+  color: var(--os);
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.3;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: inherit;
+}
+.of-item.open .of-row {
+  opacity: 1;
+}
+.of-item:not(.open):hover .of-row {
+  opacity: 0.55;
+}
+.of-num {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--os-3);
+}
+.of-q {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.55vw, 1.4rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+.of-icon {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  justify-self: end;
+  display: inline-block;
+}
+.of-icon .of-v,
+.of-icon .of-h {
+  position: absolute;
+  background: var(--os);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.of-icon .of-v {
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+.of-icon .of-h {
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  transform: translateY(-50%);
+}
+.of-item.open .of-icon .of-v {
+  transform: translateX(-50%) rotate(90deg);
+}
+.of-item.open .of-icon .of-h {
+  transform: translateY(-50%) rotate(180deg);
+}
+.of-body {
+  display: grid;
+  grid-template-columns: 34px 1fr 16px;
+  column-gap: 18px;
+}
+.of-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.of-item.open .of-wrap {
+  grid-template-rows: 1fr;
+}
+.of-content {
+  overflow: hidden;
+  min-height: 0;
+}
+.of-content p {
+  margin: 0 0 10px;
+  max-width: 48ch;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: var(--os-2);
+}
+.of-content .of-prix {
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+.of-inclus {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.of-inclus li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--os-3);
+}
+.of-inclus li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 1px;
+  background: var(--os-3);
+}
+.of-lien {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 0.82rem;
+  color: var(--os);
+  text-decoration: underline;
+  text-decoration-color: rgba(237, 237, 237, 0.4);
+  text-underline-offset: 4px;
+}
+.of-lien:hover {
+  text-decoration-color: var(--os);
+}
+
+.of-right {
+  position: relative;
+  overflow: hidden;
+  background: #0c0c0d;
+  border-left: 1px solid var(--trait);
+}
+.of-visu {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(14px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.of-visu.active {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+.of-visu > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.of-ph {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 8vw;
+  text-align: center;
+  background:
+    radial-gradient(90% 70% at 50% 115%, rgba(215, 163, 163, 0.16), transparent 62%),
+    linear-gradient(160deg, #111113, #070708 72%);
+}
+.of-ph-num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--os-3);
+}
+.of-ph-nom {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--os);
+}
+.of-ph-note {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--os-3);
+}
+
+@media (max-width: 900px) {
+  .of-sec {
+    height: calc(var(--n, 4) * 100svh);
+  }
+  .of-stick {
+    height: 100svh;
+  }
+  .of-stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 32svh;
+  }
+  .of-left {
+    padding: 18px 20px 12px;
+  }
+  .of-right {
+    border-left: 0;
+    border-top: 1px solid var(--trait);
+  }
+  .of-row,
+  .of-body {
+    grid-template-columns: 24px 1fr 14px;
+    column-gap: 12px;
+  }
+  .of-row {
+    padding: 9px 0;
+  }
+  .of-q {
+    font-size: 0.98rem;
+  }
+  .of-content {
+    padding-right: 2px;
+  }
+  .of-content p {
+    font-size: 0.8rem;
+  }
+  .of-inclus {
+    display: none;
+  }
+  .of-lien {
+    margin-bottom: 10px;
+    font-size: 0.78rem;
+  }
+  .of-ph-nom {
+    font-size: 1.7rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .of-wrap,
+  .of-row,
+  .of-visu,
+  .of-icon .of-v,
+  .of-icon .of-h {
+    transition-duration: 0.15s !important;
+  }
+}
