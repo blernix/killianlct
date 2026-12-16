@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { VisuelVitrine } from "@/components/site/VisuelsOffre";
 
 /* Offres en panneaux à découper — adapté de « Split Panel Image-Synced FAQ »
    (Cue Foundations / 21st.dev) : la colonne de gauche empile les offres comme
@@ -128,7 +129,9 @@ export function OffresPanneaux({ offres }) {
                 key={offre.id}
                 className={`of-visu${actif === i ? " active" : ""}`}
               >
-                {offre.img ? (
+                {offre.id === "vitrine" ? (
+                  <VisuelVitrine />
+                ) : offre.img ? (
                   <img src={offre.img} alt="" loading="lazy" decoding="async" />
                 ) : (
                   <div className="of-ph">
