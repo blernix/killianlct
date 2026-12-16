@@ -1637,8 +1637,8 @@ section[id] {
   /* 1 s : en dessous, l'œil ne voit qu'un clignotement. Le mouvement doit se
      lire, pas se deviner. */
   transition:
-    opacity 1s var(--ease),
-    transform 1s var(--ease);
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
   transition-delay: var(--d, 0ms);
 }
 .reveal.in {
