@@ -3712,12 +3712,14 @@ ul.changements p {
   margin: 0;
 }
 
-/* Mobile : la barre s'efface en descendant, revient en remontant. Jamais
-   quand le menu est ouvert — elle resterait hors écran sous le doigt. */
-@media (max-width: 900px) {
-  .nav[data-masquee="true"] {
-    transform: translateY(-100%);
-  }
+/* La barre s'efface en descendant, revient dès qu'on remonte — sur tous les
+   écrans. Jamais quand le menu est ouvert (elle resterait hors écran sous le
+   doigt), et elle revient si on y place le clavier. */
+.nav[data-masquee="true"] {
+  transform: translateY(-100%);
+}
+.nav[data-masquee="true"]:focus-within {
+  transform: translateY(0);
 }
 @media (prefers-reduced-motion: reduce) {
   .nav {

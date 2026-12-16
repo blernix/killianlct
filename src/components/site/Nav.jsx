@@ -33,7 +33,8 @@ const entreesOffres = [
 export function Nav() {
   const chemin = usePathname() || "/";
   const [menuOuvert, setMenuOuvert] = useState(false);
-  /* Mobile : la barre s'efface quand on descend, revient dès qu'on remonte. */
+  /* La barre s'efface quand on descend, revient dès qu'on remonte (tous
+     écrans) ; elle reste visible en haut de page et menu ouvert. */
   const [masquee, setMasquee] = useState(false);
   const [offresOuvertes, setOffresOuvertes] = useState(false);
   const zoneOffres = useRef(null);
@@ -109,7 +110,6 @@ export function Nav() {
   const surUneOffre = chemin.startsWith("/services/");
 
   useEffect(() => {
-    const mobile = window.matchMedia("(max-width: 900px)");
     let dernier = window.scrollY;
     let enAttente = false;
 
@@ -126,13 +126,20 @@ export function Nav() {
         const delta = y - dernier;
         dernier = y;
 
-        if (!mobile.matches || menuOuvert) {
+        if (menuOuvert) {
           setMasquee(false);
           return;
         }
-        if (y < 160) setMasquee(false);
-        else if (delta > 6) setMasquee(true);
-        else if (delta < -6) setMasquee(false);
+        if (y < 160) {
+          setMasquee(false);
+          return;
+        }
+        if (delta > 6) {
+          setMasquee(true);
+          setOffresOuvertes(false);
+        } else if (delta < -6) {
+          setMasquee(false);
+        }
       });
     };
 
