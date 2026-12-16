@@ -2945,7 +2945,7 @@ a {
   position: absolute;
   inset: 0;
   z-index: 3;
-  border: 1px solid rgba(215, 163, 163, 0.42);
+  border: 1px solid rgba(215, 163, 163, 0.55);
   pointer-events: none;
 }
 .fxh .fxh-seam {
