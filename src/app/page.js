@@ -10,7 +10,7 @@ import { OffresPanneaux } from "@/components/site/OffresPanneaux";
 import { Projets } from "@/components/site/Projets";
 import { PhraseRemplie } from "@/components/site/PhraseRemplie";
 import { FractureHero } from "@/components/site/FractureHero";
-import { MotsAnimes } from "@/components/site/MotsAnimes";
+import { Scene01, ScenesSuite } from "@/components/site/Scenes";
 import { LogosMarquee } from "@/components/site/LogosMarquee";
 
 export const metadata = {
@@ -52,18 +52,7 @@ export default function Accueil() {
       </div>
       <div className="v6-hero">
       {/* ----------------------------------------------------------- scène 01 */}
-      <section className="v3-scene v6-dessous">
-        <span className="v3-num" aria-hidden="true">
-          01
-        </span>
-        <div className="v3-scene-in">
-          <MotsAnimes as="h2" className="v3-dit" texte="On vous cherche." apres={40} variante={1} />
-          <Revele as="p" delai={130} className="v3-sous">
-            Votre prochain client tape votre métier, votre ville. En quelques
-            secondes, son choix est fait.
-          </Revele>
-        </div>
-      </section>
+      <Scene01 />
 
 
       {/* ------------------------------------------------------------- héros */}
@@ -90,40 +79,8 @@ export default function Accueil() {
 
       </div>
 
-      {/* ----------------------------------------------------------- scène 02 */}
-      <section className="v3-scene">
-        <span className="v3-num" aria-hidden="true">
-          02
-        </span>
-        <div className="v3-scene-in">
-          <MotsAnimes as="h2" className="v3-dit" texte="On ne vous trouve pas." variante={2} />
-          <Revele as="p" delai={130} className="v3-sous">
-            Rien. Ou une page muette : ni horaires, ni tarifs, ni moyen de
-            vous joindre. Alors il passe au suivant.
-          </Revele>
-        </div>
-      </section>
-
-      {/* ----------------------------------------------------------- scène 03 */}
-      <section className="v3-scene">
-        <span className="v3-num" aria-hidden="true">
-          03
-        </span>
-        <div className="v3-scene-in">
-          <MotsAnimes
-            as="h2"
-            className="v3-dit v3-dit--ambre"
-            texte="Un site répond."
-            variante={3}
-          />
-          <Revele as="p" delai={130} className="v3-sous">
-            Horaires, tarifs, prestations, rendez-vous : dits une fois, pour
-            tous ceux qui cherchent — fût-ce à l’heure où vous dormez. Et quand
-            cela s’impose : fiche Google, réseaux, réservations, relances —
-            jusqu’à un agent qui répond en votre nom.
-          </Revele>
-        </div>
-      </section>
+      {/* ------------------------------------------------- scènes 02 et 03 */}
+      <ScenesSuite />
 
       {/* ---------------------------------------------------- le reste */}
       <section className="v3-bascule">
