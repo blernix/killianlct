@@ -3053,16 +3053,32 @@ a {
 .v9-portrait {
   width: clamp(150px, 17vw, 200px);
   margin: 0 0 22px;
-  overflow: hidden;
-  border-radius: 18px;
-  border: 1px solid rgba(237, 237, 237, 0.16);
-  background: #f4f4f2;
-  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.8);
+  background: transparent;
 }
 .v9-portrait img {
   display: block;
   width: 100%;
   height: auto;
+}
+/* Sur ordinateur, le portrait prend à droite la place du numéro 05 (sans
+   cadre ni fond : l'illustration est déjà détourée). */
+@media (min-width: 901px) {
+  .v3-scene--humain > .v3-num {
+    display: none;
+  }
+  .v3-scene--humain .v3-scene-in {
+    padding-right: clamp(190px, 27vw, 400px);
+  }
+  .v3-scene--humain .v9-portrait {
+    position: absolute;
+    right: clamp(20px, 5vw, 110px);
+    top: 50%;
+    translate: 0 -50%;
+    width: clamp(210px, 22vw, 340px);
+    margin: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
 }
 
 /* 17. Offres en panneaux à découper (adapté de Cue split panel, 21st) :

@@ -225,7 +225,7 @@ export default function Accueil() {
       </section>
 
       {/* ------------------------------------------------------------ humain */}
-      <section className="v3-scene">
+      <section className="v3-scene v3-scene--humain">
         <span className="v3-num" aria-hidden="true">
           05
         </span>
