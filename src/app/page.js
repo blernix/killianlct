@@ -9,7 +9,6 @@ import { Bouton } from "@/components/site/Bouton";
 import { OffresHorizontales } from "@/components/site/OffresHorizontales";
 import { Projets } from "@/components/site/Projets";
 import { PhraseRemplie } from "@/components/site/PhraseRemplie";
-import { Portail } from "@/components/site/Portail";
 import { FractureHero } from "@/components/site/FractureHero";
 import { MotsAnimes } from "@/components/site/MotsAnimes";
 import { LogosMarquee } from "@/components/site/LogosMarquee";
@@ -263,11 +262,6 @@ export default function Accueil() {
           </Revele>
         </div>
       </section>
-
-      {/* ---------------------------------------------------------- portail */}
-      <Portail mot="BONJOUR" photo="/portail.webp">
-        Parlons de votre projet.
-      </Portail>
 
       {/* ---------------------------------------------------------- contact */}
       <section className="v3-contact" id="contact">
