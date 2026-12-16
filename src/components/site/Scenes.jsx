@@ -18,50 +18,19 @@ function Ligne({ children, i = 0, fin = false }) {
   );
 }
 
-/* ---------------------------------------------------------------- scène 01 */
-export function Scene01() {
-  const [etat, setEtat] = useState("avant");
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setEtat("actif");
-      return;
-    }
-    const surDefilement = () => {
-      if (window.scrollY > 40) {
-        setEtat("actif");
-        window.removeEventListener("scroll", surDefilement);
-      }
-    };
-    surDefilement();
-    window.addEventListener("scroll", surDefilement, { passive: true });
-    return () => window.removeEventListener("scroll", surDefilement);
-  }, []);
-
-  return (
-    <section
-      className="v3-scene v6-dessous sc-scene"
-      data-etat={etat}
-      aria-label="On vous cherche."
-    >
-      <span className="v3-num" aria-hidden="true">
-        01
-      </span>
-      <div className="v3-scene-in">
-        <h2 className="v3-dit sc-titre">
-          <Ligne i={0}>On vous cherche.</Ligne>
-        </h2>
-        <p className="v3-sous sc-sous">
-          Votre prochain client tape votre métier, votre ville. En quelques
-          secondes, son choix est fait.
-        </p>
-      </div>
-    </section>
-  );
-}
+/* Les trois scènes de l'accueil, en un seul enchaînement : une seule section
+   collante, trois écrans de course. Le défilement fait passer d'une phrase à
+   l'autre. Chaque phrase monte ligne par ligne derrière un masque — pas de mot
+   à mot, pas de flou : un seul geste par phrase, celui de la typographie. */
 
 /* ------------------------------------------------------ scènes 02 et 03 */
 const BEATS = [
+  {
+    num: "01",
+    lignes: [["On vous cherche.", false]],
+    filet: false,
+    sous: "Votre prochain client tape votre métier, votre ville. En quelques secondes, son choix est fait.",
+  },
   {
     num: "02",
     lignes: [["On ne vous", false], ["trouve pas.", false]],

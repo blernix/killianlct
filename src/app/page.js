@@ -9,8 +9,8 @@ import { Bouton } from "@/components/site/Bouton";
 import { OffresPanneaux } from "@/components/site/OffresPanneaux";
 import { Projets } from "@/components/site/Projets";
 import { PhraseRemplie } from "@/components/site/PhraseRemplie";
-import { FractureHero } from "@/components/site/FractureHero";
-import { Scene01, ScenesSuite } from "@/components/site/Scenes";
+import { ScenesSuite } from "@/components/site/Scenes";
+import { Hero } from "@/components/site/Hero";
 import { LogosMarquee } from "@/components/site/LogosMarquee";
 
 export const metadata = {
@@ -50,36 +50,23 @@ export default function Accueil() {
           <ellipse cx="720" cy="2700" rx="1050" ry="420" className="pointille" />
         </svg>
       </div>
-      <div className="v6-hero">
-      {/* ----------------------------------------------------------- scène 01 */}
-      <Scene01 />
-
-
       {/* ------------------------------------------------------------- héros */}
-      <FractureHero
-        brand=""
+      <Hero
         eyebrow="Killian Lecrut — développeur web · Guadeloupe"
-        title="Des sites à la hauteur."
-        subtitle="Pour que vos clients vous trouvent, réservent ou commandent. Site vitrine dès 500 €, boutique dès 800 €, outil sur devis — chaque site est écrit et codé par moi, pour les artisans, les commerçants et les indépendants."
-        primaryAction={{
+        lignes={[
+          { texte: "Des sites" },
+          { texte: "à la hauteur.", fin: true },
+        ]}
+        sousTitre="Pour que vos clients vous trouvent, réservent ou commandent. Site vitrine dès 500 €, boutique dès 800 €, outil sur devis — chaque site est écrit et codé par moi, pour les artisans, les commerçants et les indépendants."
+        primaire={{
           label: "Parler de mon projet",
           href: lienContact("Parler de mon projet"),
         }}
-        secondaryAction={{ label: "Voir 6 sites en ligne", href: "/realisations" }}
-        accent="#ededed"
-        rows={5}
-        cols={5}
-        scrollLength={200}
-        rippleDelay={0.07}
-        tileDuration={0.85}
-        replayLabel=""
-        scrollHint="Défiler"
-        fontFamily="var(--font-sans)"
+        secondaire={{ label: "Voir 6 sites en ligne", href: "/realisations" }}
+        indice="Défiler"
       />
 
-      </div>
-
-      {/* ------------------------------------------------- scènes 02 et 03 */}
+      {/* ------------------------------------------------- les trois scènes */}
       <ScenesSuite />
 
       {/* ---------------------------------------------------- le reste */}
