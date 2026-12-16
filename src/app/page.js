@@ -78,7 +78,7 @@ export default function Accueil() {
           href: lienContact("Parler de mon projet"),
         }}
         secondaryAction={{ label: "Voir 6 sites en ligne", href: "/realisations" }}
-        accent="#f2efe7"
+        accent="#ededed"
         rows={5}
         cols={5}
         scrollLength={200}

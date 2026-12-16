@@ -12,50 +12,50 @@
   --noir: #0b0c0b;
   --noir-2: #1a1c1b;
   --noir-3: #232624;
-  --os: #f2efe7;
-  --os-2: #c1beb4;
+  --os: #ededed;
+  --os-2: #b9b9be;
   --os-3: #8f8e85;
-  --ambre: #f2efe7;
+  --ambre: #ededed;
   --ambre-clair: #ffffff;
-  --trait: rgba(242, 239, 231, 0.2);
-  --trait-fort: rgba(242, 239, 231, 0.5);
-  --trait-clair: rgba(242, 239, 231, 0.07);
+  --trait: rgba(237, 237, 237, 0.2);
+  --trait-fort: rgba(237, 237, 237, 0.5);
+  --trait-clair: rgba(237, 237, 237, 0.07);
 
   /* Jetons historiques remappés en sombre : les pages intérieures suivent. */
   --papier: #0b0c0b;
   --papier-2: #1a1c1b;
   --papier-3: #232624;
   --carte: #1a1c1b;
-  --encre: #f2efe7;
-  --encre-2: #c1beb4;
+  --encre: #ededed;
+  --encre-2: #b9b9be;
   --encre-3: #8f8e85;
-  --signal: #f2efe7;
+  --signal: #ededed;
   --signal-fonce: #ffffff;
   --signal-clair: #ffffff;
   --signal-fond: #232624;
   --cream: #0b0c0b;
-  --cream-hi: #f2efe7;
+  --cream-hi: #ededed;
   --cream-lo: #1a1c1b;
   --surface: #151716;
   --card: #1a1c1b;
-  --ink: #f2efe7;
-  --brown: #c1beb4;
-  --brown-deep: #f2efe7;
+  --ink: #ededed;
+  --brown: #b9b9be;
+  --brown-deep: #ededed;
   --brown-mid: #a8a69d;
   --ink-doux: #dcd9d0;
   --taupe: #7c7b73;
   --sand: #4a4c46;
-  --line: rgba(242, 239, 231, 0.2);
-  --line-soft: rgba(242, 239, 231, 0.1);
+  --line: rgba(237, 237, 237, 0.2);
+  --line-soft: rgba(237, 237, 237, 0.1);
   --nuit-haut: #0b0c0b;
   --nuit-bas: #060706;
   --nuit: #060706;
-  --brun-haut: #f2efe7;
-  --brun-fonce: #f2efe7;
-  --sur-sombre: #f2efe7;
+  --brun-haut: #ededed;
+  --brun-fonce: #ededed;
+  --sur-sombre: #ededed;
   --sur-sombre-doux: #8f8e85;
   --sur-sombre-faible: #c9c6bd;
-  --sur-sombre-lien: #f2efe7;
+  --sur-sombre-lien: #ededed;
   --sur-sombre-appui: #ffffff;
   --relief: #1a1c1b;
   --relief-clair: #1d1f1e;
@@ -63,7 +63,7 @@
   --carte-haut: #1f2120;
   --carte-mid: #1a1c1b;
   --carte-bas: #161817;
-  --encre-foncee: #f2efe7;
+  --encre-foncee: #ededed;
   --erreur: #e07a63;
 
   --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
@@ -198,7 +198,7 @@ a {
   box-shadow: none;
 }
 .btn-ghost:hover {
-  background: rgba(242, 239, 231, 0.08);
+  background: rgba(237, 237, 237, 0.08);
   border-color: var(--os);
   transform: none;
   box-shadow: none;
@@ -209,8 +209,8 @@ a {
   background: rgba(11, 12, 11, 0.52);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
   backdrop-filter: blur(20px) saturate(140%);
-  border-bottom: 1px solid rgba(242, 239, 231, 0.14);
-  box-shadow: inset 0 -1px 0 rgba(242, 239, 231, 0.05);
+  border-bottom: 1px solid rgba(237, 237, 237, 0.14);
+  box-shadow: inset 0 -1px 0 rgba(237, 237, 237, 0.05);
 }
 .nav-in {
   min-height: var(--h-nav);
@@ -474,8 +474,8 @@ a {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
-  color: rgba(242, 239, 231, 0.07);
-  -webkit-text-stroke: 1px rgba(242, 239, 231, 0.26);
+  color: rgba(237, 237, 237, 0.07);
+  -webkit-text-stroke: 1px rgba(237, 237, 237, 0.26);
   padding-right: 0.4em;
 }
 .v3-marquee-piste i {
@@ -520,7 +520,7 @@ a {
   line-height: 0.8;
   font-weight: 500;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(242, 239, 231, 0.07);
+  -webkit-text-stroke: 1px rgba(237, 237, 237, 0.07);
   pointer-events: none;
   user-select: none;
 }
@@ -577,7 +577,7 @@ a {
   pointer-events: none;
   background:
     radial-gradient(40% 56% at 12% 16%, rgba(157, 184, 220, 0.14), transparent 70%),
-    radial-gradient(34% 50% at 88% 84%, rgba(242, 239, 231, 0.08), transparent 70%);
+    radial-gradient(34% 50% at 88% 84%, rgba(237, 237, 237, 0.08), transparent 70%);
 }
 .v3-horiz-piste {
   display: flex;
@@ -605,12 +605,12 @@ a {
   border-radius: 24px;
   background: linear-gradient(
     135deg,
-    rgba(242, 239, 231, 0.075),
-    rgba(242, 239, 231, 0.02)
+    rgba(237, 237, 237, 0.075),
+    rgba(237, 237, 237, 0.02)
   );
-  border: 1px solid rgba(242, 239, 231, 0.16);
+  border: 1px solid rgba(237, 237, 237, 0.16);
   box-shadow:
-    inset 0 1px 0 rgba(242, 239, 231, 0.2),
+    inset 0 1px 0 rgba(237, 237, 237, 0.2),
     0 40px 70px -52px rgba(0, 0, 0, 0.85);
   -webkit-backdrop-filter: blur(24px) saturate(130%);
   backdrop-filter: blur(24px) saturate(130%);
@@ -630,7 +630,7 @@ a {
   letter-spacing: -0.06em;
   text-transform: uppercase;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(242, 239, 231, 0.09);
+  -webkit-text-stroke: 1px rgba(237, 237, 237, 0.09);
   pointer-events: none;
   user-select: none;
   white-space: nowrap;
@@ -1413,7 +1413,7 @@ a {
   background-size: cover;
   background-position: center 35%;
   margin-inline: 0.015em;
-  box-shadow: 0 0 0 2px rgba(242, 239, 231, 0.14);
+  box-shadow: 0 0 0 2px rgba(237, 237, 237, 0.14);
   transform: scale(calc(1 + var(--p, 0) * var(--k, 16)));
   will-change: transform;
 }
@@ -1462,12 +1462,12 @@ a {
    On mappe les jetons de couleur sur la palette Nuit ; l'en-tête du composant
    est masqué, le site a déjà le sien (Nav). */
 .fxh {
-  --color-background: #0b0c0b;
-  --color-foreground: #f2efe7;
-  --color-muted-foreground: rgba(242, 239, 231, 0.62);
-  --color-primary: #f2efe7;
-  --color-primary-foreground: #0b0c0b;
-  --fxh-accent: #f2efe7;
+  --color-background: #050505;
+  --color-foreground: #ededed;
+  --color-muted-foreground: rgba(237, 237, 237, 0.6);
+  --color-primary: #ededed;
+  --color-primary-foreground: #050505;
+  --fxh-accent: #ededed;
   --fxh-font: var(--font-sans);
 }
 .fxh-head {
@@ -1873,7 +1873,7 @@ a {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid rgba(242, 239, 231, 0.28);
+  border: 1px solid rgba(237, 237, 237, 0.28);
   background: rgba(11, 12, 11, 0.7);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
@@ -1901,7 +1901,7 @@ a {
   overflow: hidden;
   border-radius: 14px;
   background: #fff;
-  border: 1px solid rgba(242, 239, 231, 0.2);
+  border: 1px solid rgba(237, 237, 237, 0.2);
   box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9);
 }
 .v7-modal-ecran {
@@ -1956,7 +1956,7 @@ a {
   max-width: 42ch;
   font-size: clamp(1rem, 1.25vw, 1.12rem);
   line-height: 1.5;
-  color: rgba(242, 239, 231, 0.82);
+  color: rgba(237, 237, 237, 0.82);
 }
 .v7-modal-quoi {
   display: flex;
@@ -1967,7 +1967,7 @@ a {
   list-style: none;
   font-size: 0.93rem;
   line-height: 1.45;
-  color: rgba(242, 239, 231, 0.78);
+  color: rgba(237, 237, 237, 0.78);
 }
 .v7-modal-quoi li {
   display: flex;
@@ -2069,34 +2069,34 @@ a {
 }
 .th {
   --bg: #0b0c0b;
-  --fg: #f2efe7;
+  --fg: #ededed;
   --accent: #9db8dc;
   --accent-fg: #0b0c0b;
   --surface: #12233f;
   --surface2: #1a3050;
-  --filet: rgba(242, 239, 231, 0.24);
-  --filet-fort: rgba(242, 239, 231, 0.5);
+  --filet: rgba(237, 237, 237, 0.24);
+  --filet-fort: rgba(237, 237, 237, 0.5);
   --halo: #9db8dc;
   --lien: #9db8dc;
-  --vague: #f2efe7;
+  --vague: #ededed;
   margin-top: clamp(38px, 6vw, 64px);
 }
 .th-b {
-  --accent: #f2efe7;
+  --accent: #ededed;
   --surface: #1a1c1b;
   --surface2: #232624;
   --halo: #ffffff;
-  --lien: #f2efe7;
+  --lien: #ededed;
 }
 .th-c {
-  --accent: #f2efe7;
+  --accent: #ededed;
   --surface: #0f1d33;
   --surface2: #1a3050;
   --halo: #1a3050;
   --lien: #7fa6e0;
 }
 .th-c2 {
-  --accent: #f2efe7;
+  --accent: #ededed;
   --surface: #0a1424;
   --surface2: #12233f;
   --halo: #12233f;
@@ -2137,7 +2137,7 @@ a {
   width: 20px;
   height: 20px;
   border-radius: 6px;
-  border: 1px solid rgba(242, 239, 231, 0.28);
+  border: 1px solid rgba(237, 237, 237, 0.28);
 }
 .th-palette code {
   font-family: var(--font-mono);
@@ -2191,7 +2191,7 @@ a {
   max-width: 56ch;
   font-size: 0.95rem;
   line-height: 1.5;
-  color: rgba(242, 239, 231, 0.72);
+  color: rgba(237, 237, 237, 0.72);
 }
 .th-btns {
   display: flex;
@@ -2249,7 +2249,7 @@ a {
 .th-carte-texte {
   font-size: 0.9rem;
   line-height: 1.45;
-  color: rgba(242, 239, 231, 0.74);
+  color: rgba(237, 237, 237, 0.74);
 }
 .th-lien {
   font-size: 0.85rem;
@@ -2298,7 +2298,7 @@ a {
   font-size: 0.58rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(242, 239, 231, 0.7);
+  color: rgba(237, 237, 237, 0.7);
 }
 .th-vagues {
   position: relative;
@@ -2378,16 +2378,16 @@ a {
   position: relative;
   z-index: 1;
   border-radius: 22px;
-  border: 1px solid rgba(242, 239, 231, 0.22);
+  border: 1px solid rgba(237, 237, 237, 0.22);
   background: linear-gradient(
     135deg,
-    rgba(242, 239, 231, 0.14),
-    rgba(242, 239, 231, 0.045)
+    rgba(237, 237, 237, 0.14),
+    rgba(237, 237, 237, 0.045)
   );
   -webkit-backdrop-filter: blur(22px) saturate(135%);
   backdrop-filter: blur(22px) saturate(135%);
   box-shadow:
-    inset 0 1px 0 rgba(242, 239, 231, 0.3),
+    inset 0 1px 0 rgba(237, 237, 237, 0.3),
     0 34px 60px -34px rgba(0, 0, 0, 0.85);
 }
 .th-verre-carte {
@@ -2410,7 +2410,7 @@ a {
   margin: 0;
   font-size: 0.93rem;
   line-height: 1.5;
-  color: rgba(242, 239, 231, 0.8);
+  color: rgba(237, 237, 237, 0.8);
 }
 .th-verre-carte .th-kicker {
   color: #9db8dc;
@@ -2548,7 +2548,7 @@ a {
   pointer-events: none;
   background: radial-gradient(
     50% 50% at 50% 50%,
-    rgba(242, 239, 231, 0.075),
+    rgba(237, 237, 237, 0.075),
     transparent 70%
   );
   animation: v3-derive 18s ease-in-out infinite alternate;
@@ -2636,7 +2636,7 @@ a {
   box-shadow:
     0 28px 60px -20px rgba(0, 0, 0, 0.65),
     0 6px 16px -6px rgba(0, 0, 0, 0.5);
-  color: rgba(242, 239, 231, 0.5);
+  color: rgba(237, 237, 237, 0.5);
   font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 600;
@@ -2918,4 +2918,36 @@ a {
   .curseur-point {
     display: none;
   }
+}
+
+/* 15. Héros Fracture : tuiles noires, bordure rose (accent Machined), poster sobre. */
+.fxh .fxh-stage {
+  background: #050505;
+}
+.fxh .fxh-art {
+  background-color: #0a0a0b !important;
+  background-image:
+    radial-gradient(
+      115% 145% at 50% 165%,
+      transparent 61%,
+      rgba(215, 163, 163, 0.35) 63.2%,
+      rgba(237, 237, 237, 0.5) 64.4%,
+      rgba(237, 237, 237, 0.1) 66%,
+      transparent 78%
+    ),
+    linear-gradient(165deg, #101012 0%, #070708 70%) !important;
+}
+.fxh .fxh-tile {
+  background: #0a0a0b;
+}
+.fxh .fxh-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 1px solid rgba(215, 163, 163, 0.42);
+  pointer-events: none;
+}
+.fxh .fxh-seam {
+  display: none;
 }
