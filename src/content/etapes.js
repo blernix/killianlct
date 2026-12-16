@@ -26,23 +26,23 @@ export const livrables = [
 export const etapes = [
   {
     numero: "01",
-    titre: "Appel de 30 minutes",
-    texte: "On cadre votre besoin, gratuit et sans engagement.",
+    titre: "Un appel de trente minutes",
+    texte: "On cerne votre besoin, sans engagement ni frais.",
   },
   {
     numero: "02",
     titre: "Devis clair",
-    texte: "Périmètre, délai, prix. Sans surprise.",
+    texte: "Périmètre, délai, prix : tout est écrit, rien n’est laissé dans l’ombre.",
   },
   {
     numero: "03",
-    titre: "Développement en lien direct",
-    texte: "Vous suivez l’avancement sur une adresse de préproduction.",
+    titre: "Le chantier à vue",
+    texte: "Une adresse de préproduction, mise à jour au fil de l’eau : vous voyez le site prendre forme.",
   },
   {
     numero: "04",
-    titre: "Mise en ligne",
-    texte: "En ligne, sans coupure. Formation 2 h si vous voulez la main.",
+    titre: "La mise en ligne",
+    texte: "En ligne, sans coupure. Une formation de deux heures, si vous souhaitez garder la main.",
   },
 ];
 

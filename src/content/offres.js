@@ -12,7 +12,7 @@ export const offres = [
     nom: "Site vitrine",
     prixPrefixe: "Dès",
     prix: "500 €",
-    accroche: "Pour être trouvé, et répondre avant le premier appel.",
+    accroche: "Être trouvé. Répondre avant même le premier appel.",
     court: "Être trouvé, répondre avant le premier appel.",
     inclus: [
       "Les pages qu’il faut, écrites avec vous",
@@ -32,7 +32,7 @@ export const offres = [
     nom: "Boutique en ligne",
     prixPrefixe: "Dès",
     prix: "800 €",
-    accroche: "Les commandes arrivent écrites, pas au téléphone.",
+    accroche: "Des commandes écrites, nettes — sans la sonnerie du téléphone.",
     court: "Les commandes arrivent écrites, pas au téléphone.",
     inclus: [
       "Vos produits, avec photos et disponibilités",
@@ -53,7 +53,7 @@ export const offres = [
     prixPrefixe: null,
     prix: "Sur devis",
     accroche:
-      "Votre site ne se présente pas : il prend les rendez-vous, reçoit les demandes, garde les dossiers.",
+      "Votre site ne se contente pas de se présenter : il prend les rendez-vous, reçoit les demandes, tient les dossiers.",
     court: "Rendez-vous, demandes de devis et dossiers suivis.",
     inclus: [
       "Prise de rendez-vous reliée à votre agenda",
@@ -74,7 +74,7 @@ export const offres = [
     prixPrefixe: null,
     prix: "Sur devis",
     accroche:
-      "Un agent qui répond à vos clients, prend les demandes et relance — jour et nuit.",
+      "Un agent qui répond en votre nom, prend les demandes et relance — à toute heure.",
     court: "Réponses, rendez-vous et relances automatiques, 24 h/24.",
     inclus: [
       "Réponses aux questions fréquentes, sur le site, WhatsApp ou par e-mail",
@@ -124,7 +124,7 @@ export const detailsOffres = {
     minPrice: 500,
     prix: "Dès 500 €",
     chapeau:
-      "Le site qui répond aux questions qu’on vous pose vingt fois par semaine : ce que vous faites, où, combien, et comment vous joindre. Sur un téléphone, sans zoomer.",
+      "Le site qui répond aux questions qu’on vous pose vingt fois par semaine : ce que vous faites, où, à quel prix, et comment vous joindre. Lisible dans une main, sans zoomer.",
     situation: {
       titre: "Ce qui se passe aujourd’hui",
       texte:
@@ -248,7 +248,7 @@ export const detailsOffres = {
     minPrice: 800,
     prix: "Dès 800 €",
     chapeau:
-      "Vos produits en ligne, un panier, et des commandes qui arrivent écrites. WhatsApp reste le canal : c’est la recopie qui s’en va.",
+      "Vos produits en ligne, un panier, des commandes qui arrivent écrites. WhatsApp demeure le canal : c’est la recopie qui disparaît.",
     situation: {
       titre: "Ce qui se passe aujourd’hui",
       texte:
@@ -385,7 +385,7 @@ export const detailsOffres = {
     description:
       "Un site qui prend les rendez-vous, reçoit les demandes complètes et ouvre un espace client : construit sur devis après un appel de 30 minutes. Exemple : Terrasigne.",
     chapeau:
-      "Votre site ne se contente pas de se présenter : il prend les rendez-vous, reçoit les demandes complètes, garde les dossiers de vos clients. Trois cas différents, une même idée — ce que vous faites à la main, le site le fait.",
+      "Votre site ne se contente pas de se présenter : il prend les rendez-vous, reçoit les demandes complètes, garde les dossiers de vos clients. Trois cas différents, une même idée : ce que vous faites à la main, le site le fait sans vous.",
     situation: {
       titre: "Ce qui se passe aujourd’hui",
       texte:

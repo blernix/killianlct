@@ -124,7 +124,7 @@ export function PageService({ offreId }) {
         }
         chapo={
           offre.changementChapo ||
-          "Trois choses que votre site fait à votre place, une fois en ligne. Rien de plus."
+          "Trois choses que votre site fait à votre place, une fois en ligne. Ni plus, ni moins."
         }
       >
         <ul className="changements">

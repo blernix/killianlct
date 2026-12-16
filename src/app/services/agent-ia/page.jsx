@@ -77,9 +77,9 @@ export default function Page() {
             <span className="serif">à votre place.</span>
           </Revele>
           <Revele as="p" delai={120} className="lead">
-            Un assistant IA branché sur votre activité : il répond aux questions
-            de vos clients sur votre site, WhatsApp ou par e-mail, prend les
-            demandes — et vous passe la main quand il faut.
+            Un assistant IA au service de votre activité : il répond à vos clients
+            sur le site, sur WhatsApp ou par e-mail, recueille les demandes —
+            et s’efface dès qu’un humain est nécessaire.
           </Revele>
           <Revele delai={160} className="btn-row entete-actions">
             <Bouton
@@ -104,7 +104,7 @@ export default function Page() {
             <span className="serif">et ce qu’il laisse.</span>
           </>
         }
-        chapo="Il fait ce qu’on lui apprend, rien de plus. Cinq choses concrètes, et une limite : il ne décide jamais à votre place."
+        chapo="Il fait ce qu’on lui enseigne, rien de plus. Cinq gestes précis, et une limite : il ne décide jamais à votre place."
       >
         <ul className="changements">
           {capacites.map((c) => (

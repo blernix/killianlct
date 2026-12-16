@@ -59,8 +59,8 @@ export default function Accueil() {
         <div className="v3-scene-in">
           <MotsAnimes as="h2" className="v3-dit" texte="On vous cherche." apres={40} variante={1} />
           <Revele as="p" delai={130} className="v3-sous">
-            Votre prochain client tape votre métier et votre ville. Il décide
-            en quelques secondes.
+            Votre prochain client tape votre métier, votre ville. En quelques
+            secondes, son choix est fait.
           </Revele>
         </div>
       </section>
@@ -70,8 +70,8 @@ export default function Accueil() {
       <FractureHero
         brand=""
         eyebrow="Killian Lecrut — développeur web · Guadeloupe"
-        title="Des sites qui travaillent."
-        subtitle="Pour que vos clients vous trouvent, réservent ou commandent. Site vitrine dès 500 €, boutique dès 800 €, outil sur devis — je code chaque site moi-même, pour les artisans, les commerçants et les indépendants."
+        title="Des sites à la hauteur."
+        subtitle="Pour que vos clients vous trouvent, réservent ou commandent. Site vitrine dès 500 €, boutique dès 800 €, outil sur devis — chaque site est écrit et codé par moi, pour les artisans, les commerçants et les indépendants."
         primaryAction={{
           label: "Parler de mon projet",
           href: lienContact("Parler de mon projet"),
@@ -98,8 +98,8 @@ export default function Accueil() {
         <div className="v3-scene-in">
           <MotsAnimes as="h2" className="v3-dit" texte="On ne vous trouve pas." variante={2} />
           <Revele as="p" delai={130} className="v3-sous">
-            Rien, ou une page qui ne dit ni vos horaires, ni vos tarifs, ni
-            comment vous joindre. Alors il passe au suivant.
+            Rien. Ou une page muette : ni horaires, ni tarifs, ni moyen de
+            vous joindre. Alors il passe au suivant.
           </Revele>
         </div>
       </section>
@@ -117,10 +117,10 @@ export default function Accueil() {
             variante={3}
           />
           <Revele as="p" delai={130} className="v3-sous">
-            Horaires, tarifs, prestations, rendez-vous : dit une fois, pour
-            tous ceux qui cherchent — même quand vous dormez. Et quand ça vaut
-            le coup : fiche Google, réseaux, réservations, relances — jusqu’à
-            un agent qui répond à votre place.
+            Horaires, tarifs, prestations, rendez-vous : dits une fois, pour
+            tous ceux qui cherchent — fût-ce à l’heure où vous dormez. Et quand
+            cela s’impose : fiche Google, réseaux, réservations, relances —
+            jusqu’à un agent qui répond en votre nom.
           </Revele>
         </div>
       </section>
@@ -130,16 +130,17 @@ export default function Accueil() {
         <div className="v3-w">
           <Revele>
             <p className="v3-kicker">Et après le site</p>
-            <h2 className="v3-dit">Le site est le départ.</h2>
+            <h2 className="v3-dit">Le site ouvre la marche.</h2>
             <p className="v3-sous">
-              Le reste, je le code aussi : fiche Google, réservations, relances
-              et devis automatiques, jusqu’à un agent IA qui répond à votre
-              place. Ce qu’il vous faut dépend de ce qui vous manque — je vous
-              le dis au premier appel, sans détour.
+              Ce qui vient ensuite, je le conçois aussi : fiche Google,
+              réservations, relances et devis automatiques, jusqu’à un agent IA
+              qui répond en votre nom. Ce dont vous avez besoin se lit dans ce
+              qui vous manque — je vous le dis dès le premier appel, sans
+              détour.
             </p>
           </Revele>
           <Revele delai={140} className="v8-bloc">
-            <p className="v3-kicker">Les outils que je peux brancher</p>
+            <p className="v3-kicker">Les outils que je peux relier</p>
             <LogosMarquee />
           </Revele>
         </div>
@@ -167,10 +168,10 @@ export default function Accueil() {
         <div className="v3-w">
           <Revele>
             <p className="v3-kicker v3-kicker--sombre">Réalisations</p>
-            <h2 className="v3-dit v3-dit--sombre">Six sites sont déjà en ligne.</h2>
+            <h2 className="v3-dit v3-dit--sombre">Six sites, déjà en ligne.</h2>
             <p className="v3-sous v3-sous--sombre">
-              Trois d’entre eux, en un clic : ce que le site fait, ce qu’il y a
-              dedans, et le site entier.
+              Trois d’entre eux s’ouvrent d’un clic : ce qu’ils font, ce
+              qu’ils contiennent, et le site entier.
             </p>
           </Revele>
 
@@ -196,7 +197,7 @@ export default function Accueil() {
 
           <p className="v3-suite">
             <Link className="v3-lien-discret v3-lien-discret--sombre" href="/realisations">
-              Voir les six sites, un par un
+              Parcourir les six sites
             </Link>
           </p>
         </div>
@@ -247,13 +248,14 @@ export default function Accueil() {
             />
           </Revele>
           <Revele as="p" delai={130} className="v3-sous">
-            Killian Lecrut, développeur web indépendant en Guadeloupe. Un appel,
-            un devis, un site en ligne — et c’est moi qui code chaque ligne.
-            Parfois aussi ce qui vient après : automatisations, agents IA.
+            Killian Lecrut, développeur web indépendant en Guadeloupe. Vous me
+            confiez votre site : je l’écris, je le code, je le mets en ligne —
+            et j’en réponds. Parfois, j’y ajoute ce qui vient après :
+            automatisations, agent IA.
           </Revele>
           <Revele delai={190} className="v3-humain-liens">
             <Link className="v3-lien-discret" href="/a-propos">
-              En savoir plus sur moi
+              Faire connaissance
             </Link>
             <a className="v3-lien-discret" href={`mailto:${site.email}`}>
               {site.email}
@@ -271,8 +273,8 @@ export default function Accueil() {
               Pas tout de suite un site ? <span>Ti-Boutik.</span>
             </h2>
             <Revele as="p" delai={110} className="v3-sous">
-              Une boutique en ligne en dix minutes, votre catalogue et vos
-              commandes écrites sur WhatsApp.
+              Votre boutique en ligne, montée en dix minutes : le catalogue,
+              et les commandes écrites sur WhatsApp.
             </Revele>
             <p className="v3-suite">
               <Link className="v3-lien-discret" href="/ti-boutik">
@@ -293,8 +295,10 @@ export default function Accueil() {
             Parlons de ce qui vous manque.
           </Revele>
           <Revele as="p" delai={110} className="v3-sous">
-            Racontez-moi votre activité en deux lignes. Je vous réponds ce qui
-            vous servirait — et ce qui ne servirait à rien.
+            Racontez-moi votre activité en deux lignes. Je vous dirai ce qui
+            vous servira — et ce qui ne servira à rien. Un appel de trente
+            minutes, sans engagement ; ou un message, auquel je réponds
+            moi-même.
           </Revele>
           <Revele delai={170} className="v3-hero-cta">
             <Bouton href={lienContact("Parler de mon projet")} variante="solid">
