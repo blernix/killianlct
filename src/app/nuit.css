@@ -4142,12 +4142,12 @@ a {
     border: 0;
   }
   .wv {
-    padding: 52px 12px 42svh;
-    --u: min(1.32cqw, 1.6cqh);
+    padding: 52px 8px 42svh;
+    --u: min(1.44cqw, 1.6cqh);
   }
   .wv-gs,
   .wv-fenetre {
-    width: 92cqw;
+    width: 96cqw;
   }
   .wv-fiche {
     width: 78cqw;
