@@ -4604,6 +4604,9 @@ a {
     transform: scaleX(1);
   }
 }
+.hv-indice {
+  bottom: clamp(44px, 7vh, 72px);
+}
 .hv-indice::after {
   content: "";
   display: block;
