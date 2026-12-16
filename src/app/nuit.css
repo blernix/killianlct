@@ -3654,6 +3654,9 @@ a {
 .wv-boutique .wv-ent {
   animation: wv-be 8s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
 }
+.wv-boutique .wv-page {
+  padding-bottom: calc(var(--u) * 6.4);
+}
 .wv-panier {
   position: relative;
   display: inline-flex;
@@ -3864,6 +3867,9 @@ a {
 .wv-outil .wv-ent {
   animation: wv-oe 8s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
 }
+.wv-outil .wv-ent .wv-appel {
+  margin-left: auto;
+}
 .wv-appel--discret {
   background: transparent;
   border: 1px solid rgba(237, 237, 237, 0.2);
@@ -3898,7 +3904,7 @@ a {
 }
 .wv-rcarte {
   position: absolute;
-  top: calc(var(--u) * 11.4);
+  top: calc(var(--u) * 12.5);
   left: 0;
   width: 100%;
   height: calc(var(--u) * 4.4);
@@ -4010,9 +4016,9 @@ a {
 .wv-fiche {
   position: relative;
   z-index: 2;
-  width: 66cqw;
+  width: 76cqw;
   box-sizing: border-box;
-  padding: calc(var(--u) * 1.9) calc(var(--u) * 2.1);
+  padding: calc(var(--u) * 2.3) calc(var(--u) * 2.6);
   border: 1px solid rgba(215, 163, 163, 0.42);
   border-radius: calc(var(--u) * 1.1);
   background: #0e0d10;
@@ -4027,13 +4033,13 @@ a {
   padding-bottom: calc(var(--u) * 1.1);
   border-bottom: 1px solid rgba(237, 237, 237, 0.12);
   font-family: var(--font-mono);
-  font-size: calc(var(--u) * 1);
+  font-size: calc(var(--u) * 1.2);
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--os-2);
 }
 .wv-fiche-spark {
-  font-size: calc(var(--u) * 1.4);
+  font-size: calc(var(--u) * 1.7);
   color: var(--rose);
 }
 .wv-fiche ul {
@@ -4045,16 +4051,16 @@ a {
 }
 .wv-fiche li {
   display: grid;
-  grid-template-columns: calc(var(--u) * 7) 1fr;
+  grid-template-columns: calc(var(--u) * 8.6) 1fr;
   align-items: baseline;
-  font-size: calc(var(--u) * 1.25);
+  font-size: calc(var(--u) * 1.62);
   color: var(--os);
   opacity: 0;
   animation: wv-row 10s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
 }
 .wv-fiche li b {
   font-family: var(--font-mono);
-  font-size: calc(var(--u) * 0.85);
+  font-size: calc(var(--u) * 1);
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -4065,13 +4071,13 @@ a {
 .wv-r4 { animation-delay: 0.42s; }
 .wv-fiche-pied {
   display: inline-block;
-  margin-top: calc(var(--u) * 1.3);
-  padding: calc(var(--u) * 0.45) calc(var(--u) * 1.1);
+  margin-top: calc(var(--u) * 1.7);
+  padding: calc(var(--u) * 0.5) calc(var(--u) * 1.2);
   border: 1px solid rgba(215, 163, 163, 0.42);
   border-radius: 999px;
   background: rgba(215, 163, 163, 0.14);
   font-family: var(--font-mono);
-  font-size: calc(var(--u) * 0.95);
+  font-size: calc(var(--u) * 1.05);
   letter-spacing: 0.04em;
   color: var(--rose);
   animation: wv-pied 10s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
