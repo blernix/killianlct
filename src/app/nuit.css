@@ -3380,8 +3380,8 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--u) * 2.6);
-  padding: calc(var(--u) * 5);
+  gap: calc(var(--u) * 3);
+  padding: calc(var(--u) * 4.5);
   background:
     radial-gradient(90% 70% at 50% 115%, rgba(215, 163, 163, 0.12), transparent 62%),
     linear-gradient(160deg, #101012, #070708 72%);
@@ -3394,13 +3394,13 @@ a {
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 1.3);
-  width: 72cqw;
-  padding: calc(var(--u) * 1.15) calc(var(--u) * 1.6);
+  width: 82cqw;
+  padding: calc(var(--u) * 1.25) calc(var(--u) * 1.8);
   border-radius: 999px;
   border: 1px solid rgba(237, 237, 237, 0.18);
   background: rgba(18, 18, 20, 0.9);
   font-family: var(--font-mono);
-  font-size: calc(var(--u) * 1.35);
+  font-size: calc(var(--u) * 1.45);
   color: var(--os-2);
   animation: wv-gs 9s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
 }
@@ -3439,7 +3439,7 @@ a {
 
 /* fenêtre de navigateur */
 .wv-fenetre {
-  width: 72cqw;
+  width: 82cqw;
   border-radius: calc(var(--u) * 1.1);
   border: 1px solid rgba(237, 237, 237, 0.16);
   background: #0c0c0e;
@@ -3460,8 +3460,8 @@ a {
   gap: calc(var(--u) * 0.5);
 }
 .wv-dots i {
-  width: calc(var(--u) * 0.62);
-  height: calc(var(--u) * 0.62);
+  width: calc(var(--u) * 0.7);
+  height: calc(var(--u) * 0.7);
   border-radius: 50%;
   background: rgba(237, 237, 237, 0.22);
 }
@@ -3480,7 +3480,7 @@ a {
   color: var(--os-3);
 }
 .wv-page {
-  padding: calc(var(--u) * 1.8) calc(var(--u) * 2.1) calc(var(--u) * 2.4);
+  padding: calc(var(--u) * 2.2) calc(var(--u) * 2.6) calc(var(--u) * 2.9);
 }
 
 /* en-tête du site */
@@ -3532,7 +3532,7 @@ a {
 }
 .wv-titre {
   display: block;
-  font-size: calc(var(--u) * 3.15);
+  font-size: calc(var(--u) * 3.9);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.08;
@@ -3546,7 +3546,7 @@ a {
   display: block;
   max-width: 46ch;
   margin-top: calc(var(--u) * 1.1);
-  font-size: calc(var(--u) * 1.15);
+  font-size: calc(var(--u) * 1.3);
   line-height: 1.45;
   color: var(--os-3);
   animation: wv-sou 9s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
@@ -3560,7 +3560,7 @@ a {
 }
 .wv-cartes i {
   display: block;
-  height: calc(var(--u) * 5.2);
+  height: calc(var(--u) * 6.6);
   border-radius: calc(var(--u) * 0.7);
   border: 1px solid rgba(237, 237, 237, 0.14);
   background:
