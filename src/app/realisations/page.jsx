@@ -31,13 +31,13 @@ export default function Page() {
             Réalisations
           </Revele>
           <Revele as="h1" delai={60}>
-            Quelques réalisations{" "}
-            <span className="serif">mises en avant.</span>
+            Des sites en ligne,{" "}
+            <span className="serif">pas des maquettes.</span>
           </Revele>
           <Revele as="p" delai={120} className="lead">
-            Une sélection, pas un catalogue : chaque adresse est en ligne, vous
-            pouvez l’ouvrir. Pas de maquette ni de copie d’écran retouchée —
-            chacune fait quelque chose de précis pour son propriétaire.
+            Une sélection, non un catalogue : chaque adresse est en ligne,
+            ouverte à la visite. Aucune maquette, aucune capture retouchée —
+            chacune rend un service précis à son propriétaire.
           </Revele>
         </div>
       </section>

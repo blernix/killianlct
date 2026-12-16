@@ -38,8 +38,8 @@ export default function Page() {
             <span className="serif">à la mise en ligne.</span>
           </Revele>
           <Revele as="p" delai={120} className="lead">
-            Je m’appelle Killian Lecrut. Je conçois et je code moi-même chaque
-            site, seul, depuis la Guadeloupe.
+            Je m’appelle Killian Lecrut. Je conçois, je dessine et je code
+            moi-même chaque site — seul, depuis la Guadeloupe.
           </Revele>
         </div>
       </section>

@@ -28,11 +28,11 @@ export default function Page() {
           </Revele>
           <Revele as="h1" delai={60}>
             Dites-moi ce qui vous{" "}
-            <span className="serif">embête, aujourd’hui.</span>
+            <span className="serif">manque aujourd’hui.</span>
           </Revele>
           <Revele as="p" delai={120} className="lead">
-            Réservation, commande, ou juste une adresse propre et à jour : deux
-            phrases suffisent pour commencer.
+            Réservation, commande, ou simplement une adresse nette et à jour :
+            deux phrases suffisent pour commencer.
           </Revele>
         </div>
       </section>
