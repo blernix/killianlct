@@ -1,13 +1,20 @@
 import { Bouton } from "./Bouton";
 
-/* Héros de l'accueil : statique, sans calcul au défilement. Le décor (arc et
-   grille fine) est en pur CSS ; seule l'entrée au chargement s'anime, une fois
-   — titre par lignes masquées, puis sous-titre et boutons en fondu. Pensé pour
-   ne rien coûter sur téléphone : pas de JS, pas de filtre, pas de sticky. */
+/* Héros de l'accueil : décor et mouvement en pur CSS (transform / opacité
+   seulement, aucune mesure au défilement) — la ligne d'horizon laisse passer
+   une lumière qui tourne lentement, un halo respire derrière le titre, un
+   balayage traverse la grille. Entrée au chargement : lignes masquées, filet,
+   puis sous-titre et boutons. Pensé pour rester fluide sur téléphone. */
 export function Hero({ eyebrow, lignes, sousTitre, primaire, secondaire, indice = "Défiler" }) {
   return (
     <section className="hv" aria-label="Killian Lecrut, développeur web en Guadeloupe">
-      <div className="hv-fond" aria-hidden="true" />
+      <div className="hv-fond" aria-hidden="true">
+        <span className="hv-halo" />
+        <span className="hv-balayage" />
+        <span className="hv-anneau">
+          <i />
+        </span>
+      </div>
 
       <div className="hv-in">
         <p className="hv-sur">{eyebrow}</p>
@@ -21,6 +28,8 @@ export function Hero({ eyebrow, lignes, sousTitre, primaire, secondaire, indice 
             </span>
           ))}
         </h1>
+
+        <span className="hv-filet" aria-hidden="true" />
 
         <p className="hv-sous">{sousTitre}</p>
 
