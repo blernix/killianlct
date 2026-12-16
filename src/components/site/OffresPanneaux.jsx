@@ -2,7 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { VisuelVitrine } from "@/components/site/VisuelsOffre";
+import {
+  VisuelVitrine,
+  VisuelBoutique,
+  VisuelOutil,
+  VisuelAgent,
+} from "@/components/site/VisuelsOffre";
+
+const VISUELS = {
+  vitrine: VisuelVitrine,
+  boutique: VisuelBoutique,
+  outil: VisuelOutil,
+  agent: VisuelAgent,
+};
 
 /* Offres en panneaux à découper — adapté de « Split Panel Image-Synced FAQ »
    (Cue Foundations / 21st.dev) : la colonne de gauche empile les offres comme
@@ -124,14 +136,14 @@ export function OffresPanneaux({ offres }) {
           </div>
 
           <div className="of-right" aria-hidden="true">
-            {offres.map((offre, i) => (
+            {offres.map((offre, i) => {
+              const Visuel = VISUELS[offre.id];
+              return (
               <div
                 key={offre.id}
                 className={`of-visu${actif === i ? " active" : ""}`}
               >
-                {offre.id === "vitrine" ? (
-                  <VisuelVitrine />
-                ) : offre.img ? (
+                {offre.img ? (
                   <img src={offre.img} alt="" loading="lazy" decoding="async" />
                 ) : (
                   <div className="of-ph">
@@ -143,7 +155,8 @@ export function OffresPanneaux({ offres }) {
                   </div>
                 )}
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
