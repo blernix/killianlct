@@ -10,6 +10,9 @@
 
 ## Refonte v3 « Nuit » (14/12 soir, branche `dev`, aperçu https://refonte.killian-lecrut.com) — à valider
 
+**16/12 — retour de Killian : Projets en noir, portrait, avis, prix, offre Agent IA** : (1) section preuve passée sur fond `#050505` (`.v3-preuve` + overrides v7) ; (2) portrait de Killian (`/avatars/killian-buste-420.webp`, carte arrondie `.v9-portrait`) dans la scène « Une personne, pas une agence » ; (3) bande de 3 avis (avis[1..3]) sous la citation principale ; (4) prix dans le sous-titre du héros (« Site vitrine dès 500 €, boutique dès 800 €, outil sur devis ») ; (5) 4e offre **Agent IA** dans `offres.js` (sur devis) → panneau horizontal (piste dynamique `--n` : 4 panneaux, hauteur 445vh, translate -(n-1)*100vw), entrée dans le menu Offres et le menu mobile, nouvelle page `/services/agent-ia/` (sans nommer Hermes : répond à vos clients, prend les demandes, trie, relance, vous gardez la main ; branché sur site/WhatsApp/e-mail/Google Agenda ; sur devis), sitemap mis à jour. Vérifié : 4 panneaux jusqu'à 04/04, page 200, 0 débordement, captures `v30-*.png`.
+
+
 **15/12 — Cap « Machined » (template payant 21st.dev que Killian adore)** : tokens passés à `#050505` / `#ededed` / gris `#b9b9be`, `#8a8a8f`, filets `rgba(255,255,255,.14)`, surfaces `#0f0f10`, variable `--rose #d7a3a3` ; couche d'arcs elliptiques fines en fond (`.v3-orbites`, 4 ellipses dont 2 pointillées, dans `page.js`) ; dernier mot des 3 titres de scènes en italique dégradé (`mv-fin`) ; curseur anneau + point (`Curseur.jsx`, pointeurs fins seulement, mouvement réduit coupé). Le template lui-même n'est pas copié (source payant, seul le bundle minifié public est lisible) : ce sont ses codes visuels qui sont repris. Vérifié à l'image (héros, scène 02), 0 débordement.
 
 
