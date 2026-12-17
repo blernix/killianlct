@@ -106,12 +106,12 @@ export default function Page() {
             <span className="serif">L’espace se pilote.</span>
           </Revele>
           <Revele as="p" delai={120} className="lead">
-            Derrière chaque site que je livre, il y a un espace que j’ai codé et
-            que je maintiens : on y change les prestations et les articles, on y
-            suit les rendez-vous, les confirmations partent d’elles-mêmes et les
-            paiements arrivent sur votre compte. Il est offert quand le site est
-            hébergé chez moi — et quand le projet en a besoin. Rien à installer,
-            rien à comprendre.
+            Derrière un site qui prend des rendez-vous, il y a un espace que
+            j’ai codé et que je maintiens : on y change les prestations et les
+            articles, on y suit les rendez-vous, les confirmations partent
+            d’elles-mêmes et les paiements arrivent sur votre compte. Il est
+            offert quand le site est hébergé chez moi — et quand le projet en a
+            besoin. Rien à installer, rien à comprendre.
           </Revele>
         </div>
       </section>
