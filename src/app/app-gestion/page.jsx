@@ -14,7 +14,7 @@ import { filAriane } from "@/content/donnees-structurees";
 export const metadata = {
   title: "L’espace de gestion derrière chaque site",
   description:
-    "Prestations, articles, rendez-vous, rappels par e-mail et paiements : l’espace de gestion que j’ai codé, offert avec chaque site que je développe, branché sur vos propres comptes Brevo, Stripe et Google Agenda.",
+    "Prestations, articles, rendez-vous, rappels par e-mail et paiements : l’espace de gestion que j’ai codé, offert quand le site est hébergé chez moi, branché sur vos propres comptes Brevo, Stripe et Google Agenda.",
   alternates: { canonical: "/app-gestion/" },
 };
 
@@ -109,8 +109,9 @@ export default function Page() {
             Derrière chaque site que je livre, il y a un espace que j’ai codé et
             que je maintiens : on y change les prestations et les articles, on y
             suit les rendez-vous, les confirmations partent d’elles-mêmes et les
-            paiements arrivent sur votre compte. Il est offert avec chaque site
-            que je développe. Rien à installer, rien à comprendre.
+            paiements arrivent sur votre compte. Il est offert quand le site est
+            hébergé chez moi — et quand le projet en a besoin. Rien à installer,
+            rien à comprendre.
           </Revele>
         </div>
       </section>
@@ -134,9 +135,12 @@ export default function Page() {
           <p>
             Le site, son code, son domaine : c’est à vous, je vous les livre. Le
             moteur qui le fait tourner — cet espace — reste le mien : c’est
-            l’outil que je maintiens, que j’améliore pour tous, et que j’offre à
-            chaque client pour qui j’ai développé un site. Pas d’abonnement à
-            l’espace, pas de commission.
+            l’outil que je maintiens, que j’améliore pour tous, et que j’active
+            pour un client quand son projet en a besoin. Il est offert tant que
+            le site est hébergé sur mon serveur — le cas de tous mes clients
+            aujourd’hui, et de loin le plus simple. Hébergé ailleurs, on en
+            parle au cas par cas : ce n’est pas encore arrêté. Pas de
+            commission, en tout cas.
           </p>
           <p>
             Et chacun de vos comptes reste le vôtre : Brevo pour les mails,
@@ -362,9 +366,9 @@ export default function Page() {
           <p>
             La prise de rendez-vous, les rappels et l’encaissement font partie
             de l’offre <Link href="/services/outil-en-ligne/">outil en ligne</Link>,
-            et l’espace de gestion est offert avec chaque site que je développe.
-            On regarde ensemble ce qui vous sert aujourd’hui — et ce qui peut
-            attendre.
+            et l’espace de gestion est offert quand le site est hébergé chez moi,
+            s’il en a besoin. On regarde ensemble ce qui vous sert aujourd’hui —
+            et ce qui peut attendre.
           </p>
           <div className="btn-row">
             <Bouton href={lienContact("Espace de gestion — mon site")} variante="solid">
