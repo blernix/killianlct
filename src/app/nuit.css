@@ -4805,6 +4805,12 @@ a {
   line-height: 1.5;
   color: var(--os-2);
 }
+.sect .tb-chiffres {
+  margin-top: 26px;
+}
+.hb-veille + .tb-texte {
+  margin-top: 22px;
+}
 @media (max-width: 760px) {
   .hb-veille {
     grid-template-columns: 1fr;
