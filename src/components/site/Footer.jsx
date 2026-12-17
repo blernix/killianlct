@@ -97,6 +97,7 @@ export function Footer() {
               <Link href="/a-propos">À propos</Link>
               <Link href="/blog">Journal</Link>
               <Link href="/ti-boutik">Ti-Boutik</Link>
+              <Link href="/app-gestion">Espace de gestion</Link>
               <Link href="/contact">Contact</Link>
             </nav>
           </div>

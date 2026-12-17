@@ -230,6 +230,13 @@ export function Nav() {
               Ti-Boutik
             </Link>
 
+            <Link
+              href="/app-gestion"
+              aria-current={actif("/app-gestion") ? "page" : undefined}
+            >
+              Espace
+            </Link>
+
             <Link href="/a-propos" aria-current={actif("/a-propos") ? "page" : undefined}>
               À propos
             </Link>
@@ -314,6 +321,10 @@ export function Nav() {
 
           <Link href="/ti-boutik" onClick={fermer}>
             Ti-Boutik
+          </Link>
+
+          <Link href="/app-gestion" onClick={fermer}>
+            Espace de gestion
           </Link>
 
           <Link href="/a-propos" onClick={fermer}>
