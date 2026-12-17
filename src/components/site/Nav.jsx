@@ -237,6 +237,13 @@ export function Nav() {
               Espace
             </Link>
 
+            <Link
+              href="/hebergement"
+              aria-current={actif("/hebergement") ? "page" : undefined}
+            >
+              Hébergement
+            </Link>
+
             <Link href="/a-propos" aria-current={actif("/a-propos") ? "page" : undefined}>
               À propos
             </Link>
@@ -325,6 +332,10 @@ export function Nav() {
 
           <Link href="/app-gestion" onClick={fermer}>
             Espace de gestion
+          </Link>
+
+          <Link href="/hebergement" onClick={fermer}>
+            Hébergement
           </Link>
 
           <Link href="/a-propos" onClick={fermer}>

@@ -4813,3 +4813,21 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* 25. Nav : sept entrées sur bureau — on resserre avant que la barre ne
+   touche le bouton d'appel (entre 861 et 1180 px). */
+@media (min-width: 861px) and (max-width: 1180px) {
+  .nav-in {
+    gap: 12px;
+  }
+  .nav-links {
+    gap: 15px;
+  }
+  .nav-links a {
+    font-size: 0.86rem;
+  }
+  .nav .btn {
+    padding: 0 14px;
+    font-size: 0.85rem;
+  }
+}
