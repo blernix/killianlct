@@ -159,7 +159,7 @@ export default function Page() {
             </li>
           </ul>
         </Revele>
-        <Revele className="tb-texte" delai={60}>
+        <Revele className="tb-texte" delai={60} style={{ marginTop: "22px" }}>
           <p>
             Depuis décembre, une partie de cette ronde est tenue par un agent
             que j’ai écrit : il relève les compteurs, vérifie les sauvegardes et
