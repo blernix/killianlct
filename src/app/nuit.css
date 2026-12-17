@@ -4818,16 +4818,37 @@ a {
    touche le bouton d'appel (entre 861 et 1180 px). */
 @media (min-width: 861px) and (max-width: 1180px) {
   .nav-in {
-    gap: 12px;
+    gap: 10px;
+  }
+  .brand,
+  .brand-name,
+  .nav-links a,
+  .nav-deroulant-bouton {
+    white-space: nowrap;
   }
   .nav-links {
-    gap: 15px;
+    gap: 13px;
   }
   .nav-links a {
-    font-size: 0.86rem;
+    font-size: 0.85rem;
   }
   .nav .btn {
-    padding: 0 14px;
-    font-size: 0.85rem;
+    padding: 0 13px;
+    font-size: 0.84rem;
+  }
+}
+@media (min-width: 861px) and (max-width: 1010px) {
+  .nav-links {
+    gap: 10px;
+  }
+  .nav-links a {
+    font-size: 0.8rem;
+  }
+  .nav .btn {
+    padding: 0 11px;
+    font-size: 0.8rem;
+  }
+  .brand-name {
+    font-size: 0.95rem;
   }
 }
