@@ -4777,3 +4777,36 @@ a {
     font-size: 0.8rem;
   }
 }
+
+/* 24. Page /hebergement — la liste des contrôles de la veille. */
+.hb-veille {
+  list-style: none;
+  padding: 0;
+  margin: 26px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.hb-veille li {
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px;
+  border: 1px solid rgba(237, 237, 237, 0.12);
+  border-radius: 12px;
+  background: rgba(237, 237, 237, 0.025);
+}
+.hb-veille strong {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--os);
+}
+.hb-veille span {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--os-2);
+}
+@media (max-width: 760px) {
+  .hb-veille {
+    grid-template-columns: 1fr;
+  }
+}

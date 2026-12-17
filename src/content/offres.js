@@ -120,6 +120,10 @@ export const detailsOffres = {
         href: "/blog/sites-web-ia-generateurs-limites-seo-contenu-generique/",
         libelle: "Un site généré par IA : ce qui coûte cher",
       },
+      {
+        href: "/hebergement/",
+        libelle: "Où vit votre site, et ce qui veille dessus",
+      },
     ],
     minPrice: 500,
     prix: "Dès 500 €",
@@ -243,6 +247,10 @@ export const detailsOffres = {
       {
         href: "/blog/methode-travail-agence-web-transparence-livrables/",
         libelle: "Comment je travaille, concrètement",
+      },
+      {
+        href: "/hebergement/",
+        libelle: "Où vit votre site, et ce qui veille dessus",
       },
     ],
     minPrice: 800,
@@ -372,6 +380,10 @@ export const detailsOffres = {
       {
         href: "/blog/site-vitrine-2026-indispensable-professionnel/",
         libelle: "Et quand un site vitrine suffit",
+      },
+      {
+        href: "/hebergement/",
+        libelle: "Où vit votre site, et ce qui veille dessus",
       },
     ],
     // Pas de prix affiché : un outil se chiffre après avoir écrit son périmètre.

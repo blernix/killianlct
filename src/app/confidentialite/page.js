@@ -170,12 +170,15 @@ export default function Page() {
           <h2>Sécurité</h2>
           <p>
             Le site est servi en HTTPS. Le serveur est mis à jour
-            régulièrement, les sauvegardes sont faites côté hébergeur. Aucun
+            régulièrement ; les sauvegardes sont chiffrées, gardées quatre-vingt-dix
+            jours et copiées hors du serveur chaque semaine. Le détail est sur la
+            page{" "}
+            <a href="/hebergement/">Hébergement</a>. Aucun
             paiement n’est traité par ce site : les éventuels paiements des sites
             clients passent par leurs propres prestataires.
           </p>
 
-          <p className="maj">Dernière mise à jour : novembre 2026.</p>
+          <p className="maj">Dernière mise à jour : décembre 2026.</p>
         </div>
       </Section>
     </>

@@ -17,7 +17,7 @@ readingTime: "7 min"
 
 Terrasigne, soins holistiques en Guadeloupe. On s’est rencontrés par une connaissance commune, au moment où elle montait son activité. Elle avait un projet simple à raconter : ses soins, sa façon de travailler, ce qu’elle propose.
 
-On est donc partis sur [un site vitrine](/services/site-vitrine/) — mais pas un site figé. Un site avec un espace d’administration que j’héberge, dans lequel elle modifie elle-même ses photos, ses prestations et les articles de son journal. L’identité visuelle, c’est elle qui l’a choisie : je lui ai donné des maquettes, elle a tranché sur les couleurs et les ambiances. Son site ne ressemble pas au mien, et c’est exactement ce qu’on cherchait.
+On est donc partis sur [un site vitrine](/services/site-vitrine/) — mais pas un site figé. Un site avec un [espace d’administration](/app-gestion/) que j’héberge sur [mon propre serveur](/hebergement/), dans lequel elle modifie elle-même ses photos, ses prestations et les articles de son journal. L’identité visuelle, c’est elle qui l’a choisie : je lui ai donné des maquettes, elle a tranché sur les couleurs et les ambiances. Son site ne ressemble pas au mien, et c’est exactement ce qu’on cherchait.
 
 Ça a tenu un moment. Puis son activité s’est développée, et le problème a changé de nature.
 
