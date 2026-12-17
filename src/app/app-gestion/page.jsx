@@ -14,7 +14,7 @@ import { filAriane } from "@/content/donnees-structurees";
 export const metadata = {
   title: "L’espace de gestion derrière chaque site",
   description:
-    "Prestations, articles, rendez-vous, rappels par e-mail et paiements : l’espace de gestion que j’ai codé et que j’installe derrière mes sites, pour que le quotidien ne passe plus par moi.",
+    "Prestations, articles, rendez-vous, rappels par e-mail et paiements : l’espace de gestion que j’ai codé, offert avec chaque site que je développe, branché sur vos propres comptes Brevo, Stripe et Google Agenda.",
   alternates: { canonical: "/app-gestion/" },
 };
 
@@ -109,8 +109,8 @@ export default function Page() {
             Derrière chaque site que je livre, il y a un espace que j’ai codé et
             que je maintiens : on y change les prestations et les articles, on y
             suit les rendez-vous, les confirmations partent d’elles-mêmes et les
-            paiements arrivent sur votre compte. Rien à installer, rien à
-            comprendre.
+            paiements arrivent sur votre compte. Il est offert avec chaque site
+            que je développe. Rien à installer, rien à comprendre.
           </Revele>
         </div>
       </section>
@@ -132,11 +132,16 @@ export default function Page() {
             décaler, un message auquel répondre, un acompte à encaisser.
           </p>
           <p>
-            J’ai écrit cet espace pour monter mes propres sites plus vite, puis
-            je l’ai ouvert à mes clients. C’est le même outil pour tout le monde
-            — un seul endroit à corriger, donc un outil qui progresse pour tous
-            à chaque amélioration. Le vôtre porte le nom de votre activité ; le
-            site, le domaine et le code restent chez vous.
+            Le site, son code, son domaine : c’est à vous, je vous les livre. Le
+            moteur qui le fait tourner — cet espace — reste le mien : c’est
+            l’outil que je maintiens, que j’améliore pour tous, et que j’offre à
+            chaque client pour qui j’ai développé un site. Pas d’abonnement à
+            l’espace, pas de commission.
+          </p>
+          <p>
+            Et chacun de vos comptes reste le vôtre : Brevo pour les mails,
+            Stripe pour les paiements, Google pour l’agenda. L’espace s’y
+            branche — il ne s’interpose pas.
           </p>
           <p>
             Ce qui se règle ici, c’est le contenu et le quotidien. Le design,
@@ -235,7 +240,8 @@ export default function Page() {
             rendez-vous, et un déplacement comme une annulation préviennent le
             client en un clic. Tout part de votre propre adresse —{" "}
             <span className="serif">contact@votre-domaine</span> — avec votre
-            nom et vos couleurs : pas d’une adresse inconnue.
+            nom et vos couleurs, via votre compte Brevo : pas d’une adresse
+            inconnue.
           </Revele>
           <Revele as="h3" className="ag-soustitre" delai={60}>
             L’argent arrive sur votre compte.
@@ -355,7 +361,8 @@ export default function Page() {
           </h2>
           <p>
             La prise de rendez-vous, les rappels et l’encaissement font partie
-            de l’offre <Link href="/services/outil-en-ligne/">outil en ligne</Link>.
+            de l’offre <Link href="/services/outil-en-ligne/">outil en ligne</Link>,
+            et l’espace de gestion est offert avec chaque site que je développe.
             On regarde ensemble ce qui vous sert aujourd’hui — et ce qui peut
             attendre.
           </p>
