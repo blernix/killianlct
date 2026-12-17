@@ -20,6 +20,7 @@ const PAGES = [
   { url: "/contact", priority: 0.8 },
   { url: "/blog", priority: 0.6 },
   { url: "/ti-boutik", priority: 0.8 },
+  { url: "/app-gestion", priority: 0.8 },
   { url: "/mentions-legales", priority: 0.2 },
   { url: "/confidentialite", priority: 0.2 },
 ];

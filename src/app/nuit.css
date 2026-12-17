@@ -4645,3 +4645,135 @@ a {
     display: none;
   }
 }
+
+/* 23. Page /app-gestion — galerie des captures de l'espace de gestion. */
+.ag-deux {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(18px, 2.6vw, 32px);
+  margin-top: 26px;
+  align-items: start;
+}
+.ag-deux--message {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+}
+.ag-gal {
+  display: grid;
+  gap: clamp(22px, 3.2vw, 38px);
+  margin-top: 26px;
+}
+.ag-cadre {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(237, 237, 237, 0.14);
+  background: #0c0c0d;
+  box-shadow: 0 34px 70px -34px rgba(0, 0, 0, 0.85);
+}
+.ag-barre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  background: #141416;
+  border-bottom: 1px solid rgba(237, 237, 237, 0.08);
+}
+.ag-barre i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(237, 237, 237, 0.24);
+}
+.ag-barre span {
+  margin-inline: auto;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+  color: var(--os-3);
+}
+.ag-cadre img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ag-legende {
+  margin: 10px 2px 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--os-3);
+}
+.ag-soustitre {
+  margin: 26px 0 8px;
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-weight: 600;
+  color: var(--os);
+}
+.ag-soustitre:first-child {
+  margin-top: 0;
+}
+.ag-tel {
+  display: grid;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  margin-top: 26px;
+}
+.ag-tel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  border: 1px solid rgba(237, 237, 237, 0.16);
+  box-shadow: 0 34px 70px -30px rgba(0, 0, 0, 0.85);
+}
+.ag-liste {
+  list-style: none;
+  padding: 0;
+  margin: 26px 0 0;
+  display: grid;
+  gap: 14px;
+  max-width: 66ch;
+}
+.ag-liste li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--os-2);
+  line-height: 1.55;
+}
+.ag-liste li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 1px;
+  background: var(--rose);
+}
+.ag-liste strong {
+  color: var(--os);
+}
+.ag-liste a,
+.tb-texte a {
+  color: var(--os);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .ag-deux,
+  .ag-deux--message,
+  .ag-tel {
+    grid-template-columns: 1fr;
+  }
+  .ag-tel img {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+  .ag-barre {
+    height: 24px;
+  }
+  .ag-legende {
+    font-size: 0.8rem;
+  }
+}

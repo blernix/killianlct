@@ -81,6 +81,29 @@ export default function Page() {
             </Bouton>
           </div>
         </Revele>
+
+        {/* Second produit maison : l'espace de gestion qui tourne derrière
+            les sites à rendez-vous. Même bloc que Ti-Boutik, sans mélanger
+            les deux produits. */}
+        <Revele className="tb-produit">
+          <p className="label">Produit · Espace de gestion</p>
+          <h2>
+            L’envers du décor :{" "}
+            <span className="serif">un espace par site.</span>
+          </h2>
+          <p>
+            Prestations et articles modifiables sans développeur, planning des
+            rendez-vous relié à l’agenda Google, confirmations et rappels
+            envoyés depuis votre adresse, acompte encaissé sur votre compte
+            Stripe : c’est l’outil que j’ai codé et que j’installe derrière
+            chaque site qui prend des rendez-vous.
+          </p>
+          <div className="btn-row">
+            <Bouton href="/app-gestion" variante="solid">
+              Découvrir l’espace de gestion
+            </Bouton>
+          </div>
+        </Revele>
       </Section>
 
       <Section entete={false}>
