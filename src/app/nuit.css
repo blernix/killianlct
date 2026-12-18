@@ -5099,3 +5099,63 @@ a {
     visibility: visible;
   }
 }
+
+/* 30. Projets clients partout : noir et blanc, la couleur revient au survol.
+   Vignettes du rail d'offres (.work), de /realisations et des exemples (.real),
+   et de l'accueil (.v7, déjà posé plus haut). La fiche plein écran reste en
+   couleur. */
+.work .work-img img,
+.real .work-img img,
+.v7-fenetre img {
+  filter: grayscale(1) contrast(1.02);
+}
+.work:hover .work-img img,
+.work:focus-within .work-img img,
+.real:hover .work-img img,
+.real:focus-within .work-img img,
+.v7-projet:hover .v7-fenetre img,
+.v7-projet:focus-visible .v7-fenetre img {
+  filter: grayscale(0) contrast(1);
+}
+
+/* 31. Encart « cas réel » des pages d'offres : fond sombre, texte lisible
+   (le dégradé crème de l'ancien thème laissait du texte clair sur fond clair). */
+.cas {
+  background: var(--carte);
+  border-color: var(--trait);
+}
+.cas dt {
+  color: var(--os-3);
+}
+.cas dd {
+  color: var(--os);
+}
+
+/* 32. Bouton des bandeaux clairs (.tib--clair) : texte sombre sur pastille
+   blanche, lisible sans survol. Au survol, il se soulève au lieu de changer
+   seulement de couleur. */
+.tib--clair .btn-solid {
+  background: var(--os);
+  border-color: var(--os);
+  color: var(--noir);
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background 0.2s ease,
+    box-shadow 0.25s ease;
+}
+.tib--clair .btn-solid:hover,
+.tib--clair .btn-solid:focus-visible {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--noir);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 26px -14px rgba(237, 237, 237, 0.6);
+}
+.tib--clair .btn-ghost {
+  color: var(--os);
+  border-color: var(--trait-fort);
+}
+.tib--clair .btn-ghost:hover {
+  background: rgba(237, 237, 237, 0.08);
+  color: var(--os);
+}
