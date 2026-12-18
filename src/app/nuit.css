@@ -4905,17 +4905,17 @@ a {
 .menu {
   overflow-y: auto;
 }
+.menu {
+  padding-bottom: 112px;
+}
 .menu-cta {
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
-  margin-top: auto;
-  padding: 22px 0 12px;
-  background: linear-gradient(
-    to top,
-    var(--cream) 62%,
-    rgba(11, 12, 11, 0)
-  );
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 28px;
+  z-index: 3;
+  margin: 0;
+  padding: 0;
 }
 @media (max-width: 860px) {
   .nav .btn-nav {
