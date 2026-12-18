@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 
 /* Curseur anneau (pointeurs fins uniquement) — un point qui suit le pointeur
    et un anneau qui le rejoint en douceur, avec un arc qui tourne lentement.
-   Désactivé sur tactile et en mouvement réduit. Le curseur système reste. */
+   Désactivé sur tactile et en mouvement réduit. Quand il tourne, le curseur
+   système est masqué (classe .curseur-perso sur <html>). */
 export function Curseur() {
   const anneau = useRef(null);
   const point = useRef(null);
@@ -19,6 +20,9 @@ export function Curseur() {
     const el = anneau.current;
     const pt = point.current;
     if (!el || !pt) return;
+
+    // Le pointeur système disparaît : seul l'anneau reste visible.
+    document.documentElement.classList.add("curseur-perso");
 
     let x = window.innerWidth / 2;
     let y = window.innerHeight / 2;
@@ -60,6 +64,7 @@ export function Curseur() {
     return () => {
       window.removeEventListener("pointermove", bouge);
       document.documentElement.removeEventListener("mouseleave", sort);
+      document.documentElement.classList.remove("curseur-perso");
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);

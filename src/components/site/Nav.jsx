@@ -156,8 +156,8 @@ export function Nav() {
               className="seal"
               src="/marque-kl.png"
               alt=""
-              width="48"
-              height="32"
+              width="30"
+              height="20"
             />
             <span className="brand-name">{site.nom}</span>
           </Link>
@@ -280,8 +280,8 @@ export function Nav() {
               className="seal"
               src="/marque-kl.png"
               alt=""
-              width="48"
-              height="32"
+              width="30"
+              height="20"
             />
             <span className="brand-name">{site.nom}</span>
           </span>

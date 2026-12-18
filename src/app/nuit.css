@@ -5325,8 +5325,14 @@ a {
 
 /* 35. Nouveau logo (l'ancien, sans fond, dans la couleur os du thème sombre). */
 .brand .seal {
-  width: 46px;
-  height: 31px;
+  width: 30px;
+  height: 20px;
   object-fit: contain;
   filter: none;
+}
+
+/* Curseur personnalisé actif : le pointeur système s'efface partout. */
+html.curseur-perso,
+html.curseur-perso * {
+  cursor: none !important;
 }
