@@ -81,8 +81,7 @@ export function Footer() {
           <div className="v6-foot-col">
             <h2>Restons en contact</h2>
             <p className="v6-foot-texte">
-              Une idée, un projet ou une question ? Écrivez-moi : c’est moi qui
-              réponds.
+              Une idée, un projet, une question ? Écrivez-moi.
             </p>
             <Link className="v6-foot-btn" href={lienContact("Pied de page")}>
               Parler de mon projet

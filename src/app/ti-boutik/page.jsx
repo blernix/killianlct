@@ -40,10 +40,10 @@ export default function Page() {
             <span className="serif">accessible en 10 min.</span>
           </Revele>
           <Revele as="p" delai={120} className="lead">
-            Ti-Boutik n’est pas un site livré à un client : c’est un produit que
-            j’ai construit, que j’exploite et que je maintiens. Il est né d’une
-            commande passée chez une crêpière. Aujourd’hui, n’importe quel
-            commerçant peut ouvrir la sienne sans moi.
+            Ti-Boutik, c’est mon propre produit : je l’ai construit, je l’exploite
+            et je le maintiens. Il est né d’une commande passée chez une crêpière,
+            et aujourd’hui n’importe quel commerçant peut ouvrir sa boutique sans
+            moi.
           </Revele>
         </div>
       </section>
@@ -167,7 +167,7 @@ export default function Page() {
         label="04 — Un produit, onze métiers"
         titre={
           <>
-            Un diner ne vend pas{" "}
+            Un restaurant ne vend pas{" "}
             <span className="serif">comme un salon de coiffure.</span>
           </>
         }
@@ -183,7 +183,7 @@ export default function Page() {
             Onze modèles, chacun avec sa mise en page et sa façon de présenter
             la carte. Le commerçant choisit celui qui ressemble à son métier,
             met ses photos et ses prix depuis son téléphone, et sa boutique est
-            ouverte — à son nom, pas au mien.
+            ouverte, à son nom.
           </p>
           <p>
             C’est le même travail que je fais pour un client, en plus large :{" "}
@@ -273,14 +273,14 @@ export default function Page() {
         <Revele className="tib tib--clair">
           <p className="label">Et vous ?</p>
           <h2>
-            Vous construisez un produit,{" "}
-            <span className="serif">pas un site ?</span>
+            Un projet de logiciel{" "}
+            <span className="serif">ou d’outil métier ?</span>
           </h2>
           <p>
             C’est ce que je fais depuis deux ans : un logiciel qu’on met entre
             les mains de gens qui ne sont pas informaticiens. Si vous avez un
-            chantier de ce genre — une plateforme, un outil métier, un produit à
-            sortir — parlons-en.
+            projet de ce genre (une plateforme, un outil métier, un produit à
+            sortir), parlons-en.
           </p>
           <div className="btn-row">
             <Bouton

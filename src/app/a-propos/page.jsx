@@ -39,7 +39,7 @@ export default function Page() {
           </Revele>
           <Revele as="p" delai={120} className="lead">
             Je m’appelle Killian Lecrut. Je conçois, je dessine et je code
-            moi-même chaque site — seul, depuis la Guadeloupe.
+            moi-même chaque site, seul, depuis la Guadeloupe.
           </Revele>
         </div>
       </section>
@@ -64,29 +64,30 @@ export default function Page() {
 
           <div className="about-txt">
             <Revele as="p" className="body">
-              J&rsquo;ai commencé par des études de psychologie. Ce n&rsquo;est pas un
-              détour&nbsp;: c&rsquo;est là que j&rsquo;ai appris à écouter, à reformuler, et à
-              entendre ce qu&rsquo;une personne demande vraiment derrière ce qu&rsquo;elle dit.
+              J&rsquo;ai commencé par des études de psychologie. J&rsquo;y ai appris à
+              écouter, à reformuler, et à comprendre ce qu&rsquo;une personne demande
+              vraiment derrière ce qu&rsquo;elle dit.
             </Revele>
             <Revele as="p" delai={40} className="body">
               Le Covid a tout remis à plat. Je me suis réorienté vers
-              l&rsquo;informatique, puis spécialisé en développement web — et je n&rsquo;ai
-              plus lâché. Aujourd&rsquo;hui je travaille en indépendant.
+              l&rsquo;informatique, puis spécialisé en développement web, et je n&rsquo;ai
+              plus lâché depuis. Aujourd&rsquo;hui je travaille en indépendant.
             </Revele>
             <Revele as="p" delai={80} className="body">
-              Les deux se tiennent. Avant d&rsquo;écrire une ligne de code, je passe du
-              temps à comprendre le métier, les habitudes et les clients de la
-              personne en face. Un site qui ne correspond pas à la façon dont
-              quelqu&rsquo;un travaille ne sert à rien, même s&rsquo;il est joli.
+              Ces deux choses vont ensemble. Avant d&rsquo;écrire une ligne de code, je
+              prends le temps de comprendre le métier, les habitudes et les clients
+              de la personne en face. Un site qui ne correspond pas à la façon dont
+              on travaille ne sert à rien, même s&rsquo;il est joli.
             </Revele>
             <Revele as="p" delai={120} className="body">
-              C&rsquo;est de là qu&rsquo;est né Ti-Boutik. J&rsquo;ai vu des commerçants qui
-              voulaient vendre en ligne sans budget pour un site complet&nbsp;:
-              j&rsquo;ai construit l&rsquo;outil plutôt que d&rsquo;attendre qu&rsquo;il existe. Il fait
-              aujourd&rsquo;hui tourner des commandes, des réservations et des locations.
+              C&rsquo;est de là qu&rsquo;est né Ti-Boutik. Des commerçants voulaient vendre
+              en ligne sans budget pour un site complet&nbsp;: j&rsquo;ai construit
+              l&rsquo;outil au lieu d&rsquo;attendre qu&rsquo;il existe. Il fait aujourd&rsquo;hui
+              tourner des commandes et des réservations.
             </Revele>
             <Revele as="p" delai={160} className="body">
-              Ce qui ne change pas&nbsp;: vous parlez toujours à la même personne.
+            Vous parlez toujours à la même personne, du premier appel à la mise en
+            ligne.
             </Revele>
           </div>
 
@@ -102,10 +103,10 @@ export default function Page() {
               </dd>
               <dt>Appeler</dt>
               <dd>
-                <a href={site.telephoneHref}>Appel — {site.telephone}</a>
+                <a href={site.telephoneHref}>Appel : {site.telephone}</a>
                 <br />
                 <a href={site.whatsappLien} target="_blank" rel="noopener noreferrer">
-                  WhatsApp — {site.whatsappNumero}
+                  WhatsApp : {site.whatsappNumero}
                 </a>
               </dd>
             </dl>
@@ -118,7 +119,7 @@ export default function Page() {
         marque="vague"
         titre={
           <>
-            Quatre étapes, <span className="serif">sans zone d’ombre.</span>
+            Quatre étapes, <span className="serif">les mêmes pour tous.</span>
           </>
         }
         chapo={
@@ -126,7 +127,7 @@ export default function Page() {
             La même méthode pour{" "}
             <Link href="/services/site-vitrine/">une vitrine</Link>,{" "}
             <Link href="/services/boutique-en-ligne/">une boutique</Link> ou{" "}
-            <Link href="/services/outil-en-ligne/">un site qui exécute</Link>.
+            <Link href="/services/outil-en-ligne/">un site qui prend les rendez-vous</Link>.
           </>
         }
         duo
@@ -143,7 +144,7 @@ export default function Page() {
         marque="etoile"
         titre={
           <>
-            D’ici, et <span className="serif">partout en France hexagonale.</span>
+            D’ici, et <span className="serif">partout en France.</span>
           </>
         }
         duo
@@ -162,12 +163,11 @@ export default function Page() {
           decoding="async"
         />
         <Revele as="p" className="lead">
-          Je vis et travaille en Guadeloupe. Le décalage horaire n’a jamais
-          empêché un projet d’avancer : les échanges se font par message, par
-          appel, et sur une adresse de préproduction que vous pouvez ouvrir à
-          tout moment. Mes clients sont ici et dans l’Hexagone — Bordeaux, Melun,
-          la Savoie : la distance n’a jamais été le sujet. Les six sites sont
-          sur la page <Link href="/realisations/">réalisations</Link>.
+          Je vis et travaille en Guadeloupe. Les échanges se font par message,
+          par téléphone, et sur un lien privé que vous pouvez ouvrir à tout
+          moment pour voir le site en cours. Mes clients sont en Guadeloupe, à
+          Bordeaux, à Melun et en Savoie. Leurs sites sont sur la page{" "}
+          <Link href="/realisations/">réalisations</Link>.
         </Revele>
       </Section>
 

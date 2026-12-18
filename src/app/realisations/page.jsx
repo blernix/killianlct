@@ -32,12 +32,12 @@ export default function Page() {
           </Revele>
           <Revele as="h1" delai={60}>
             Des sites en ligne,{" "}
-            <span className="serif">pas des maquettes.</span>
+            <span className="serif">qu’on peut ouvrir.</span>
           </Revele>
           <Revele as="p" delai={120} className="lead">
-            Une sélection, non un catalogue : chaque adresse est en ligne,
-            ouverte à la visite. Aucune maquette, aucune capture retouchée —
-            chacune rend un service précis à son propriétaire.
+            Quelques sites, tous en ligne : chaque adresse s’ouvre. Aucune
+            maquette ni capture retouchée, et chacun de ces sites rend un service
+            précis à son propriétaire.
           </Revele>
         </div>
       </section>
@@ -57,23 +57,23 @@ export default function Page() {
           className="aide"
           style={{ marginTop: "22px", maxWidth: "60ch" }}
         >
-          Une adresse morte est retirée de cette page : elle ne s’invente pas. Si
-          un lien ne répond pas, dites-le-moi.
+          Quand une adresse ne répond plus, elle est retirée de cette page. Si un
+          lien ne fonctionne pas, dites-le-moi.
         </Revele>
 
         {/* Une septième entrée, mais pas un site client : le seul logiciel
             que Killian exploite lui-même. Sa place est ici — c'est une
             réalisation — mais il ne se mélange pas aux autres. */}
         <Revele className="tb-produit">
-          <p className="label">Produit · Logiciel</p>
+          <p className="label">Mon produit</p>
           <h2>
             Ti-Boutik, <span className="serif">mon propre produit.</span>
           </h2>
           <p>
             Onze modèles de boutique en ligne pour les commerçants des Antilles :
             39 € par mois, aucune commission, une dizaine de minutes pour la
-            mettre en route. Ce n’est pas un site livré à un client — je
-            l’exploite et je le maintiens.
+            mettre en route. C’est mon produit : je l’exploite et je le
+            maintiens.
           </p>
           <div className="btn-row">
             <Bouton href="/ti-boutik" variante="solid">
@@ -86,17 +86,17 @@ export default function Page() {
             les sites à rendez-vous. Même bloc que Ti-Boutik, sans mélanger
             les deux produits. */}
         <Revele className="tb-produit">
-          <p className="label">Produit · Espace de gestion</p>
+          <p className="label">Espace de gestion</p>
           <h2>
-            L’envers du décor :{" "}
-            <span className="serif">un espace par site.</span>
+            Un espace de gestion{" "}
+            <span className="serif">derrière le site.</span>
           </h2>
           <p>
             Prestations et articles modifiables sans développeur, planning des
             rendez-vous relié à l’agenda Google, confirmations et rappels
             envoyés depuis votre adresse, acompte encaissé sur votre compte
-            Stripe : c’est l’outil que j’ai codé et que j’installe derrière
-            chaque site qui prend des rendez-vous.
+            Stripe : c’est l’outil que j’ai codé pour les sites qui prennent des
+            rendez-vous.
           </p>
           <div className="btn-row">
             <Bouton href="/app-gestion" variante="solid">

@@ -123,7 +123,7 @@ export const detailsOffres = {
       },
       {
         href: "/hebergement/",
-        libelle: "Où vit votre site, et ce qui veille dessus",
+        libelle: "Votre site est hébergé chez moi : ce que ça veut dire",
       },
     ],
     minPrice: 500,
@@ -252,7 +252,7 @@ export const detailsOffres = {
       },
       {
         href: "/hebergement/",
-        libelle: "Où vit votre site, et ce qui veille dessus",
+        libelle: "Votre site est hébergé chez moi : ce que ça veut dire",
       },
     ],
     minPrice: 800,
@@ -386,7 +386,7 @@ export const detailsOffres = {
       },
       {
         href: "/hebergement/",
-        libelle: "Où vit votre site, et ce qui veille dessus",
+        libelle: "Votre site est hébergé chez moi : ce que ça veut dire",
       },
     ],
     // Pas de prix affiché : un outil se chiffre après avoir écrit son périmètre.
@@ -476,7 +476,7 @@ export const detailsOffres = {
     ],
     inclus: [
       "Ce que le site fait, et ce qu’il ne fait pas, écrit dans le devis",
-      "Les écrans dont vous avez besoin, pensés pour le téléphone d’abord",
+      "Les pages dont vous avez besoin, pensées pour le téléphone d’abord",
       "Le branchement à votre agenda et à votre messagerie",
       "Les emails automatiques : confirmation, rappel, changement",
       "Un accès administrateur pour voir tout ce qui est passé",
