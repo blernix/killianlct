@@ -154,10 +154,10 @@ export function Nav() {
           <Link className="brand" href="/" aria-label={`${site.nom} — accueil`}>
             <img
               className="seal"
-              src="/marque-kl.svg"
+              src="/marque-kl.png"
               alt=""
-              width="34"
-              height="34"
+              width="48"
+              height="32"
             />
             <span className="brand-name">{site.nom}</span>
           </Link>
@@ -278,10 +278,10 @@ export function Nav() {
           <span className="brand">
             <img
               className="seal"
-              src="/marque-kl.svg"
+              src="/marque-kl.png"
               alt=""
-              width="34"
-              height="34"
+              width="48"
+              height="32"
             />
             <span className="brand-name">{site.nom}</span>
           </span>

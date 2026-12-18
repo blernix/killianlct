@@ -148,7 +148,7 @@ export default function Accueil() {
       </section>
 
       {/* ----------------------------------------------------------- méthode */}
-      <section className="v3-scene">
+      <section className="v3-scene" id="deroulement">
         <span className="v3-num" aria-hidden="true">
           04
         </span>
