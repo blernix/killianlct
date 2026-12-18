@@ -103,11 +103,7 @@ export default function RootLayout({ children }) {
           type="image/svg+xml"
           media="(prefers-color-scheme: dark)"
         />
-        {/* Mesure d'audience Umami — DÉSACTIVÉE PENDANT LE CHANTIER (branche dev /
-            aperçu refonte.killian-lecrut.com) : les visites de relecture ne doivent
-            pas entrer dans les statistiques du site en ligne. Réactivation avant mise
-            en ligne : retirer les deux commentaires autour des <Script>. */}
-        {/*
+        {/* Mesure d'audience Umami (site en ligne — réactivée à la mise en production). */}
         <Script
           id="umami-analytics"
           src="https://analytique.killian-lecrut.com/script.js"
@@ -120,7 +116,6 @@ export default function RootLayout({ children }) {
           data-website-id="5a20d280-097c-4c88-b6a5-614ac5fa30a1"
           strategy="afterInteractive"
         />
-        */}
         <JsonLd donnees={grapheGlobal()} />
       </head>
       <body>
