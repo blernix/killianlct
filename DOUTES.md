@@ -137,3 +137,5 @@ soit c'est un fait à confirmer (je ne l'invente pas).
 - **Redirections 301** : `redirects.conf` (11 URL) est prêt mais pas branché dans
   nginx.
 - **Page de travail `/polices`** : à supprimer de l'export.
+
+**17/12 (nuit) — Vignettes accueil NB, nav sans Contact, CTA pastille, burger classique** : (1) `.v7-fenetre img` en `grayscale(1)` sur l'accueil, `grayscale(0)` au survol et au focus clavier, transition 0,5 s ; la fiche plein écran (`.v7-modal`) reste en couleur. (2) Entrée « Contact » retirée du bureau et du menu mobile (le bouton CTA mène à la même page). (3) Bouton « Parler de mon projet » de la barre : pastille de verre (rayon 999 px, bord 28 %, fond 4 %), flèche `→` qui glisse au survol ; même composant dans le menu mobile en bas (`.menu-cta`, pleine largeur) ; masqué dans la barre mobile (le menu s'en charge). Vérifié à 1440/1024/900/390. (4) Burger : trois traits 22 × 1,5 px, sans fond ni cercle (l'ancien était un disque dégradé clair sur fond sombre) ; croix du menu en cercle fin. Menu mobile : seuls `.menu-links` défilent, CTA + contacts toujours visibles en bas (vérifié 390×844 et 375×667). Captures `v52-*`, `v53-*`, `v55-*`, `v56-*`.
