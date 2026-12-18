@@ -413,11 +413,11 @@ export function PageService({ offreId }) {
             </div>
           ) : (
             <ul className="rail" style={{ paddingLeft: 0, paddingRight: 0 }}>
-              {exemples.map((realisation, i) => (
+              {exemples.map((realisation) => (
                 <CarteRealisation
                   key={realisation.slug}
                   realisation={realisation}
-                  numeroAffiche={String(i + 1).padStart(2, "0")}
+                  numero={false}
                 />
               ))}
             </ul>

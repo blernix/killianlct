@@ -22,10 +22,14 @@ export function CaptureRealisation({ realisation, numero = true, numeroAffiche }
 }
 
 // Carte de réalisation pour le rail de l'accueil (compacte).
-export function CarteRealisation({ realisation, numeroAffiche }) {
+export function CarteRealisation({ realisation, numeroAffiche, numero = true }) {
   return (
     <li className="work">
-      <CaptureRealisation realisation={realisation} numeroAffiche={numeroAffiche} />
+      <CaptureRealisation
+        realisation={realisation}
+        numero={numero}
+        numeroAffiche={numeroAffiche}
+      />
       <div className="work-body">
         <p className="sector">
           {realisation.metier} · {realisation.ville}
