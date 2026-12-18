@@ -29,19 +29,19 @@ const BEATS = [
     num: "01",
     lignes: [["On vous cherche.", false]],
     filet: false,
-    sous: "Votre prochain client tape votre métier, votre ville. En quelques secondes, son choix est fait.",
+    sous: "Votre prochain client tape votre métier et votre ville dans Google. Son choix se joue en quelques secondes.",
   },
   {
     num: "02",
     lignes: [["On ne vous", false], ["trouve pas.", false]],
     filet: false,
-    sous: "Rien. Ou une page muette : ni horaires, ni tarifs, ni moyen de vous joindre. Alors il passe au suivant.",
+    sous: "Rien, ou une adresse que vous n’avez pas mise à jour : pas d’horaires, pas de tarifs, aucun moyen de vous écrire. Il passe au suivant.",
   },
   {
     num: "03",
     lignes: [["Un site", false], ["répond.", true]],
     filet: true,
-    sous: "Horaires, tarifs, prestations, rendez-vous : dits une fois, pour tous ceux qui cherchent — fût-ce à l’heure où vous dormez. Et quand cela s’impose : fiche Google, réseaux, réservations, relances — jusqu’à un agent qui répond en votre nom.",
+    sous: "Horaires, tarifs, prestations, rendez-vous : écrits une fois, valables à toute heure. Et si le besoin s’en fait sentir : fiche Google, réseaux, réservations, relances, jusqu’à un agent IA qui répond en votre nom.",
   },
 ];
 

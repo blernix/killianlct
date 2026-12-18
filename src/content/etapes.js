@@ -27,22 +27,22 @@ export const etapes = [
   {
     numero: "01",
     titre: "Un appel de trente minutes",
-    texte: "On cerne votre besoin, sans engagement ni frais.",
+    texte: "On parle de votre activité et du site qu’il vous faut, sans engagement ni frais.",
   },
   {
     numero: "02",
     titre: "Devis clair",
-    texte: "Périmètre, délai, prix : tout est écrit, rien n’est laissé dans l’ombre.",
+    texte: "Ce qui est compris, le délai, le prix : tout est écrit dans le devis.",
   },
   {
     numero: "03",
-    titre: "Le chantier à vue",
-    texte: "Une adresse de préproduction, mise à jour au fil de l’eau : vous voyez le site prendre forme.",
+    titre: "Le site en cours",
+    texte: "Un lien privé vous montre le site qui se construit, mis à jour au fur et à mesure. Vous le suivez quand vous voulez.",
   },
   {
     numero: "04",
     titre: "La mise en ligne",
-    texte: "En ligne, sans coupure. Une formation de deux heures, si vous souhaitez garder la main.",
+    texte: "Le site passe en ligne, et je vous montre en deux heures comment modifier vos textes et vos photos, si vous voulez garder la main.",
   },
 ];
 
