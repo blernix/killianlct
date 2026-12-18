@@ -27,7 +27,7 @@ Pour un projet où le site est une formalité — une association locale, un év
 
 Le problème n'est pas la vitesse, c'est ce qui manque :
 
-**Les textes sentent le générique.** « Nous mettons notre expertise au service de votre réussite » ne dit rien, et surtout ne dit rien de vous. Un visiteur reconnaît cette langue de bois en trois lignes et referme l'onglet. Les [six avis clients de ce site](/realisations/), eux, disent des choses précises : « prix honnête, grande disponibilité pour les modifications », « deux ans de travail ensemble ».
+**Les textes sentent le générique.** « Nous mettons notre expertise au service de votre réussite » ne dit rien, et surtout ne dit rien de vous. Un visiteur reconnaît cette langue de bois en trois lignes et referme l'onglet. Les [avis clients de ce site](/realisations/), eux, disent des choses précises : « prix honnête, grande disponibilité pour les modifications », « deux ans de travail ensemble ».
 
 **Le contenu ne correspond pas au métier.** Un générateur ne sait pas qu'un avocat ne peut pas afficher de témoignages de clients de la même façon qu'un coiffeur, ni qu'une crêperie doit montrer sa carte et ses horaires avant son histoire. Ce sont ces détails qui font qu'un site sert à quelque chose.
 
@@ -53,4 +53,4 @@ La différence se voit à l'écran : un site où chaque phrase a été écrite p
 
 ---
 
-*Écrit par [Killian Lecrut](/a-propos/), développeur web indépendant en Guadeloupe. Les six sites dont je parle sont sur la page [réalisations](/realisations/).*
+*Écrit par [Killian Lecrut](/a-propos/), développeur web indépendant en Guadeloupe. Les sites dont je parle sont sur la page [réalisations](/realisations/).*

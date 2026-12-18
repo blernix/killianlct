@@ -30,7 +30,7 @@ Tant que ces réponses vivent uniquement dans votre tête ou dans une conversati
 
 **Il répond quand vous ne pouvez pas.** Un artisan sur un chantier, une praticienne en séance, une crêperie en plein service : personne ne décroche. Le site, si.
 
-**Il montre au lieu de décrire.** Six photos de vos réalisations convainquent plus que « nous sommes expérimentés ». C'est pour ça que la page d'accueil montre des captures de vrais sites en ligne, pas des maquettes — [les six sont ici](/realisations/).
+**Il montre au lieu de décrire.** Six photos de vos réalisations convainquent plus que « nous sommes expérimentés ». C'est pour ça que la page d'accueil montre des captures de vrais sites en ligne, pas des maquettes — [vous pouvez les voir ici](/realisations/).
 
 **Il laisse une trace.** Quelqu'un vous a vu passer, n'a pas osé appeler, a cherché votre nom deux semaines plus tard. S'il ne trouve qu'une page Facebook inactive, la piste est perdue.
 
@@ -58,4 +58,4 @@ Et il ne se met pas à jour tout seul. C'est l'objet de l'hébergement : héberg
 
 ---
 
-*Écrit par [Killian Lecrut](/a-propos/), développeur web indépendant en Guadeloupe. Les six sites dont je parle sont sur la page [réalisations](/realisations/).*
+*Écrit par [Killian Lecrut](/a-propos/), développeur web indépendant en Guadeloupe. Les sites dont je parle sont sur la page [réalisations](/realisations/).*

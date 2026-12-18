@@ -47,8 +47,8 @@ Si vous voulez arrêter, l'hébergement s'arrête et le site reste à vous. On t
 
 ## Ce que ça donne concrètement
 
-[Six sites sont en ligne aujourd'hui](/realisations/), dans six métiers différents : des soins holistiques, un bar crêperie, un cabinet d'avocat, une psychologue, une entreprise de nettoyage, un fabricant de palettes. Ils ne se ressemblent pas, et c'est normal : chacun répond à son métier.
+[Quelques sites sont en ligne](/realisations/), dans des métiers différents : des soins holistiques, un bar crêperie, un cabinet d'avocat, une psychologue, une entreprise de nettoyage, un fabricant de palettes. Ils ne se ressemblent pas, et c'est normal : chacun répond à son métier.
 
 ---
 
-*Écrit par [Killian Lecrut](/a-propos/), développeur web indépendant en Guadeloupe. Les six sites dont je parle sont sur la page [réalisations](/realisations/).*
+*Écrit par [Killian Lecrut](/a-propos/), développeur web indépendant en Guadeloupe. Les sites dont je parle sont sur la page [réalisations](/realisations/).*

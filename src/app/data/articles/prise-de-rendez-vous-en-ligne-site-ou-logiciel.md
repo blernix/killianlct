@@ -70,4 +70,4 @@ Si votre problème ressemble au sien, c’est [le site qui prend les rendez-vous
 
 ---
 
-*Écrit par [Killian Lecrut](/a-propos/), développeur web indépendant en Guadeloupe. Les six sites dont je parle sont sur la page [réalisations](/realisations/).*
+*Écrit par [Killian Lecrut](/a-propos/), développeur web indépendant en Guadeloupe. Les sites dont je parle sont sur la page [réalisations](/realisations/).*
