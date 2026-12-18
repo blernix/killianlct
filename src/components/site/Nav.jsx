@@ -134,10 +134,10 @@ export function Nav() {
           setMasquee(false);
           return;
         }
-        if (delta > 6) {
+        if (delta > 10) {
           setMasquee(true);
           setOffresOuvertes(false);
-        } else if (delta < -6) {
+        } else if (delta < -10) {
           setMasquee(false);
         }
       });
