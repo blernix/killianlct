@@ -124,7 +124,7 @@ export function PageService({ offreId }) {
         }
         chapo={
           offre.changementChapo ||
-          "Trois choses que votre site fait à votre place, une fois en ligne. Ni plus, ni moins."
+          "Ce que votre site prend en charge une fois en ligne."
         }
       >
         <ul className="changements">
@@ -187,10 +187,16 @@ export function PageService({ offreId }) {
           marque="fleche"
           titre={
             <>
-              Ce qu’on y trouve, <span className="serif">en clair.</span>
+              {offre.titreContenu ? offre.titreContenu[0] : "Ce qu’on y trouve,"}{" "}
+              <span className="serif">
+                {offre.titreContenu ? offre.titreContenu[1] : "en clair."}
+              </span>
             </>
           }
-          chapo={`${NOMBRES[offre.contenu.length] || offre.contenu.length} choses. Si votre site les dit, il fait son travail — le reste, c’est du décor.`}
+          chapo={
+            offre.chapoContenu ||
+            "Ce que le visiteur doit trouver sur le site, sans le chercher."
+          }
         >
           <ul className="trouve">
             {offre.contenu.map((item, index) => (
@@ -334,8 +340,8 @@ export function PageService({ offreId }) {
                     quatre fois la même chose à qui en ouvre deux. */}
                 <p className="nuance">
                   Un appel de 30 minutes, un devis écrit, une maquette que vous
-                  validez avant que je code, puis la mise en ligne — trois jours à
-                  deux semaines selon vos textes et vos photos.{" "}
+                  validez avant que je code, puis la mise en ligne. Comptez trois
+                  jours à deux semaines selon vos textes et vos photos.{" "}
                   <LienDiscret href="/#deroulement">Le détail des quatre étapes</LienDiscret>
                 </p>
               </Revele>

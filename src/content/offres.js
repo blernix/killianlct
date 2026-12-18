@@ -12,8 +12,9 @@ export const offres = [
     nom: "Site vitrine",
     prixPrefixe: "Dès",
     prix: "500 €",
-    accroche: "Être trouvé. Répondre avant même le premier appel.",
-    court: "Être trouvé, répondre avant le premier appel.",
+    accroche:
+      "Ce que vous faites, où, à quel prix : écrit une fois, lisible par tous.",
+    court: "Vos réponses en ligne, trouvables sur Google.",
     inclus: [
       "Les pages qu’il faut, écrites avec vous",
       "Lisible et rapide sur téléphone",
@@ -32,8 +33,8 @@ export const offres = [
     nom: "Boutique en ligne",
     prixPrefixe: "Dès",
     prix: "800 €",
-    accroche: "Des commandes écrites, nettes — sans la sonnerie du téléphone.",
-    court: "Les commandes arrivent écrites, pas au téléphone.",
+    accroche: "Les commandes arrivent écrites, sur WhatsApp ou depuis le site.",
+    court: "Vos produits en ligne, des commandes déjà rédigées.",
     inclus: [
       "Vos produits, avec photos et disponibilités",
       "Panier et commande",
@@ -53,8 +54,8 @@ export const offres = [
     prixPrefixe: null,
     prix: "Sur devis",
     accroche:
-      "Votre site ne se contente pas de se présenter : il prend les rendez-vous, reçoit les demandes, tient les dossiers.",
-    court: "Rendez-vous, demandes de devis et dossiers suivis.",
+      "Rendez-vous pris en ligne, demandes de devis complètes, dossiers consultables par le client.",
+    court: "Rendez-vous, devis et dossiers gérés par le site.",
     inclus: [
       "Prise de rendez-vous reliée à votre agenda",
       "Demandes de devis complètes, photos comprises",
@@ -74,13 +75,13 @@ export const offres = [
     prixPrefixe: null,
     prix: "Sur devis",
     accroche:
-      "Un agent qui répond en votre nom, prend les demandes et relance — à toute heure.",
-    court: "Réponses, rendez-vous et relances automatiques, 24 h/24.",
+      "Un agent IA qui répond à vos clients, prend les demandes et relance.",
+    court: "Réponses, rendez-vous et relances, à toute heure.",
     inclus: [
       "Réponses aux questions fréquentes, sur le site, WhatsApp ou par e-mail",
       "Prise de rendez-vous ou de demande de devis, transmise avec le résumé",
       "Relances et suivis automatiques",
-      "Périmètre défini ensemble : ce qu’il dit, ce qu’il ne dit pas",
+      "Ce qu’il peut dire, et ce qu’il laisse : fixé avec vous au départ",
     ],
     exemple: null,
     href: "/services/agent-ia",
@@ -128,7 +129,7 @@ export const detailsOffres = {
     minPrice: 500,
     prix: "Dès 500 €",
     chapeau:
-      "Le site qui répond aux questions qu’on vous pose vingt fois par semaine : ce que vous faites, où, à quel prix, et comment vous joindre. Lisible dans une main, sans zoomer.",
+      "Ce que vous faites, où, à quel prix, comment vous joindre : des réponses écrites une fois pour toutes, sur un site qui se lit aussi bien sur téléphone que sur ordinateur.",
     situation: {
       titre: "Ce qui se passe aujourd’hui",
       texte:
@@ -141,31 +142,32 @@ export const detailsOffres = {
     },
     changement: [
       {
-        titre: "Il est là quand vous ne l’êtes pas",
+        titre: "Un site répond quand vous êtes occupé",
         texte:
           "Le bouche-à-oreille s’arrête à une personne. Un site continue de répondre le soir, le week-end, pendant que vous travaillez.",
       },
       {
-        titre: "Il répond avant qu’on vous appelle",
+        titre: "Vous répondez moins souvent aux mêmes questions",
         texte:
-          "Horaires, tarifs, zone, délais : ce qu’on vous demande vingt fois par semaine est écrit. Chaque question réglée est un appel que vous ne décrochez pas.",
+          "Horaires, tarifs, zone, délais : ce qu’on vous demande vingt fois par semaine est écrit. Chaque question réglée est un appel que vous n’avez pas à prendre.",
       },
       {
-        titre: "Il filtre les demandes",
+        titre: "Les demandes arrivent déjà cadrées",
         texte:
-          "Celui qui appelle après avoir lu le site sait déjà ce qu’il veut. Vous passez moins de temps à expliquer, plus à travailler.",
+          "Le client qui vous appelle après avoir lu le site connaît déjà vos tarifs et vos horaires. Vous passez moins de temps à expliquer et plus à travailler.",
       },
     ],
     /* Ce qu'on trouve sur le site — pas ce que je fais, ce que le visiteur lit. */
     contenu: [
       {
         titre: "Une phrase qui dit ce que vous faites, pour qui et où",
-        texte: "Si le visiteur doit chercher, il est déjà parti.",
+        texte:
+          "En haut de la page : votre métier, votre zone, ce que vous attendez comme clients.",
       },
       {
-        titre: "Des photos de votre travail, pas de banque d’images",
+        titre: "Des photos de votre travail",
         texte:
-          "C’est la différence entre « il dit qu’il fait ça » et « il le fait ».",
+          "Vos propres photos, prises chez vous ou dans vos réalisations, plutôt que des images achetées que le client retrouve partout.",
       },
       {
         titre: "Le concret : tarifs, horaires, zone, délais",
@@ -174,12 +176,13 @@ export const detailsOffres = {
       },
       {
         titre: "Votre visage, et deux lignes sur vous",
-        texte: "On achète à quelqu’un, pas à une enseigne.",
+        texte:
+          "Vous n’êtes pas une entreprise anonyme : un visage et deux lignes changent la façon dont on vous appelle.",
       },
       {
-        titre: "Comment vous joindre, sans réfléchir",
+        titre: "Comment vous joindre tout de suite",
         texte:
-          "Téléphone, WhatsApp, formulaire, l’adresse — visibles, tout de suite.",
+          "Téléphone, WhatsApp, formulaire, adresse : visibles d’entrée, sur chaque page.",
       },
     ],
     /* Le prix se raconte : c'est un ordre de grandeur, pas un forfait. */
@@ -188,15 +191,14 @@ export const detailsOffres = {
       href: "/services/boutique-en-ligne",
       libelle: "Voir la boutique en ligne",
     },
-    prixChapo:
-      "Ce n’est pas un forfait. C’est un point de départ, discuté avec vous.",
+    prixChapo: "Un prix de départ, ajusté après un premier échange.",
     prixTexte: [
-      "500 €, c’est un ordre de grandeur pour un site vitrine. Le prix dépend de votre activité et de ce que le site doit faire : le nombre de pages, les photos, les textes, ce que vos clients doivent pouvoir faire dessus. Il peut descendre, pour un site simple. Il peut monter, pour un projet plus large.",
-      "On le décide ensemble : un appel, vos objectifs, vos contraintes, ce que vous voulez dire. Je vous envoie ensuite un devis détaillé, poste par poste — sans surprise au milieu du chantier.",
+      "500 €, c’est un ordre de grandeur pour un site vitrine. Le prix dépend de ce que le site doit dire et montrer : le nombre de pages, les photos, les textes, ce que vos clients doivent trouver dessus. Il peut descendre pour un site simple, monter pour un projet plus large.",
+      "On en décide ensemble lors d’un appel : vos objectifs, vos contraintes, ce que vous voulez mettre en avant. Je vous envoie ensuite un devis détaillé, poste par poste. Le prix du devis est le prix final.",
     ],
     inclus: [
       "Autant de pages que le site en a besoin — le devis les liste une par une",
-      "Mise en page pensée pour le téléphone, pas seulement réduite à l’écran",
+      "Un site lisible sur téléphone comme sur ordinateur",
       "Bases de référencement local : titres, descriptions, fiche Google, plan du site",
       "Formulaire de contact qui arrive dans votre boîte mail",
       "Mise en ligne, nom de domaine et certificat HTTPS",
@@ -205,13 +207,13 @@ export const detailsOffres = {
     cas: {
       client: "Univers Clean",
       contexte:
-        "Univers Clean, entreprise de nettoyage en Seine-et-Marne. Il avait fait son site lui-même, sur Wix, quelques années plus tôt. Sur son ordinateur, ça tenait debout. Dans la main d’un client, c’était autre chose : le texte débordait, les boutons se touchaient, et sur Google, il n’existait pas.",
+        "Univers Clean, entreprise de nettoyage en Seine-et-Marne. Il avait fait son site lui-même sur Wix, quelques années plus tôt. Sur son ordinateur, le site passait encore. Sur le téléphone de ses clients, le texte débordait et les boutons se touchaient. Et sur Google, il n’apparaissait pas.",
       avant:
-        "Un site fait maison, joli sur l’écran d’ordinateur, illisible sur un téléphone. Rien de posé pour être trouvé.",
+        "Un site fait maison, lisible sur ordinateur, illisible sur téléphone. Et introuvable sur Google.",
       fait:
-        "On a tout repris ensemble : l’ordre des pages, les textes, les photos, la version téléphone. Et les bases propres — titres, descriptions, fiche Google.",
+        "On a repris ensemble l’ordre des pages, les textes, les photos et la version téléphone, avec les bases pour Google : titres, descriptions, fiche.",
       apres:
-        "Un site qu’il envoie maintenant sans hésiter, qui se lit dans la main, et qui tient debout sans être retouché chaque semaine.",
+        "Un site qu’il envoie maintenant à ses clients sans hésiter, qui se lit bien sur téléphone, et qu’il n’a plus à retoucher sans arrêt.",
     },
     exemples: ["Univers Clean", "Cabinet Mérieux", "Lea Sgiaravello"],
     pourQui: [
@@ -256,23 +258,23 @@ export const detailsOffres = {
     minPrice: 800,
     prix: "Dès 800 €",
     chapeau:
-      "Vos produits en ligne, un panier, des commandes qui arrivent écrites. WhatsApp demeure le canal : c’est la recopie qui disparaît.",
+      "Vos produits en ligne, avec panier. Vos clients commandent sur WhatsApp ou depuis le site, et la commande arrive déjà rédigée : vous n’avez plus rien à recopier.",
     situation: {
       titre: "Ce qui se passe aujourd’hui",
       texte:
-        "Ici, on commande sur WhatsApp. C’est normal : c’est le canal que tout le monde a dans la poche. Le problème n’est pas WhatsApp — c’est qu’il n’y a rien derrière. Vous recopiez, vous confirmez, et une commande finit par se perdre dans le fil.",
+        "Ici, on commande sur WhatsApp : tout le monde l’a dans la poche. Le souci, c’est ce qu’il y a derrière. Vous recopiez la commande, vous confirmez, et il arrive qu’une demande se perde dans la conversation.",
       signes: [
         "Vos commandes arrivent sur WhatsApp et vous les recopiez à la main",
         "Vous envoyez vos prix et vos disponibilités un par un, à chaque personne",
-        "Vos produits vivent dans WhatsApp Business, que Google ne voit pas",
+        "Vos produits ne sont que sur WhatsApp Business, et Google ne les voit pas",
       ],
     },
-    changementChapo: "Trois choses qui changent, sans changer vos habitudes.",
+    changementChapo: "Ce qui change, et ce qui ne change pas.",
     changement: [
       {
-        titre: "WhatsApp reste le canal. Derrière, il y a un site.",
+        titre: "Vos clients commandent comme avant",
         texte:
-          "Vos clients commandent comme ils en ont l’habitude. Sauf que la commande arrive écrite, avec sa référence et son récapitulatif — plus rien à recopier.",
+          "Ils écrivent sur WhatsApp ou commandent en ligne. Dans les deux cas, la commande arrive écrite, avec sa référence et son récapitulatif.",
       },
       {
         titre: "Le client a les vraies infos, tout de suite",
@@ -301,33 +303,34 @@ export const detailsOffres = {
           "Produits, quantités, prix, retrait ou livraison — rien à recopier, rien à confirmer au téléphone.",
       },
       {
-        titre: "WhatsApp ou email : c’est le client qui choisit",
+        titre: "WhatsApp ou e-mail : le client choisit",
         texte:
-          "Il est prévenu là où il regarde. Vous n’avez pas à deviner, et personne ne rate sa commande.",
+          "La confirmation part sur le canal qu’il a choisi. Vous n’avez pas à deviner où elle est passée.",
       },
       {
         titre: "Un espace commerçant simple",
         texte:
-          "Ajouter un produit, changer un prix, retirer ce qui est épuisé. Deux minutes, pas une formation.",
+          "Ajouter un produit, changer un prix, retirer ce qui est épuisé : quelques clics, sans formation.",
       },
     ],
+    titreContenu: ["Ce que voit votre client,", "sur la boutique."],
+    chapoContenu: "Cinq éléments, du produit jusqu’à la commande.",
     orientation: {
-      texte: "Budget serré et règles simples ? Ti-Boutik, mon propre outil, vous met en vente pour 39 €/mois, sans engagement. Le sur-mesure, c’est quand il vous faut vos propres règles et un site à votre nom.",
+      texte: "Si le budget est serré et que des règles simples suffisent, Ti-Boutik, mon propre outil, vous met en ligne pour 39 € par mois, sans engagement. La boutique sur mesure convient quand il vous faut votre propre site, votre adresse et vos règles de commande.",
       href: "https://ti-boutik.fr",
       libelle: "Voir Ti-Boutik",
       variante: "tiboutik",
     },
-    prixChapo:
-      "Ce n’est pas un forfait. C’est un point de départ, discuté avec vous.",
+    prixChapo: "Un prix de départ, ajusté après un premier échange.",
     prixTexte: [
-      "800 €, c’est un ordre de grandeur pour une boutique en ligne. Le prix dépend de ce que vous vendez, du nombre de produits, des photos, des moyens de paiement et de livraison. Il peut descendre, pour un catalogue simple. Il peut monter, si vos règles sont particulières — tailles, options, acomptes, retrait selon les produits.",
-      "On le décide ensemble : un appel, vos produits, vos contraintes, la façon dont vous voulez encaisser. Je vous envoie ensuite un devis détaillé, poste par poste — sans surprise au milieu du chantier.",
+      "800 €, c’est un ordre de grandeur pour une boutique en ligne. Le prix dépend de ce que vous vendez, du nombre de produits, des photos, des moyens de paiement et de livraison. Il peut descendre pour un catalogue simple, monter si vos règles sont particulières : tailles, options, acomptes, retrait selon les produits.",
+      "On en décide ensemble lors d’un appel : vos produits, vos contraintes, la façon dont vous voulez encaisser. Je vous envoie ensuite un devis détaillé, poste par poste. Le prix du devis est le prix final.",
     ],
     inclus: [
       "Catalogue avec photos, prix et disponibilités",
       "Panier et commande",
       "Paiement en ligne ou commande par WhatsApp",
-      "L’argent des ventes arrive sur votre compte, avec le prestataire de paiement que vous choisissez — 0 % de commission de ma part",
+      "L’argent des ventes arrive directement sur votre compte, chez le prestataire de paiement que vous choisissez. Je ne prends aucune commission",
       "Acompte possible à la commande",
       "Retrait sur place ou livraison",
       "Espace commerçant pour ajouter, retirer ou désactiver un produit",
@@ -350,7 +353,7 @@ export const detailsOffres = {
       "Vous voulez demander un acompte sans avoir à le réclamer",
     ],
     pasPourQui:
-      "Vous voulez vendre en ligne sans budget de création, pour voir si ça marche ? Ti-Boutik, mon propre outil, le fait pour 39 €/mois, sans engagement, 0 € pour créer. Ce n’est pas la même chose : Ti-Boutik vous met en vente vite, avec mes règles de boutique. Le sur-mesure, c’est quand il vous faut votre identité, vos propres règles de commande et un espace commerçant complet — et le site reste à votre nom.",
+      "Vous voulez vendre en ligne sans budget de création, pour essayer ? Ti-Boutik, mon propre outil, le permet pour 39 € par mois, sans engagement, et rien à payer pour créer. À la différence d’une boutique sur mesure, Ti-Boutik suit mes règles de boutique à moi. La boutique sur mesure convient quand il vous faut votre identité, vos propres règles de commande et un espace commerçant complet ; le site reste à votre nom.",
     attendus: [
       "La liste des produits, avec les prix",
       "Des photos — je vous dis comment les prendre",
@@ -391,13 +394,13 @@ export const detailsOffres = {
     // Le nom de l'offre est une étiquette de menu ; le titre, lui, dit ce que
     // le site fait — c'est cette phrase-là que les gens cherchent.
     heroTitre: [
-      "Un site qui prend les rendez‑vous, reçoit les demandes",
-      "et garde les dossiers.",
+      "Vos rendez-vous se prennent",
+      "sans vous.",
     ],
     description:
-      "Un site qui prend les rendez-vous, reçoit les demandes complètes et ouvre un espace client : construit sur devis après un appel de 30 minutes. Exemple : Terrasigne.",
+      "Prise de rendez-vous reliée à votre agenda, demandes de devis complètes et espace client pour suivre les dossiers : un site construit sur devis après un appel de 30 minutes. Exemple : Terrasigne.",
     chapeau:
-      "Votre site ne se contente pas de se présenter : il prend les rendez-vous, reçoit les demandes complètes, garde les dossiers de vos clients. Trois cas différents, une même idée : ce que vous faites à la main, le site le fait sans vous.",
+      "En plus de présenter votre activité, le site laisse vos clients réserver un créneau, envoyer une demande complète et consulter leur dossier. Trois usages qui reviennent le plus souvent, avec la même idée derrière : le travail répétitif se fait sans vous.",
     situation: {
       titre: "Ce qui se passe aujourd’hui",
       texte:
@@ -408,12 +411,12 @@ export const detailsOffres = {
         "Un client appelle pour savoir où en est son dossier, et vous devez aller chercher",
       ],
     },
-    changementChapo: "Trois choses qui sortent de votre journée, une fois en ligne.",
+    changementChapo: "Ce que le site prend en charge à votre place.",
     changement: [
       {
-        titre: "Le répétitif se fait sans vous",
+        titre: "Les tâches répétitives se font sans vous",
         texte:
-          "Donner un créneau, confirmer, rappeler, redemander une adresse : c’est le site qui le fait. Vous gardez les décisions, pas la logistique.",
+          "Donner un créneau, confirmer, rappeler, redemander une adresse : c’est le site qui s’en charge. Vous gardez les décisions ; la logistique revient au site.",
       },
       {
         titre: "Les demandes arrivent complètes",
@@ -421,22 +424,22 @@ export const detailsOffres = {
           "Le formulaire pose les questions que vous poseriez de toute façon — surface, photos, adresse, disponibilité. Vous rappelez pour travailler, plus pour compléter.",
       },
       {
-        titre: "Rien ne se perd entre deux écrans",
+        titre: "Plus rien à recopier le soir",
         texte:
-          "Ce qui est pris n’est plus proposé, ce qui est envoyé est enregistré. Le soir, il n’y a rien à recopier.",
+          "Ce qui est réservé n’est plus proposé, ce qui est envoyé est enregistré. Le soir, il n’y a rien à remettre au propre.",
       },
     ],
     /* Le cœur de la page : trois cas, une même construction. */
     casUsage: {
       chapo:
-        "Trois cas reviennent tout le temps. Le vôtre sera peut-être un quatrième — ça se construit aussi.",
+        "Trois usages reviennent le plus souvent. Si le vôtre est différent, il se construit aussi.",
       cas: [
         {
           titre: "Prendre les rendez-vous",
           texte:
             "Le client voit les vrais créneaux, choisit le sien, reçoit sa confirmation. Il déplace ou annule seul, sans vous appeler.",
           puces: [
-            "Créneaux lus dans votre agenda, pas une plage approximative",
+            "Les vrais créneaux de votre agenda, lus en direct",
             "Confirmation et rappel qui partent seuls",
             "Acompte possible à la réservation",
           ],
@@ -448,7 +451,7 @@ export const detailsOffres = {
           puces: [
             "Questions différentes selon la prestation demandée",
             "Photos ajoutées par le client, pas réclamées par message",
-            "Récapitulatif conservé, et envoyé à vous deux",
+            "Un récapitulatif gardé sur le site, et envoyé par e-mail",
           ],
         },
         {
@@ -465,16 +468,16 @@ export const detailsOffres = {
       note:
         "Et quand il faut calculer un tarif, suivre des tournées ou tenir un stock, on le construit aussi : c’est le même travail, avec d’autres règles.",
     },
-    prixChapo: "Un site qui exécute ne se chiffre pas comme un site qui présente.",
+    prixChapo: "Le prix se fixe après avoir écrit ce que le site doit faire.",
     prixTexte: [
-      "Le prix dépend de trois choses : le nombre d’écrans, les règles à appliquer, et ce à quoi le site doit se raccorder — un agenda, un compte de paiement, une messagerie. Un rendez-vous simple et un espace client avec comptes et documents ne demandent pas le même travail.",
-      "C’est pour ça qu’aucun prix n’est affiché : je préfère un devis juste à un forfait qui se rattrape au milieu du chantier.",
+      "Le prix dépend de ce que le site doit gérer : combien de pages, quelles règles, et à quoi il se connecte (votre agenda, votre boîte mail, un compte de paiement). Un rendez-vous simple et un espace client avec documents ne demandent pas le même travail.",
+      "C’est pour ça qu’aucun prix n’est affiché : chaque outil se chiffre après un échange, sur ce qu’il doit réellement faire.",
       "On le décide ensemble : un appel de 30 minutes, vos règles écrites, un devis ferme poste par poste. Vous ne payez rien avant de l’avoir accepté.",
     ],
     inclus: [
-      "Un périmètre écrit : ce que le site fait, et ce qu’il ne fait pas",
+      "Ce que le site fait, et ce qu’il ne fait pas, écrit dans le devis",
       "Les écrans dont vous avez besoin, pensés pour le téléphone d’abord",
-      "Le raccordement à votre agenda et à votre messagerie",
+      "Le branchement à votre agenda et à votre messagerie",
       "Les emails automatiques : confirmation, rappel, changement",
       "Un accès administrateur pour voir tout ce qui est passé",
       "Mise en ligne, nom de domaine et certificat HTTPS",
@@ -511,7 +514,7 @@ export const detailsOffres = {
     delai:
       "Le devis fixe les dates. Un outil se découpe en étapes, et chaque étape se valide avant la suivante.",
     faits: [
-      "Le périmètre est écrit noir sur blanc avant de commencer",
+      "Ce qui est inclus est écrit avant de commencer",
       "Le code et le nom de domaine sont à votre nom",
       "Ce qui a été construit est documenté : quelqu’un d’autre peut reprendre",
     ],

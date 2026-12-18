@@ -6,35 +6,35 @@ import { Bouton } from "@/components/site/Bouton";
 export const metadata = {
   title: "Agent IA pour votre entreprise — sur devis",
   description:
-    "Un agent IA branché sur votre activité : il répond à vos clients sur le site, WhatsApp ou par e-mail, prend les demandes, relance. Périmètre défini ensemble, sur devis.",
+    "Un agent IA branché sur votre activité : il répond à vos clients sur le site, WhatsApp ou par e-mail, prend les demandes et relance. Ce qu’il peut dire est fixé avec vous, sur devis.",
   alternates: { canonical: "/services/agent-ia/" },
 };
 
 const capacites = [
   {
-    titre: "Il répond, à toute heure.",
+    titre: "Réponses aux questions courantes",
     texte:
-      "Horaires, tarifs, prestations, zones desservies : il répond à partir de vos informations — celles que vous lui donnez, pas d’invention.",
+      "Horaires, tarifs, prestations, zones desservies : il répond à partir des informations que vous lui donnez. Rien d’inventé.",
   },
   {
-    titre: "Il prend les demandes.",
+    titre: "Prise de rendez-vous et de demandes de devis",
     texte:
-      "Rendez-vous ou devis : il pose les bonnes questions, et la demande vous arrive complète, avec le résumé de l’échange et les coordonnées.",
+      "Il pose les bonnes questions, et la demande vous arrive complète, avec le résumé de l’échange et les coordonnées.",
   },
   {
-    titre: "Il fait le tri.",
+    titre: "Tri des demandes",
     texte:
-      "Une question simple, une urgence, un client déjà connu : il range les demandes et vous prévient seulement quand c’est utile.",
+      "Une question simple, une urgence, un client déjà connu : il classe et vous prévient seulement quand c’est utile.",
   },
   {
-    titre: "Il relance.",
+    titre: "Relances automatiques",
     texte:
-      "Un devis sans réponse, un rendez-vous à confirmer, une demande oubliée : il reprend la conversation tout seul.",
+      "Un devis sans réponse, un rendez-vous à confirmer, une demande oubliée : il reprend la conversation de lui-même.",
   },
   {
-    titre: "Vous gardez la main.",
+    titre: "Vous gardez la main",
     texte:
-      "Vous fixez ce qu’il peut dire et faire. Vous voyez toutes les conversations. Dès que c’est délicat, il passe la main à un humain.",
+      "Vous fixez ce qu’il peut dire et faire, et vous voyez toutes les conversations. Dès que le sujet devient délicat, il vous passe la main.",
   },
 ];
 
@@ -61,7 +61,7 @@ const branche = [
 const demande = [
   "Vos informations à jour : tarifs, horaires, prestations, réponses types",
   "Un numéro WhatsApp — le vôtre, ou un numéro dédié",
-  "Un échange de 30 minutes pour fixer son périmètre : ce qu’il peut dire, ce qu’il ne dit pas",
+  "Un échange de 30 minutes pour fixer ce qu’il peut dire, et ce qu’il ne dit pas",
 ];
 
 export default function Page() {
@@ -77,9 +77,9 @@ export default function Page() {
             <span className="serif">à votre place.</span>
           </Revele>
           <Revele as="p" delai={120} className="lead">
-            Un assistant IA au service de votre activité : il répond à vos clients
-            sur le site, sur WhatsApp ou par e-mail, recueille les demandes —
-            et s’efface dès qu’un humain est nécessaire.
+            Un agent IA au service de votre activité : il répond à vos clients
+            sur le site, sur WhatsApp ou par e-mail, recueille les demandes et
+            vous passe la main dès qu’un humain est nécessaire.
           </Revele>
           <Revele delai={160} className="btn-row entete-actions">
             <Bouton
@@ -104,7 +104,7 @@ export default function Page() {
             <span className="serif">et ce qu’il laisse.</span>
           </>
         }
-        chapo="Il fait ce qu’on lui enseigne, rien de plus. Cinq gestes précis, et une limite : il ne décide jamais à votre place."
+        chapo="Il s’en tient à ce que vous lui avez appris, rien de plus. Cinq rôles, et une limite : il ne décide jamais à votre place."
       >
         <ul className="changements">
           {capacites.map((c) => (
@@ -124,7 +124,7 @@ export default function Page() {
             Là où vos clients <span className="serif">vous écrivent déjà.</span>
           </>
         }
-        chapo="Pas besoin de tout changer : il se pose sur les outils que vous utilisez déjà."
+        chapo="Rien à changer à vos habitudes : il se connecte aux outils que vous utilisez déjà."
       >
         <ul className="changements">
           {branche.map((b) => (
@@ -141,7 +141,7 @@ export default function Page() {
         label="Ce que ça demande"
         titre={
           <>
-            Trois choses, <span className="serif">et c’est parti.</span>
+            Ce qu’il faut <span className="serif">pour démarrer.</span>
           </>
         }
       >
@@ -151,9 +151,9 @@ export default function Page() {
           ))}
         </ul>
         <Revele as="p" className="aide" style={{ marginTop: "22px" }}>
-          Tarif sur devis, après ce premier échange. Un agent IA ne s’achète
-          pas sur étagère : tout dépend de ce que vous recevez comme messages
-          et de ce que vous voulez arrêter de faire à la main.
+          Tarif sur devis, après ce premier échange : tout dépend de ce que
+          vous recevez comme messages et de ce que vous voulez cesser de faire
+          à la main.
         </Revele>
         <div className="btn-row" style={{ marginTop: "26px" }}>
           <Bouton

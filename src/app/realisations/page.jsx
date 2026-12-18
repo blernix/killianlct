@@ -12,7 +12,7 @@ import { filAriane } from "@/content/donnees-structurees";
 export const metadata = {
   title: "Quelques réalisations",
   description:
-    "Six sites en ligne : réservation, boutique, cabinet d’avocat, psychologue, nettoyage, palettes. Ce que chaque site fait, et où le voir.",
+    "Prise de rendez-vous, boutique en ligne, site de cabinet, de psychologue, de nettoyage, de palettes : ce que chaque site fait, et où le voir.",
   alternates: { canonical: "/realisations/" },
 };
 
@@ -63,7 +63,7 @@ export default function Page() {
 
         {/* Une septième entrée, mais pas un site client : le seul logiciel
             que Killian exploite lui-même. Sa place est ici — c'est une
-            réalisation — mais il ne se mélange pas aux six autres. */}
+            réalisation — mais il ne se mélange pas aux autres. */}
         <Revele className="tb-produit">
           <p className="label">Produit · Logiciel</p>
           <h2>

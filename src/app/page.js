@@ -32,7 +32,7 @@ const pleines = {
 };
 const vitrines = vedettes.map((r) => ({ ...r, plein: pleines[r.slug] }));
 
-// Une seule citation sur l'accueil — les six restent sur les pages concernées.
+// Une seule citation sur l'accueil — les autres restent sur les pages concernées.
 const citation = avis[0];
 
 export default function Accueil() {
@@ -62,7 +62,7 @@ export default function Accueil() {
           label: "Parler de mon projet",
           href: lienContact("Parler de mon projet"),
         }}
-        secondaire={{ label: "Voir 6 sites en ligne", href: "/realisations" }}
+        secondaire={{ label: "Voir quelques réalisations", href: "/realisations" }}
         indice="Défiler"
       />
 
@@ -111,10 +111,11 @@ export default function Accueil() {
         <div className="v3-w">
           <Revele>
             <p className="v3-kicker v3-kicker--sombre">Réalisations</p>
-            <h2 className="v3-dit v3-dit--sombre">Six sites, déjà en ligne.</h2>
+            <h2 className="v3-dit v3-dit--sombre">Quelques créations, déjà en ligne.</h2>
             <p className="v3-sous v3-sous--sombre">
-              Cliquez sur un site : une fiche résume ce qu’il fait, ce qu’il y
-              a dedans, et le site entier se parcourt dans le cadre.
+              Cliquez sur une création pour voir sa fiche : ce qu’elle fait, ce
+              qu’il y a dedans, et un aperçu en image. Le site lui-même s’ouvre
+              par le lien, sur son adresse.
             </p>
           </Revele>
 
@@ -140,7 +141,7 @@ export default function Accueil() {
 
           <p className="v3-suite">
             <Link className="v3-lien-discret v3-lien-discret--sombre" href="/realisations">
-              Parcourir les six sites
+              Voir toutes les réalisations
             </Link>
           </p>
         </div>

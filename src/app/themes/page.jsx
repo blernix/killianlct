@@ -25,7 +25,7 @@ function Ecran({ theme }) {
         </p>
         <div className="th-btns">
           <span className="th-btn">Parler de mon projet</span>
-          <span className="th-btn-sec">Voir 6 sites en ligne</span>
+          <span className="th-btn-sec">Voir quelques réalisations</span>
         </div>
 
         <div className="th-rangee">
