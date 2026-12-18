@@ -4906,15 +4906,19 @@ a {
   overflow-y: auto;
 }
 .menu {
-  padding-bottom: 112px;
+  overflow: hidden;
+  padding-bottom: 22px;
+}
+.menu .menu-links {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 .menu-cta {
-  position: absolute;
-  left: var(--pad);
-  right: var(--pad);
-  bottom: 28px;
-  z-index: 3;
-  margin: 0;
+  flex: none;
+  position: static;
+  margin: 14px 0 0;
   padding: 0;
 }
 @media (max-width: 860px) {
