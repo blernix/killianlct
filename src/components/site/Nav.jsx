@@ -352,11 +352,37 @@ export function Nav() {
         </div>
 
         <div className="menu-foot">
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={site.telephoneHref}>Appel — {site.telephone}</a>
-          <a href={site.whatsappLien} target="_blank" rel="noopener noreferrer">
-            WhatsApp — {site.whatsappNumero}
-          </a>
+          <div className="menu-foot-icones">
+            <a
+              href={`mailto:${site.email}`}
+              aria-label={`Écrire à ${site.email}`}
+              title={site.email}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <path d="M3 6h18v12H3zM3 7l9 6 9-6" />
+              </svg>
+            </a>
+            <a
+              href={site.telephoneHref}
+              aria-label={`Appeler le ${site.telephone}`}
+              title={site.telephone}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <path d="M5 4h4l2 5-2.5 1.5a12 12 0 006 6L16 14l5 2v4a2 2 0 01-2 2A16 16 0 014 6a2 2 0 011-2z" />
+              </svg>
+            </a>
+            <a
+              href={site.whatsappLien}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`WhatsApp ${site.whatsappNumero}`}
+              title={`WhatsApp ${site.whatsappNumero}`}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <path d="M21 12a9 9 0 01-13.4 7.9L3 21l1.2-4.4A9 9 0 1121 12z" />
+              </svg>
+            </a>
+          </div>
           <span>{site.lieu}</span>
         </div>
       </div>

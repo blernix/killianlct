@@ -5159,3 +5159,166 @@ a {
   background: rgba(237, 237, 237, 0.08);
   color: var(--os);
 }
+
+/* 33. Page /app-gestion — lisibilité : cartes de faits, points clés sous
+   chaque grande capture, fichiers des outils, logos. */
+.ag-faits {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.ag-faits li {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 20px 22px;
+  border: 1px solid var(--trait);
+  border-radius: 14px;
+  background: rgba(237, 237, 237, 0.025);
+}
+.ag-faits strong {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--os);
+}
+.ag-faits span {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--os-2);
+}
+.ag-faits-logos {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--os) !important;
+  font-size: 0.76rem !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ag-logo {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: var(--os);
+}
+.ag-vedette {
+  margin-top: 24px;
+}
+.ag-vedette .ag-cadre {
+  border-radius: 16px;
+}
+.ag-points {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 26px;
+}
+.ag-points strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--os);
+}
+.ag-points span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--os-2);
+}
+.ag-duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+.ag-carte {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 24px;
+  border: 1px solid var(--trait);
+  border-radius: 16px;
+  background: rgba(237, 237, 237, 0.025);
+}
+.ag-carte-titre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--os);
+}
+.ag-carte p:not(.ag-carte-titre) {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--os-2);
+}
+.ag-note {
+  margin: 18px 0 0;
+  max-width: 66ch;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--os-3);
+}
+@media (max-width: 900px) {
+  .ag-faits,
+  .ag-points,
+  .ag-duo {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 34. Menu mobile : pied en ligne (trois icônes + Guadeloupe) et fondu sous
+   les liens pour que le dernier mot ne soit plus « mangé » par le bouton. */
+.menu-foot-icones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.menu-foot-icones a {
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  color: var(--os);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.menu-foot-icones a:hover,
+.menu-foot-icones a:focus-visible {
+  border-color: var(--os);
+  background: rgba(237, 237, 237, 0.08);
+}
+.menu-foot-icones svg {
+  width: 18px;
+  height: 18px;
+}
+.menu .menu-links {
+  padding-bottom: 18px;
+}
+.menu-cta {
+  position: relative;
+}
+.menu-cta::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -34px;
+  height: 34px;
+  background: linear-gradient(to bottom, rgba(11, 12, 11, 0), var(--cream));
+  pointer-events: none;
+}
