@@ -118,7 +118,7 @@ export default async function Page({ params }) {
               </Bouton>
             </div>
             <p className="aide" style={{ marginTop: "18px" }}>
-              <Link href="/realisations">Voir les six sites en ligne</Link> ·{" "}
+              <Link href="/realisations">Voir quelques réalisations</Link> ·{" "}
               <a href={site.telephoneHref}>Appeler le {site.telephone}</a>
             </p>
           </div>

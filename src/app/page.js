@@ -141,7 +141,7 @@ export default function Accueil() {
 
           <p className="v3-suite">
             <Link className="v3-lien-discret v3-lien-discret--sombre" href="/realisations">
-              Voir toutes les réalisations
+              Voir les réalisations
             </Link>
           </p>
         </div>
