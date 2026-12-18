@@ -247,13 +247,11 @@ export function Nav() {
             <Link href="/a-propos" aria-current={actif("/a-propos") ? "page" : undefined}>
               À propos
             </Link>
-            <Link href="/contact" aria-current={actif("/contact") ? "page" : undefined}>
-              Contact
-            </Link>
           </nav>
 
-          <Bouton href={lienContact()} variante="solid">
+          <Bouton href={lienContact()} variante="solid" className="btn-nav">
             Parler de mon projet
+            <span className="btn-nav-fleche" aria-hidden="true">→</span>
           </Bouton>
 
           <button
@@ -341,13 +339,17 @@ export function Nav() {
           <Link href="/a-propos" onClick={fermer}>
             À propos
           </Link>
-          <Link href="/contact" onClick={fermer}>
-            Contact
-          </Link>
           <Link href="/blog" onClick={fermer}>
             Journal
           </Link>
         </nav>
+
+        <div className="menu-cta">
+          <Bouton href={lienContact()} variante="solid" className="btn-nav btn-nav--menu">
+            Parler de mon projet
+            <span className="btn-nav-fleche" aria-hidden="true">→</span>
+          </Bouton>
+        </div>
 
         <div className="menu-foot">
           <a href={`mailto:${site.email}`}>{site.email}</a>

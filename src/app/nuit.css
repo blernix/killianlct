@@ -4852,3 +4852,136 @@ a {
     font-size: 0.95rem;
   }
 }
+
+/* 26. Accueil : vignettes des sites en noir et blanc, la couleur revient au
+   survol (la fiche plein écran, elle, reste en couleur). */
+.v7-fenetre img {
+  filter: grayscale(1) contrast(1.02);
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.5s ease;
+}
+.v7-projet:hover .v7-fenetre img,
+.v7-projet:focus-visible .v7-fenetre img {
+  filter: grayscale(0) contrast(1);
+}
+
+/* 27. Nav : bouton d'appel en pastille de verre (bureau + menu mobile). */
+.nav .btn-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: rgba(237, 237, 237, 0.04);
+  border: 1px solid rgba(237, 237, 237, 0.28);
+  color: var(--os);
+  font-weight: 500;
+  font-size: 0.86rem;
+  letter-spacing: 0.005em;
+  box-shadow: none;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+.nav .btn-nav:hover,
+.nav .btn-nav:focus-visible {
+  background: var(--os);
+  border-color: var(--os);
+  color: var(--noir);
+}
+.btn-nav-fleche {
+  display: inline-block;
+  line-height: 1;
+  font-size: 0.95em;
+  transition: transform 0.25s ease;
+}
+.nav .btn-nav:hover .btn-nav-fleche,
+.nav .btn-nav:focus-visible .btn-nav-fleche {
+  transform: translateX(3px);
+}
+.menu {
+  overflow-y: auto;
+}
+.menu-cta {
+  margin-top: auto;
+  padding-top: 22px;
+}
+.menu-cta .btn-nav--menu,
+.btn-nav--menu {
+  width: 100%;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  font-size: 0.95rem;
+  background: transparent;
+  border: 1px solid rgba(237, 237, 237, 0.3);
+  color: var(--os);
+}
+.menu-cta .btn-nav--menu:hover,
+.menu-cta .btn-nav--menu:focus-visible {
+  background: var(--os);
+  border-color: var(--os);
+  color: var(--noir);
+}
+.menu .menu-foot {
+  margin-top: 0;
+  padding-top: 18px;
+}
+
+/* 28. Burger classique : trois traits, rien autour. */
+.nav .burger,
+.burger {
+  width: 44px;
+  height: 44px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--os);
+}
+.nav .burger:hover,
+.burger:hover {
+  background: transparent;
+  color: #ffffff;
+}
+.burger span {
+  width: 22px;
+  height: 1.5px;
+  border-radius: 2px;
+}
+.burger span::before,
+.burger span::after {
+  width: 22px;
+  height: 1.5px;
+  border-radius: 2px;
+}
+.burger span::before {
+  top: -7px;
+}
+.burger span::after {
+  top: 7px;
+}
+.closer {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(237, 237, 237, 0.18);
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--os);
+}
+@media (min-width: 861px) and (max-width: 1180px) {
+  .nav .btn-nav {
+    padding: 0 13px;
+    font-size: 0.82rem;
+    gap: 7px;
+  }
+}
+@media (min-width: 861px) and (max-width: 1010px) {
+  .nav .btn-nav {
+    padding: 0 11px;
+    font-size: 0.8rem;
+  }
+}
