@@ -7,7 +7,7 @@ export const site = {
   metier: "Développeur web indépendant",
   lieu: "Guadeloupe",
   zone: "Guadeloupe et à distance, partout en France",
-  email: "killian.lecrut@gmail.com",
+  email: "contact@killian-lecrut.com",
   // Deux numéros, deux usages : WhatsApp pour écrire, le fixe guadeloupéen pour
   // appeler. Ne pas les confondre à l'affichage.
   whatsappNumero: "06 41 97 03 83",
