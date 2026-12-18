@@ -4928,14 +4928,25 @@ a {
 }
 .menu-cta .btn-nav--menu,
 .btn-nav--menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   width: 100%;
   justify-content: center;
   min-height: 48px;
   padding: 0 20px;
+  border-radius: 999px;
   font-size: 0.95rem;
+  font-weight: 500;
   background: transparent;
   border: 1px solid rgba(237, 237, 237, 0.3);
   color: var(--os);
+}
+.btn-nav--menu .btn-nav-fleche {
+  transition: transform 0.25s ease;
+}
+.btn-nav--menu:hover .btn-nav-fleche {
+  transform: translateX(3px);
 }
 .menu-cta .btn-nav--menu:hover,
 .menu-cta .btn-nav--menu:focus-visible {
