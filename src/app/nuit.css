@@ -4906,8 +4906,21 @@ a {
   overflow-y: auto;
 }
 .menu-cta {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
   margin-top: auto;
-  padding-top: 22px;
+  padding: 22px 0 12px;
+  background: linear-gradient(
+    to top,
+    var(--cream) 62%,
+    rgba(11, 12, 11, 0)
+  );
+}
+@media (max-width: 860px) {
+  .nav .btn-nav {
+    display: none;
+  }
 }
 .menu-cta .btn-nav--menu,
 .btn-nav--menu {
