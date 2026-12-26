@@ -154,12 +154,16 @@ function pointsFigure(el) {
   const rect = el.getBoundingClientRect();
   if (rect.width < 4 || rect.height < 4) return null;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // la police déborde de la boîte de ligne (line-height < 1) : marge autour du
+  // rect pour ne jamais couper le haut des lettres
+  const pad = 28;
   const off = document.createElement("canvas");
-  off.width = Math.max(1, Math.round(rect.width * dpr));
-  off.height = Math.max(1, Math.round(rect.height * dpr));
+  off.width = Math.max(1, Math.round((rect.width + pad * 2) * dpr));
+  off.height = Math.max(1, Math.round((rect.height + pad * 2) * dpr));
   const ctx = off.getContext("2d", { willReadFrequently: true });
   if (!ctx) return null;
   ctx.scale(dpr, dpr);
+  ctx.translate(pad, pad);
   ctx.fillStyle = "#fff";
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
@@ -175,7 +179,10 @@ function pointsFigure(el) {
     if (cs.visibility === "hidden" || cs.display === "none") continue;
     ctx.font = `normal ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     if ("letterSpacing" in ctx && cs.letterSpacing) ctx.letterSpacing = cs.letterSpacing;
-    const ascPolice = parseFloat(cs.fontSize) * 0.75;
+    // le rect d'un Range couvre la boîte de la police sur la ligne (même top
+    // pour tous les mots) : baseline commune = rr.top + ascension de la police
+    const mesPolice = ctx.measureText("Mg");
+    const ascPolice = mesPolice.fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.75;
     const re = /\S+/g;
     let m;
     while ((m = re.exec(texte))) {
@@ -184,11 +191,7 @@ function pointsFigure(el) {
       range.setEnd(noeud, m.index + m[0].length);
       const rr = range.getBoundingClientRect();
       if (rr.width < 1 || rr.height < 1) continue;
-      // le rect d'un mot est celui de ses glyphes : sa ligne de base est
-      // rr.top + ascension réelle DU MOT (sinon chaque mot flotte différemment)
-      const mm = ctx.measureText(m[0]);
-      const ascMot = mm.actualBoundingBoxAscent || ascPolice;
-      ctx.fillText(m[0], rr.left - rect.left, rr.top - rect.top + ascMot);
+      ctx.fillText(m[0], rr.left - rect.left, rr.top - rect.top + ascPolice);
       dessine += 1;
     }
   }
@@ -200,7 +203,7 @@ function pointsFigure(el) {
   for (let y = 0; y < off.height; y += pas) {
     for (let x = 0; x < off.width; x += pas) {
       if (img[(y * off.width + x) * 4 + 3] > 140) {
-        pts.push(rect.left + x / dpr, docY + y / dpr);
+        pts.push(rect.left - pad + x / dpr, docY - pad + y / dpr);
       }
     }
   }
