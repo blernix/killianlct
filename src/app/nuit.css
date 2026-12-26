@@ -5602,7 +5602,12 @@ body {
   pointer-events: none;
 }
 /* Le texte d'une figure est porté par les particules : le texte réel s'efface
-   (il reste dans le DOM pour la lecture et le référencement). */
+   (il reste dans le DOM pour la lecture et le référencement). Dès que le canvas
+   est prêt (`swarm-pret` sur <html>), toutes les figures sont masquées : le
+   texte en clair ne doit jamais apparaître, même une fraction de seconde avant
+   que les particules ne le composent. */
+.swarm-pret [data-fig],
+.swarm-pret [data-fig] *,
 [data-fig].fig-portee,
 [data-fig].fig-portee * {
   color: transparent !important;

@@ -265,6 +265,8 @@ export function SwarmPage() {
     } catch {
       return undefined;
     }
+    // le canvas est opérationnel : les figures passent aux particules tout de suite
+    document.documentElement.classList.add("swarm-pret");
 
     const coeurs = navigator.hardwareConcurrency || 8;
     const petit = window.matchMedia("(max-width: 760px)").matches
@@ -604,6 +606,7 @@ export function SwarmPage() {
       document.removeEventListener("pointerleave", surSortie);
       canvas.removeEventListener("webglcontextlost", surPerte);
       if (obs) obs.disconnect();
+      document.documentElement.classList.remove("swarm-pret");
       if (posee) posee.classList.remove("fig-portee");
       try {
         gl.deleteProgram(progSim);
