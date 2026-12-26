@@ -2,24 +2,31 @@
 
 import { useEffect, useRef } from "react";
 
-/* Les particules du site (moteur maison, inspiré du template Murmur).
+/* Les particules du site (moteur maison, inspiré du template Murmur qu'on a
+ * démonté : même physique, réglages mesurés, rendu adapté à la palette).
  *
  * Un seul canvas fixe, plein viewport, au-dessus des sections (sous la nav).
  * Les cibles sont les éléments `[data-fig]` de la page : le mot de la ligne 2
  * du héros, puis les mots-clés des sections.
  *
- * Le scroll pilote la transition : à chaque instant, la figure A (au-dessus du
- * centre de l'écran) et la figure B (en dessous) servent de cibles, et chaque
- * particule vise mix(A, B, p) où p avance avec le scroll. Le mot se défait donc
- * et se refait au rythme du défilement — pas d'à-coup, pas de saut.
+ * Une seule animation : la figure active (la plus visible et la plus centrale)
+ * tire toutes les particules vers son centre, à l'écran — le mot suit donc le
+ * scroll comme le reste de la page, avec l'inertie du ressort. Au passage à la
+ * figure suivante, la cible change et une impulsion de turbulence fait bouillonner
+ * le nuage le temps qu'il se reforme. La vitesse de scroll ajoute aussi de la
+ * turbulence : plus on défile vite, plus le nuage s'agite. Pas de poussière,
+ * pas d'interpolation entre deux mots.
  *
- * Seules les particules qui portent un mot sont visibles (poids 1) ; les
- * autres ont un poids nul et disparaissent. Pas de poussière permanente.
- *
- * Le texte réel de la figure reste dans le DOM (lecture, SEO) et n'est masqué
- * (classe `fig-portee`) que quand elle est la cible principale du canvas. Sans
- * WebGL2 ou en mouvement réduit, aucune classe n'est posée : le texte reste.
+ * Le texte réel de la figure active reste dans le DOM (lecture, SEO) et n'est
+ * masqué (classe `fig-portee`) que quand le canvas la porte. Sans WebGL2 ou en
+ * mouvement réduit, aucune classe n'est posée : le texte reste net.
  */
+
+/* Réglages : mêmes ordres de grandeur que le template de référence. */
+const REGLAGES = {
+  desktop: { side: 256, speed: 1.35, form: 1.3, drift: 1, size: 2, fit: 1, maxScale: 1.5 },
+  mobile: { side: 144, speed: 1.25, form: 1.25, drift: 0.8, size: 2.3, fit: 1, maxScale: 1.5 },
+};
 
 const VERT_PLEIN = `#version 300 es
 in vec2 aQ;
@@ -27,72 +34,72 @@ void main(){ gl_Position = vec4(aQ, 0., 1.); }`;
 
 const FRAG_SIM = `#version 300 es
 precision highp float;
-uniform sampler2D uPos, uVel, uCibleA, uCibleB;
-uniform float uSpring, uDamp, uTurb, uTime, uMouseF, uDt, uMix, uScrollY;
+uniform sampler2D uPos, uVel, uCible;
+uniform vec3 uCenter;
+uniform float uScale, uSpring, uDamp, uTurb, uTime, uMouseF, uDt;
 uniform vec2 uMouse;
 layout(location = 0) out vec4 oPos;
 layout(location = 1) out vec4 oVel;
 float hash(float n){ return fract(sin(n) * 43758.5453); }
-vec3 flow(vec2 p, float t){
+vec3 flow(vec3 p, float t){
   return vec3(
-    sin(p.y * 3.1 + t * .8) + cos(p.x * 4.2 - t * .5),
-    sin(p.x * 3.4 + t * .6) + cos(p.y * 4.8 + t * .45),
-    0.);
+    sin(p.y * 1.6 + t * .8) + cos(p.z * 2.1 - t * .5),
+    sin(p.z * 1.8 + t * .6) + cos(p.x * 2.4 + t * .45),
+    sin(p.x * 2.2 - t * .7) + cos(p.y * 1.5 + t * .35));
 }
 void main(){
   ivec2 ij = ivec2(gl_FragCoord.xy);
   vec4 P = texelFetch(uPos, ij, 0);
   vec4 V = texelFetch(uVel, ij, 0);
-  vec4 CA = texelFetch(uCibleA, ij, 0);
-  vec4 CB = texelFetch(uCibleB, ij, 0);
-  vec4 T = mix(CA, CB, uMix);          // xy = cible (repère document), z = poids
+  vec4 T = texelFetch(uCible, ij, 0);
   float r = hash(float(ij.x * 131 + ij.y * 977) + .5);
-  vec2 tgt = T.xy + vec2(0., uScrollY);
-  vec2 v = V.xy;
-  v += (tgt - P.xy) * uSpring * (.5 + r) * T.z * uDt;
-  vec2 q = P.xy * 1.7;
-  vec3 f = flow(q, uTime) + .5 * flow(q * 2.4 + 3., uTime * 1.3);
-  v += f.xy * uTurb * (.3 + r * 1.4) * (1. - .85 * T.z) * T.z * uDt;
+  vec3 tgt = uCenter + vec3(T.xy * uScale, T.z * uScale);
+  vec3 v = V.xyz;
+  v += (tgt - P.xyz) * uSpring * (.5 + r) * uDt;
+  vec3 q = P.xyz * 1.7;
+  v += (flow(q, uTime) + .5 * flow(q * 2.4 + 3., uTime * 1.3)) * uTurb * (.3 + r * 1.4) * uDt;
   vec2 md = P.xy - uMouse;
   float d2 = dot(md, md);
-  float push = uMouseF * exp(-d2 / .035);
-  v += md / (sqrt(d2) + .02) * push * T.z * uDt;
+  float push = uMouseF * exp(-d2 / .02);
+  v.xy += md / (sqrt(d2) + .02) * push * uDt;
+  v.z += push * (r - .5) * 2. * uDt;
   v *= pow(uDamp, uDt);
-  oPos = vec4(P.xy + v * uDt, T.z, 1.);
-  oVel = vec4(v, 0., 0.);
+  oPos = vec4(P.xyz + v * uDt, 1.);
+  oVel = vec4(v, 0.);
 }`;
 
 const VERT_RENDU = `#version 300 es
 precision highp float;
-uniform sampler2D uPos;
+uniform sampler2D uPos, uVel;
 uniform int uSide;
 uniform float uSize, uAspect;
 out float vR;
-out float vW;
+out float vSp;
 float hash(float n){ return fract(sin(n) * 43758.5453); }
 void main(){
   ivec2 ij = ivec2(gl_VertexID % uSide, gl_VertexID / uSide);
   vec4 P = texelFetch(uPos, ij, 0);
+  vec3 v = texelFetch(uVel, ij, 0).xyz;
   vR = hash(float(ij.x * 131 + ij.y * 977) + .25);
-  vW = P.z;
+  vSp = length(v);
+  float depth = 1. + P.z * .9;
   gl_Position = vec4(P.x / uAspect, P.y, 0., 1.);
-  gl_PointSize = uSize * (.72 + vR * .56);
+  gl_PointSize = uSize * clamp(depth, .55, 1.6) * (.75 + vR * .5);
 }`;
 
 const FRAG_RENDU = `#version 300 es
 precision highp float;
 in float vR;
-in float vW;
+in float vSp;
 uniform vec3 uInk, uAccent;
 out vec4 o;
 void main(){
   vec2 pc = gl_PointCoord - .5;
   float d = length(pc);
   if (d > .5) discard;
-  float a = smoothstep(.5, .24, d);
-  vec3 col = mix(uInk, uAccent, step(.955, vR));
-  float fade = smoothstep(0.08, 0.85, vW);
-  o = vec4(col, a * .92 * fade);
+  vec3 col = mix(uInk, uAccent, step(.93, vR));
+  col = mix(col, uAccent, clamp(vSp * 16. - .35, 0., .55));
+  o = vec4(col, smoothstep(.5, .22, d) * .95);
 }`;
 
 function shader(gl, type, source) {
@@ -136,8 +143,8 @@ function cible(gl, side, texPos, texVel) {
   return f;
 }
 
-/* Échantillonne le texte d'une figure `[data-fig]` : points en pixels CSS,
-   dans le repère du document (x, y compté depuis le haut du document). */
+/* Échantillonne le texte d'une figure : renvoie la bbox (repère document) et
+   la liste des pixels du texte dans ce repère. */
 function pointsFigure(el) {
   const rect = el.getBoundingClientRect();
   if (rect.width < 4 || rect.height < 4) return null;
@@ -149,16 +156,18 @@ function pointsFigure(el) {
   const ctx = off.getContext("2d", { willReadFrequently: true });
   if (!ctx) return null;
   const cs = window.getComputedStyle(span);
+  const fs = parseFloat(cs.fontSize) || 16;
   ctx.scale(dpr, dpr);
   ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  if ("letterSpacing" in ctx && cs.letterSpacing) ctx.letterSpacing = cs.letterSpacing;
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = "#fff";
   const texte = (span.textContent || "").trim();
   if (!texte) return null;
   const m = ctx.measureText(texte);
-  const haut = m.actualBoundingBoxAscent || parseFloat(cs.fontSize) * 0.72;
-  const bas = m.actualBoundingBoxDescent || parseFloat(cs.fontSize) * 0.08;
+  const haut = m.actualBoundingBoxAscent || fs * 0.72;
+  const bas = m.actualBoundingBoxDescent || fs * 0.08;
   const padB = parseFloat(window.getComputedStyle(el).paddingBottom) || 0;
   const hUtile = rect.height - padB;
   ctx.fillText(texte, rect.width / 2, (hUtile - (haut + bas)) / 2 + haut);
@@ -167,16 +176,37 @@ function pointsFigure(el) {
   const docY = rect.top + window.scrollY;
   for (let y = 0; y < off.height; y += 1) {
     for (let x = 0; x < off.width; x += 1) {
-      if (img[(y * off.width + x) * 4 + 3] > 120) {
-        pts.push([rect.left + x / dpr, docY + y / dpr]);
+      if (img[(y * off.width + x) * 4 + 3] > 140) {
+        pts.push(rect.left + x / dpr, docY + y / dpr);
       }
     }
   }
-  return pts;
+  if (pts.length < 8) return null;
+  let x0 = Infinity;
+  let x1 = -Infinity;
+  let y0 = Infinity;
+  let y1 = -Infinity;
+  for (let i = 0; i < pts.length; i += 2) {
+    if (pts[i] < x0) x0 = pts[i];
+    if (pts[i] > x1) x1 = pts[i];
+    if (pts[i + 1] < y0) y0 = pts[i + 1];
+    if (pts[i + 1] > y1) y1 = pts[i + 1];
+  }
+  const cx = (x0 + x1) / 2;   // centre document (au moment du relevé)
+  const cy = (y0 + y1) / 2;
+  return {
+    pts,
+    cx,
+    cy,
+    // position du centre dans le rect : suit le reveal et le scroll sans remesure
+    ox: cx - rect.left,
+    oy: cy - (rect.top + window.scrollY),
+    w: x1 - x0 || 1,
+    h: y1 - y0 || 1,
+  };
 }
 
 export function SwarmPage() {
-  const racine = useRef(null);
   const canevas = useRef(null);
   const reflet = useRef(null);
 
@@ -209,10 +239,12 @@ export function SwarmPage() {
     }
 
     const coeurs = navigator.hardwareConcurrency || 8;
-    const petit = window.matchMedia("(max-width: 760px)").matches;
-    const side = Math.min(petit ? 160 : 256, coeurs <= 4 ? 192 : 999);
+    const petit = window.matchMedia("(max-width: 760px)").matches
+      || window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    const reg = { ...(petit ? REGLAGES.mobile : REGLAGES.desktop) };
+    if (coeurs <= 4) reg.side = Math.min(reg.side, 192);
+    const side = reg.side;
     const N = side * side;
-    const plafond = Math.floor(N * 0.8);
 
     /* Triangle plein écran pour la passe de simulation. */
     const vaoPlein = gl.createVertexArray();
@@ -232,153 +264,131 @@ export function SwarmPage() {
       return u;
     };
     const uSim = uni(progSim, [
-      "uPos", "uVel", "uCibleA", "uCibleB", "uSpring", "uDamp", "uTurb",
-      "uTime", "uMouse", "uMouseF", "uDt", "uMix", "uScrollY",
+      "uPos", "uVel", "uCible", "uCenter", "uScale", "uSpring", "uDamp",
+      "uTurb", "uTime", "uMouseF", "uDt", "uMouse",
     ]);
-    const uRendu = uni(progRendu, ["uPos", "uSide", "uSize", "uAspect", "uInk", "uAccent"]);
+    const uRendu = uni(progRendu, [
+      "uPos", "uVel", "uSide", "uSize", "uAspect", "uInk", "uAccent",
+    ]);
 
     let W = Math.max(1, window.innerWidth);
     let H = Math.max(1, window.innerHeight);
     let aspect = W / H;
 
-    /* État initial : particules éparpillées, poids nul (invisibles). */
+    /* État initial : petit nuage au centre, les particules se rassemblent. */
     const posInit = new Float32Array(N * 4);
     const velInit = new Float32Array(N * 4);
     for (let i = 0; i < N; i += 1) {
-      posInit[i * 4] = (Math.random() * 2 - 1) * 1.6;
-      posInit[i * 4 + 1] = Math.random() * 2 - 1;
-      posInit[i * 4 + 2] = 0;
+      const a = Math.random() * Math.PI * 2;
+      const d = 1.6 * Math.sqrt(Math.random());
+      posInit[i * 4] = Math.cos(a) * d * aspect;
+      posInit[i * 4 + 1] = Math.sin(a) * d;
+      posInit[i * 4 + 2] = (Math.random() - 0.5) * 0.06;
       posInit[i * 4 + 3] = 1;
-      velInit[i * 4 + 1] = 1;
     }
 
     const posTex = [texture(gl, side, posInit), texture(gl, side, posInit)];
     const velTex = [texture(gl, side, velInit), texture(gl, side, velInit)];
     const cibles = [cible(gl, side, posTex[0], velTex[0]), cible(gl, side, posTex[1], velTex[1])];
-    const texA = texture(gl, side, new Float32Array(N * 4));
-    const texB = texture(gl, side, new Float32Array(N * 4));
+    const texCible = texture(gl, side, new Float32Array(N * 4));
     let cur = 0;
 
     let raf = 0;
     let dernier = 0;
-    let temps = 0;
+    let er = 0;          // temps (s)
+    let Z = 0;           // impulsion de turbulence
+    let ei = 0;          // vitesse de scroll lissée
+    let ea = 0;          // scrollY précédent
+    let forceSouris = 0; // V
     let compteur = 0;
-    const souris = { x: 0, y: 0, force: 0 };
-    let timerResize = 0;
     let vis = true;
+    let actifSouris = false;
+    let timerResize = 0;
+    const souris = { x: 9, y: 9 };
 
-    let figA = null;   // figure au-dessus du centre de l'écran
-    let figB = null;   // figure en dessous
-    let centreA = 0;   // centre document (px) au moment du relevé
-    let centreB = 0;
-    let mix = 0;
-    let posee = null;  // figure dont le texte est masqué
+    let figActive = null;   // élément porteur du mot
+    let figCle = "";        // clé de la figure échantillonnée
+    let posee = null;       // élément dont le texte est masqué
+    let geo = null;         // { cx, cy, w, h } : centre et taille document
 
-    const ordre = new Uint32Array(N);
-    const bruit = () => {
-      for (let i = 0; i < N; i += 1) ordre[i] = i;
-      for (let i = N - 1; i > 0; i -= 1) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const tmp = ordre[i];
-        ordre[i] = ordre[j];
-        ordre[j] = tmp;
-      }
+    const cleDe = (el) => {
+      const t = (el.textContent || "").trim();
+      const cs = window.getComputedStyle(el);
+      return `${t}|${cs.fontFamily}|${cs.fontWeight}|${cs.fontStyle}`;
     };
 
-    /* Texture d'une figure : xy = cible (repère document), z = poids. */
-    const remplir = (el, tex) => {
+    /* Remplit la texture cible : x,y normalisés par la hauteur de la bbox
+       (x ∈ ±aspect/2, y ∈ ±0.5), z = profondeur aléatoire.
+       Toutes les particules portent le mot, tirées dans ses pixels. */
+    const remplir = (el) => {
+      const res = pointsFigure(el);
+      if (!res) return false;
       const data = new Float32Array(N * 4);
-      const pts0 = el ? pointsFigure(el) : null;
-      let pts = pts0 && pts0.length ? pts0 : null;
-      if (pts && pts.length > plafond) {
-        const copie = pts.slice();
-        for (let i = copie.length - 1; i > 0; i -= 1) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [copie[i], copie[j]] = [copie[j], copie[i]];
-        }
-        pts = copie.slice(0, plafond);
-      }
-      bruit();
-      const n = pts ? pts.length : 0;
-      for (let k = 0; k < n; k += 1) {
-        const i = ordre[k];
-        data[i * 4] = ((pts[k][0] / W) * 2 - 1) * aspect;
-        // y document normalisé : 1 - 2 * yDoc / H (uScrollY l'amène en viewport)
-        data[i * 4 + 1] = 1 - (pts[k][1] / H) * 2;
-        data[i * 4 + 2] = 1;
+      const n = res.pts.length / 2;
+      const inv = 1 / res.h;
+      for (let i = 0; i < N; i += 1) {
+        const k = ((Math.random() * n) | 0) * 2;
+        data[i * 4] = (res.pts[k] - res.cx + Math.random() - 0.5) * inv;
+        data[i * 4 + 1] = -(res.pts[k + 1] - res.cy + Math.random() - 0.5) * inv;
+        data[i * 4 + 2] = (Math.random() - 0.5) * 0.06;
         data[i * 4 + 3] = 1;
       }
-      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.bindTexture(gl.TEXTURE_2D, texCible);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, side, side, 0, gl.RGBA, gl.FLOAT, data);
+      geo = { ox: res.ox, oy: res.oy, w: res.w, h: res.h };
+      return true;
     };
 
-    const mesurer = () => {
-      const figs = [];
+    /* Figure la plus visible et la plus centrale. */
+    const choisirFigure = () => {
+      let best = null;
+      let bestScore = 0;
+      const centre = H / 2;
       for (const el of document.querySelectorAll("[data-fig]")) {
         const r = el.getBoundingClientRect();
-        if (r.width < 4 || r.height < 4) continue;
-        figs.push({ el, centre: r.top + window.scrollY + r.height / 2 });
+        if (r.height < 2 || r.bottom < 0 || r.top > H) continue;
+        const visible = (Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0))
+          / Math.min(r.height, H))
+          * (1.2 - Math.abs((r.top + r.bottom) / 2 - centre) / H);
+        if (visible > bestScore) {
+          bestScore = visible;
+          best = el;
+        }
       }
-      if (!figs.length) return;
-      figs.sort((a, b) => a.centre - b.centre);
-      const centreEcran = window.scrollY + window.innerHeight / 2;
-      let idx = 0;
-      for (let i = 0; i < figs.length; i += 1) {
-        if (figs[i].centre <= centreEcran) idx = i;
+      if (best && best !== figActive) {
+        figActive = best;
+        const cle = cleDe(best);
+        if (cle !== figCle) {
+          figCle = cle;
+          remplir(figActive);
+          Z = 0.012;   // impulsion : le nuage bouillonne en se reformant
+        } else {
+          remplir(figActive);   // même texte : on refait juste la texture
+        }
       }
-      const a = figs[idx];
-      const b = figs[Math.min(idx + 1, figs.length - 1)];
-      const d = b.centre - a.centre;
-      let p = d > 1 ? (centreEcran - a.centre) / d : 0;
-      // la transition se concentre sur la fin du trajet
-      p = Math.min(1, Math.max(0, (p - 0.1) / 0.8));
-
-      if (a.el !== figA) {
-        figA = a.el;
-        centreA = a.centre;
-        remplir(figA, texA);
-      }
-      if (b.el !== figB) {
-        figB = b.el;
-        centreB = b.centre;
-        remplir(figB, texB);
-      }
-      // le reveal (translateY) décale la figure après le relevé : on la remesure
-      if (figA && Math.abs(a.centre - centreA) > 3) {
-        centreA = a.centre;
-        remplir(figA, texA);
-      }
-      if (figB && Math.abs(b.centre - centreB) > 3) {
-        centreB = b.centre;
-        remplir(figB, texB);
-      }
-      mix = b.el === a.el ? 1 : p;
-      const porteuse = mix < 0.5 ? figA : figB;
-      if (porteuse !== posee) {
+      if (figActive && posee !== figActive) {
         if (posee) posee.classList.remove("fig-portee");
-        posee = porteuse;
-        if (posee) posee.classList.add("fig-portee");
+        posee = figActive;
+        posee.classList.add("fig-portee");
       }
     };
 
     const positionnerSouris = (x, y) => {
       souris.x = ((x / W) * 2 - 1) * aspect;
       souris.y = 1 - (y / H) * 2;
+      actifSouris = true;
       if (reflet.current) {
         reflet.current.style.transform = `translate3d(${x - 192}px, ${y - 192}px, 0)`;
         reflet.current.style.opacity = "1";
       }
     };
-    const surDeplacement = (e) => {
-      positionnerSouris(e.clientX, e.clientY);
-      souris.force = 1;
-    };
+    const surDeplacement = (e) => positionnerSouris(e.clientX, e.clientY);
     const surSortie = () => {
-      souris.force = 0;
+      actifSouris = false;
       if (reflet.current) reflet.current.style.opacity = "0";
     };
 
-    const passe = (dt) => {
+    const passe = (dtFrames) => {
       const nxt = 1 - cur;
       gl.bindFramebuffer(gl.FRAMEBUFFER, cibles[nxt]);
       gl.viewport(0, 0, side, side);
@@ -390,19 +400,32 @@ export function SwarmPage() {
       gl.bindTexture(gl.TEXTURE_2D, velTex[cur]);
       gl.uniform1i(uSim.uVel, 1);
       gl.activeTexture(gl.TEXTURE2);
-      gl.bindTexture(gl.TEXTURE_2D, texA);
-      gl.uniform1i(uSim.uCibleA, 2);
-      gl.activeTexture(gl.TEXTURE3);
-      gl.bindTexture(gl.TEXTURE_2D, texB);
-      gl.uniform1i(uSim.uCibleB, 3);
-      gl.uniform1f(uSim.uSpring, 42);
-      gl.uniform1f(uSim.uDamp, 0.012);
-      gl.uniform1f(uSim.uTurb, 0.05);
-      gl.uniform1f(uSim.uTime, temps);
-      gl.uniform1f(uSim.uMouseF, souris.force * 1.8);
-      gl.uniform1f(uSim.uDt, dt);
-      gl.uniform1f(uSim.uMix, mix);
-      gl.uniform1f(uSim.uScrollY, (2 * window.scrollY) / H);
+      gl.bindTexture(gl.TEXTURE_2D, texCible);
+      gl.uniform1i(uSim.uCible, 2);
+
+      /* Centre et échelle de la figure active, à l'écran : le mot suit le
+         scroll comme le texte, le ressort fait le retard. */
+      let cX = 0;
+      let cY = 0;
+      let scale = 0;
+      if (geo && figActive) {
+        const r = figActive.getBoundingClientRect();
+        cX = (((r.left + geo.ox) / W) * 2 - 1) * aspect;
+        cY = -(((r.top + geo.oy) / H) * 2 - 1);
+        const aspectTexte = geo.w / geo.h;
+        scale = Math.min((geo.h / H) * 2, ((geo.w / W) * 2 * aspect) / aspectTexte) * reg.fit;
+      }
+      gl.uniform3f(uSim.uCenter, cX, cY, 0);
+      gl.uniform1f(uSim.uScale, scale);
+      gl.uniform1f(uSim.uSpring, 0.011 * reg.form);
+      gl.uniform1f(uSim.uDamp, 0.875);
+      gl.uniform1f(
+        uSim.uTurb,
+        0.00022 * reg.drift + Z + 0.00006 * Math.min(ei, 60) * reg.drift,
+      );
+      gl.uniform1f(uSim.uTime, 0.6 * er);
+      gl.uniform1f(uSim.uMouseF, forceSouris);
+      gl.uniform1f(uSim.uDt, dtFrames);
       gl.uniform2f(uSim.uMouse, souris.x, souris.y);
       gl.bindVertexArray(vaoPlein);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -411,6 +434,7 @@ export function SwarmPage() {
     };
 
     const rendu = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, reg.maxScale);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
@@ -419,8 +443,11 @@ export function SwarmPage() {
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, posTex[cur]);
       gl.uniform1i(uRendu.uPos, 0);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, velTex[cur]);
+      gl.uniform1i(uRendu.uVel, 1);
       gl.uniform1i(uRendu.uSide, side);
-      gl.uniform1f(uRendu.uSize, 2.15 * Math.min(window.devicePixelRatio || 1, 2));
+      gl.uniform1f(uRendu.uSize, reg.size * dpr);
       gl.uniform1f(uRendu.uAspect, aspect);
       gl.uniform3f(uRendu.uInk, 0.945, 0.96, 0.976);
       gl.uniform3f(uRendu.uAccent, 0.843, 0.639, 0.639);
@@ -432,13 +459,22 @@ export function SwarmPage() {
     const boucle = (t) => {
       raf = requestAnimationFrame(boucle);
       if (!dernier) dernier = t;
-      const dt = Math.min((t - dernier) / 1000, 1 / 30);
+      const dtMs = Math.min(t - dernier, 80);
       dernier = t;
+      const tFrame = Math.min(dtMs / 16.67, 4);
+      const n = tFrame * reg.speed;
+      er += n / 60;
+
+      const sy = window.scrollY;
+      ei += (Math.abs(sy - ea) - ei) * 0.15;
+      ea = sy;
+      forceSouris += ((actifSouris ? 0.0045 : 0) - forceSouris) * 0.2;
+
       if (!vis || document.hidden) return;
-      temps += dt;
       compteur += 1;
-      if (compteur % 8 === 0) mesurer();
-      passe(dt);
+      if (compteur % 3 === 0) choisirFigure();
+      Z *= Math.pow(0.965, n);
+      passe(n);
       rendu();
     };
 
@@ -446,11 +482,10 @@ export function SwarmPage() {
       W = Math.max(1, window.innerWidth);
       H = Math.max(1, window.innerHeight);
       aspect = W / H;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, reg.maxScale);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
-      if (figA) remplir(figA, texA);
-      if (figB) remplir(figB, texB);
+      if (figActive) remplir(figActive);
     };
 
     const demarrer = async () => {
@@ -460,7 +495,7 @@ export function SwarmPage() {
         /* la police par défaut suffit */
       }
       redimensionner();
-      mesurer();
+      choisirFigure();
       raf = requestAnimationFrame(boucle);
     };
 
@@ -468,6 +503,11 @@ export function SwarmPage() {
       window.clearTimeout(timerResize);
       timerResize = window.setTimeout(redimensionner, 180);
     };
+    const surScroll = () => {
+      Z = Math.max(Z, 0.03);   // premier scroll : coup de fouet
+      window.removeEventListener("scroll", surScroll);
+    };
+
     const obs = typeof IntersectionObserver !== "undefined"
       ? new IntersectionObserver(([e]) => {
           vis = e.isIntersecting;
@@ -483,6 +523,7 @@ export function SwarmPage() {
 
     window.addEventListener("pointermove", surDeplacement, { passive: true });
     window.addEventListener("resize", surResize);
+    window.addEventListener("scroll", surScroll, { passive: true });
     document.addEventListener("pointerleave", surSortie);
 
     demarrer();
@@ -492,6 +533,7 @@ export function SwarmPage() {
       window.clearTimeout(timerResize);
       window.removeEventListener("pointermove", surDeplacement);
       window.removeEventListener("resize", surResize);
+      window.removeEventListener("scroll", surScroll);
       document.removeEventListener("pointerleave", surSortie);
       canvas.removeEventListener("webglcontextlost", surPerte);
       if (obs) obs.disconnect();
@@ -501,8 +543,7 @@ export function SwarmPage() {
         gl.deleteProgram(progRendu);
         posTex.forEach((t) => gl.deleteTexture(t));
         velTex.forEach((t) => gl.deleteTexture(t));
-        gl.deleteTexture(texA);
-        gl.deleteTexture(texB);
+        gl.deleteTexture(texCible);
         cibles.forEach((f) => gl.deleteFramebuffer(f));
         gl.deleteBuffer(bufPlein);
         gl.deleteVertexArray(vaoPlein);
@@ -514,7 +555,7 @@ export function SwarmPage() {
   }, []);
 
   return (
-    <div className="swarm-page" aria-hidden="true" ref={racine}>
+    <div className="swarm-page" aria-hidden="true">
       <canvas className="swarm-canvas" ref={canevas} />
       <span className="swarm-reflet" ref={reflet} />
     </div>
