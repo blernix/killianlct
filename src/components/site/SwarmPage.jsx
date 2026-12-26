@@ -25,7 +25,7 @@ import { useEffect, useRef } from "react";
 /* Réglages : mêmes ordres de grandeur que le template de référence. */
 const REGLAGES = {
   desktop: { side: 256, speed: 1.35, form: 1.3, drift: 1, size: 2, fit: 1, maxScale: 1.5 },
-  mobile: { side: 144, speed: 1.25, form: 1.25, drift: 0.8, size: 2.3, fit: 1, maxScale: 1.5 },
+  mobile: { side: 120, speed: 1.25, form: 1.25, drift: 0.8, size: 2.6, fit: 1, maxScale: 1.25 },
 };
 
 const VERT_PLEIN = `#version 300 es
@@ -175,9 +175,7 @@ function pointsFigure(el) {
     if (cs.visibility === "hidden" || cs.display === "none") continue;
     ctx.font = `normal ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     if ("letterSpacing" in ctx && cs.letterSpacing) ctx.letterSpacing = cs.letterSpacing;
-    const mes = ctx.measureText("Mg");
-    const asc = mes.fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.75;
-    const desc = mes.fontBoundingBoxDescent || parseFloat(cs.fontSize) * 0.2;
+    const ascPolice = parseFloat(cs.fontSize) * 0.75;
     const re = /\S+/g;
     let m;
     while ((m = re.exec(texte))) {
@@ -186,9 +184,11 @@ function pointsFigure(el) {
       range.setEnd(noeud, m.index + m[0].length);
       const rr = range.getBoundingClientRect();
       if (rr.width < 1 || rr.height < 1) continue;
-      // ligne de base de la boîte de ligne (l'interligne est réparti moitié-moitié)
-      const y = rr.top - rect.top + (rr.height - asc - desc) / 2 + asc;
-      ctx.fillText(m[0], rr.left - rect.left, y);
+      // le rect d'un mot est celui de ses glyphes : sa ligne de base est
+      // rr.top + ascension réelle DU MOT (sinon chaque mot flotte différemment)
+      const mm = ctx.measureText(m[0]);
+      const ascMot = mm.actualBoundingBoxAscent || ascPolice;
+      ctx.fillText(m[0], rr.left - rect.left, rr.top - rect.top + ascMot);
       dessine += 1;
     }
   }
@@ -196,8 +196,9 @@ function pointsFigure(el) {
   const img = ctx.getImageData(0, 0, off.width, off.height).data;
   const pts = [];
   const docY = rect.top + window.scrollY;
-  for (let y = 0; y < off.height; y += 1) {
-    for (let x = 0; x < off.width; x += 1) {
+  const pas = off.width * off.height > 320000 ? 2 : 1;
+  for (let y = 0; y < off.height; y += pas) {
+    for (let x = 0; x < off.width; x += pas) {
       if (img[(y * off.width + x) * 4 + 3] > 140) {
         pts.push(rect.left + x / dpr, docY + y / dpr);
       }
@@ -335,7 +336,8 @@ export function SwarmPage() {
     let figActive = null;   // élément porteur du mot
     let figCle = "";        // clé de la figure échantillonnée
     let posee = null;       // élément dont le texte est masqué
-    let geo = null;         // { cx, cy, w, h } : centre et taille document
+    let geo = null;         // { ox, oy, w, h } : centre dans le rect + taille
+    const posDoc = { left: 0, top: 0 }; // rect de la figure active, repère document
 
     const cleDe = (el) => {
       const t = (el.textContent || "").trim();
@@ -371,6 +373,7 @@ export function SwarmPage() {
     const choisirFigure = () => {
       let best = null;
       let bestScore = 0;
+      let bestRect = null;
       const centre = H / 2;
       for (const el of document.querySelectorAll("[data-fig]")) {
         const beat = el.closest("[data-etat]");
@@ -383,7 +386,12 @@ export function SwarmPage() {
         if (visible > bestScore) {
           bestScore = visible;
           best = el;
+          bestRect = r;
         }
+      }
+      if (best && bestRect) {
+        posDoc.left = bestRect.left;
+        posDoc.top = bestRect.top + window.scrollY;
       }
       if (best && best !== figActive) {
         figActive = best;
@@ -448,9 +456,9 @@ export function SwarmPage() {
       let cY = 0;
       let scale = 0;
       if (geo && figActive) {
-        const r = figActive.getBoundingClientRect();
-        cX = (((r.left + geo.ox) / W) * 2 - 1) * aspect;
-        cY = -(((r.top + geo.oy) / H) * 2 - 1);
+        // rect mémorisé au dernier relevé : seul le scroll le déplace entre-temps
+        cX = (((posDoc.left + geo.ox) / W) * 2 - 1) * aspect;
+        cY = -(((posDoc.top - window.scrollY + geo.oy) / H) * 2 - 1);
         const aspectTexte = geo.w / geo.h;
         scale = Math.min((geo.h / H) * 2, ((geo.w / W) * 2 * aspect) / aspectTexte) * reg.fit;
       }
@@ -460,7 +468,7 @@ export function SwarmPage() {
       gl.uniform1f(uSim.uDamp, 0.875);
       gl.uniform1f(
         uSim.uTurb,
-        0.00022 * reg.drift + Z + 0.00006 * Math.min(ei, 60) * reg.drift,
+        0.00007 * reg.drift + Z + 0.00003 * Math.min(ei, 60) * reg.drift,
       );
       gl.uniform1f(uSim.uTime, 0.6 * er);
       gl.uniform1f(uSim.uMouseF, forceSouris);
@@ -512,7 +520,7 @@ export function SwarmPage() {
 
       if (!vis || document.hidden) return;
       compteur += 1;
-      if (compteur % 3 === 0) choisirFigure();
+      if (compteur % 6 === 0) choisirFigure();
       Z *= Math.pow(0.965, n);
       build = Math.min(1.2, build + n * 0.022);
       passe(n);
