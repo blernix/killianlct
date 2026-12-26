@@ -36,7 +36,7 @@ const FRAG_SIM = `#version 300 es
 precision highp float;
 uniform sampler2D uPos, uVel, uCible;
 uniform vec3 uCenter;
-uniform float uScale, uSpring, uDamp, uTurb, uTime, uMouseF, uDt;
+uniform float uScale, uSpring, uDamp, uTurb, uTime, uMouseF, uDt, uBuild;
 uniform vec2 uMouse;
 layout(location = 0) out vec4 oPos;
 layout(location = 1) out vec4 oVel;
@@ -55,7 +55,10 @@ void main(){
   float r = hash(float(ij.x * 131 + ij.y * 977) + .5);
   vec3 tgt = uCenter + vec3(T.xy * uScale, T.z * uScale);
   vec3 v = V.xyz;
-  v += (tgt - P.xyz) * uSpring * (.5 + r) * uDt;
+  // construction de gauche à droite : une particule ne se met en route que
+  // quand uBuild a dépassé sa position horizontale dans le mot
+  float wake = clamp((uBuild - T.w) * 5., 0., 1.);
+  v += (tgt - P.xyz) * uSpring * wake * (.5 + r) * uDt;
   vec3 q = P.xyz * 1.7;
   v += (flow(q, uTime) + .5 * flow(q * 2.4 + 3., uTime * 1.3)) * uTurb * (.3 + r * 1.4) * uDt;
   vec2 md = P.xy - uMouse;
@@ -143,34 +146,53 @@ function cible(gl, side, texPos, texVel) {
   return f;
 }
 
-/* Échantillonne le texte d'une figure : renvoie la bbox (repère document) et
-   la liste des pixels du texte dans ce repère. */
+/* Échantillonne le texte d'une figure : chaque mot du DOM est dessiné à sa
+   place réelle (sur une ou plusieurs lignes), puis les pixels du texte sont
+   relevés. Renvoie la bbox (repère document) et la liste des pixels. */
 function pointsFigure(el) {
+  try {
   const rect = el.getBoundingClientRect();
   if (rect.width < 4 || rect.height < 4) return null;
-  const span = el.querySelector(".hv-ligne-in") || el;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const off = document.createElement("canvas");
   off.width = Math.max(1, Math.round(rect.width * dpr));
   off.height = Math.max(1, Math.round(rect.height * dpr));
   const ctx = off.getContext("2d", { willReadFrequently: true });
   if (!ctx) return null;
-  const cs = window.getComputedStyle(span);
-  const fs = parseFloat(cs.fontSize) || 16;
   ctx.scale(dpr, dpr);
-  ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-  if ("letterSpacing" in ctx && cs.letterSpacing) ctx.letterSpacing = cs.letterSpacing;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "alphabetic";
   ctx.fillStyle = "#fff";
-  const texte = (span.textContent || "").trim();
-  if (!texte) return null;
-  const m = ctx.measureText(texte);
-  const haut = m.actualBoundingBoxAscent || fs * 0.72;
-  const bas = m.actualBoundingBoxDescent || fs * 0.08;
-  const padB = parseFloat(window.getComputedStyle(el).paddingBottom) || 0;
-  const hUtile = rect.height - padB;
-  ctx.fillText(texte, rect.width / 2, (hUtile - (haut + bas)) / 2 + haut);
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "left";
+  const marche = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let noeud;
+  let dessine = 0;
+  while ((noeud = marche.nextNode())) {
+    const texte = noeud.nodeValue || "";
+    if (!texte.trim()) continue;
+    const parent = noeud.parentElement;
+    if (!parent) continue;
+    const cs = window.getComputedStyle(parent);
+    if (cs.visibility === "hidden" || cs.display === "none") continue;
+    ctx.font = `normal ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    if ("letterSpacing" in ctx && cs.letterSpacing) ctx.letterSpacing = cs.letterSpacing;
+    const mes = ctx.measureText("Mg");
+    const asc = mes.fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.75;
+    const desc = mes.fontBoundingBoxDescent || parseFloat(cs.fontSize) * 0.2;
+    const re = /\S+/g;
+    let m;
+    while ((m = re.exec(texte))) {
+      const range = document.createRange();
+      range.setStart(noeud, m.index);
+      range.setEnd(noeud, m.index + m[0].length);
+      const rr = range.getBoundingClientRect();
+      if (rr.width < 1 || rr.height < 1) continue;
+      // ligne de base de la boîte de ligne (l'interligne est réparti moitié-moitié)
+      const y = rr.top - rect.top + (rr.height - asc - desc) / 2 + asc;
+      ctx.fillText(m[0], rr.left - rect.left, y);
+      dessine += 1;
+    }
+  }
+  if (!dessine) return null;
   const img = ctx.getImageData(0, 0, off.width, off.height).data;
   const pts = [];
   const docY = rect.top + window.scrollY;
@@ -192,18 +214,20 @@ function pointsFigure(el) {
     if (pts[i + 1] < y0) y0 = pts[i + 1];
     if (pts[i + 1] > y1) y1 = pts[i + 1];
   }
-  const cx = (x0 + x1) / 2;   // centre document (au moment du relevé)
+  const cx = (x0 + x1) / 2;
   const cy = (y0 + y1) / 2;
   return {
     pts,
     cx,
     cy,
-    // position du centre dans le rect : suit le reveal et le scroll sans remesure
     ox: cx - rect.left,
     oy: cy - (rect.top + window.scrollY),
     w: x1 - x0 || 1,
     h: y1 - y0 || 1,
   };
+  } catch {
+    return null;
+  }
 }
 
 export function SwarmPage() {
@@ -265,7 +289,7 @@ export function SwarmPage() {
     };
     const uSim = uni(progSim, [
       "uPos", "uVel", "uCible", "uCenter", "uScale", "uSpring", "uDamp",
-      "uTurb", "uTime", "uMouseF", "uDt", "uMouse",
+      "uTurb", "uTime", "uMouseF", "uDt", "uBuild", "uMouse",
     ]);
     const uRendu = uni(progRendu, [
       "uPos", "uVel", "uSide", "uSize", "uAspect", "uInk", "uAccent",
@@ -300,6 +324,7 @@ export function SwarmPage() {
     let ei = 0;          // vitesse de scroll lissée
     let ea = 0;          // scrollY précédent
     let forceSouris = 0; // V
+    let build = 0;       // avancée de la construction du mot (0 → 1.2)
     let compteur = 0;
     let vis = true;
     let actifSouris = false;
@@ -326,12 +351,14 @@ export function SwarmPage() {
       const data = new Float32Array(N * 4);
       const n = res.pts.length / 2;
       const inv = 1 / res.h;
+      const x0 = res.cx - res.w / 2;
       for (let i = 0; i < N; i += 1) {
         const k = ((Math.random() * n) | 0) * 2;
-        data[i * 4] = (res.pts[k] - res.cx + Math.random() - 0.5) * inv;
+        const px = res.pts[k];
+        data[i * 4] = (px - res.cx + Math.random() - 0.5) * inv;
         data[i * 4 + 1] = -(res.pts[k + 1] - res.cy + Math.random() - 0.5) * inv;
         data[i * 4 + 2] = (Math.random() - 0.5) * 0.06;
-        data[i * 4 + 3] = 1;
+        data[i * 4 + 3] = Math.min(1, Math.max(0, (px - x0) / res.w));
       }
       gl.bindTexture(gl.TEXTURE_2D, texCible);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, side, side, 0, gl.RGBA, gl.FLOAT, data);
@@ -361,7 +388,8 @@ export function SwarmPage() {
         if (cle !== figCle) {
           figCle = cle;
           remplir(figActive);
-          Z = 0.012;   // impulsion : le nuage bouillonne en se reformant
+          Z = 0.005;    // impulsion légère : un frémissement en se reformant
+          build = 0;    // le mot s'écrit de gauche à droite
         } else {
           remplir(figActive);   // même texte : on refait juste la texture
         }
@@ -426,6 +454,7 @@ export function SwarmPage() {
       gl.uniform1f(uSim.uTime, 0.6 * er);
       gl.uniform1f(uSim.uMouseF, forceSouris);
       gl.uniform1f(uSim.uDt, dtFrames);
+      gl.uniform1f(uSim.uBuild, build);
       gl.uniform2f(uSim.uMouse, souris.x, souris.y);
       gl.bindVertexArray(vaoPlein);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -474,6 +503,7 @@ export function SwarmPage() {
       compteur += 1;
       if (compteur % 3 === 0) choisirFigure();
       Z *= Math.pow(0.965, n);
+      build = Math.min(1.2, build + n * 0.022);
       passe(n);
       rendu();
     };
@@ -494,8 +524,22 @@ export function SwarmPage() {
       } catch {
         /* la police par défaut suffit */
       }
+      // les titres montent à l'entrée (animation ou reveal) : on attend qu'ils
+      // soient en place avant de relever leurs pixels
+      try {
+        const anims = document.getAnimations ? document.getAnimations() : [];
+        if (anims.length) {
+          await Promise.race([
+            Promise.all(anims.map((a) => a.finished.catch(() => {}))),
+            new Promise((r) => { window.setTimeout(r, 1200); }),
+          ]);
+        }
+      } catch {
+        /* tant pis : on relèvera plus tard */
+      }
       redimensionner();
       choisirFigure();
+      if (!geo) window.setTimeout(() => { if (figActive) remplir(figActive); }, 700);
       raf = requestAnimationFrame(boucle);
     };
 
@@ -504,7 +548,7 @@ export function SwarmPage() {
       timerResize = window.setTimeout(redimensionner, 180);
     };
     const surScroll = () => {
-      Z = Math.max(Z, 0.03);   // premier scroll : coup de fouet
+      Z = Math.max(Z, 0.015);   // premier scroll : coup de fouet léger
       window.removeEventListener("scroll", surScroll);
     };
 

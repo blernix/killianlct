@@ -76,11 +76,9 @@ export default function Accueil() {
         <div className="v3-w">
           <Revele>
             <p className="v3-kicker">Et après le site</p>
-            <h2 className="v3-dit">
+            <h2 className="v3-dit" data-fig>
               Après le site, il y a le{" "}
-              <span className="fig-mot sc-fin" data-fig>
-                reste.
-              </span>
+              <span className="fig-mot sc-fin">reste.</span>
             </h2>
             <p className="v3-sous">
               Si ça vaut le coup, je branche aussi la fiche Google, les
@@ -118,11 +116,9 @@ export default function Accueil() {
         <div className="v3-w">
           <Revele>
             <p className="v3-kicker v3-kicker--sombre">Réalisations</p>
-            <h2 className="v3-dit v3-dit--sombre">
+            <h2 className="v3-dit v3-dit--sombre" data-fig>
               Quelques créations, déjà{" "}
-              <span className="fig-mot sc-fin" data-fig>
-                en ligne.
-              </span>
+              <span className="fig-mot sc-fin">en ligne.</span>
             </h2>
             <p className="v3-sous v3-sous--sombre">
               Cliquez sur une création pour voir sa fiche : ce qu’elle fait, ce
@@ -165,7 +161,7 @@ export default function Accueil() {
           04
         </span>
         <div className="v3-scene-in">
-          <Revele as="h2" className="v3-dit">
+          <Revele as="h2" className="v3-dit" data-fig>
             Comment ça se passe.
           </Revele>
           <ol className="v3-methode">
@@ -225,11 +221,9 @@ export default function Accueil() {
         <div className="v3-w v3-tib-in">
           <Revele>
             <p className="v3-kicker">Mon propre outil</p>
-            <h2 className="v3-tib-titre">
+            <h2 className="v3-tib-titre" data-fig>
               Pas tout de suite un site ?{" "}
-              <span className="fig-mot sc-fin" data-fig>
-                Ti-Boutik.
-              </span>
+              <span className="fig-mot sc-fin">Ti-Boutik.</span>
             </h2>
             <Revele as="p" delai={110} className="v3-sous">
               Votre boutique en ligne montée en dix minutes : votre catalogue,
@@ -250,11 +244,8 @@ export default function Accueil() {
       {/* ---------------------------------------------------------- contact */}
       <section className="v3-contact" id="contact">
         <div className="v3-w">
-          <Revele as="h2" className="v3-dit v3-dit--contact">
-            Parlons de votre{" "}
-            <span className="fig-mot sc-fin" data-fig>
-              projet.
-            </span>
+          <Revele as="h2" className="v3-dit v3-dit--contact" data-fig>
+            Parlons de votre <span className="fig-mot sc-fin">projet.</span>
           </Revele>
           <Revele as="p" delai={110} className="v3-sous">
             Racontez-moi votre activité en deux lignes. Je vous dis ce qui vous

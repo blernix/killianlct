@@ -4219,7 +4219,7 @@ a {
   transition: none;
 }
 .sc-fin {
-  font-style: italic;
+  font-style: normal;
   font-weight: 600;
   padding-right: 0.06em;
   background: linear-gradient(180deg, #8a8a8f 0%, #ededed 62%);
@@ -4425,7 +4425,7 @@ a {
 }
 .hv-titre .sc-fin {
   font-weight: 600;
-  font-style: italic;
+  font-style: normal;
 }
 .hv-sous {
   max-width: 62ch;
