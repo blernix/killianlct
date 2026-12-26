@@ -6,20 +6,19 @@ import { useEffect, useRef } from "react";
  *
  * Un seul canvas fixe, plein viewport, au-dessus des sections (sous la nav).
  * Les cibles sont les éléments `[data-fig]` de la page : le mot de la ligne 2
- * du héros, puis les mots-clés des sections. La figure dont le centre est le
- * plus proche du centre de l'écran est la cible active ; quand on change de
- * section, les particules quittent un mot pour aller en former un autre.
- * Entre deux figures (et quand aucune n'est à l'écran), elles deviennent de la
- * poussière répartie sur tout l'écran qui dérive et fuit la souris.
+ * du héros, puis les mots-clés des sections.
+ *
+ * Le scroll pilote la transition : à chaque instant, la figure A (au-dessus du
+ * centre de l'écran) et la figure B (en dessous) servent de cibles, et chaque
+ * particule vise mix(A, B, p) où p avance avec le scroll. Le mot se défait donc
+ * et se refait au rythme du défilement — pas d'à-coup, pas de saut.
+ *
+ * Seules les particules qui portent un mot sont visibles (poids 1) ; les
+ * autres ont un poids nul et disparaissent. Pas de poussière permanente.
  *
  * Le texte réel de la figure reste dans le DOM (lecture, SEO) et n'est masqué
- * (classe `fig-portee`) que quand le canvas est prêt. Sans WebGL2, en mouvement
- * réduit ou si le contexte échoue, aucune classe n'est posée : le texte reste.
- *
- * Simulation : textures RGBA32F ping-pong (MRT) — ressort vers la cible
- * (pondéré par un hash par particule), turbulence sin/cos réduite sur les
- * mots, répulsion souris, amortissement. Rendu : un point par particule,
- * taille et opacité par particule, ~4,5 % en rose.
+ * (classe `fig-portee`) que quand elle est la cible principale du canvas. Sans
+ * WebGL2 ou en mouvement réduit, aucune classe n'est posée : le texte reste.
  */
 
 const VERT_PLEIN = `#version 300 es
@@ -28,9 +27,9 @@ void main(){ gl_Position = vec4(aQ, 0., 1.); }`;
 
 const FRAG_SIM = `#version 300 es
 precision highp float;
-uniform sampler2D uPos, uVel, uTarget;
-uniform float uSpring, uDamp, uTurb, uTime, uMouseF, uDt;
-uniform vec2 uMouse, uDecal;
+uniform sampler2D uPos, uVel, uCibleA, uCibleB;
+uniform float uSpring, uDamp, uTurb, uTime, uMouseF, uDt, uMix, uScrollY;
+uniform vec2 uMouse;
 layout(location = 0) out vec4 oPos;
 layout(location = 1) out vec4 oVel;
 float hash(float n){ return fract(sin(n) * 43758.5453); }
@@ -44,18 +43,20 @@ void main(){
   ivec2 ij = ivec2(gl_FragCoord.xy);
   vec4 P = texelFetch(uPos, ij, 0);
   vec4 V = texelFetch(uVel, ij, 0);
-  vec4 T = texelFetch(uTarget, ij, 0);   // xy = cible, z = poids, w = suit le scroll
+  vec4 CA = texelFetch(uCibleA, ij, 0);
+  vec4 CB = texelFetch(uCibleB, ij, 0);
+  vec4 T = mix(CA, CB, uMix);          // xy = cible (repère document), z = poids
   float r = hash(float(ij.x * 131 + ij.y * 977) + .5);
-  vec2 tgt = T.xy + uDecal * T.w;
+  vec2 tgt = T.xy + vec2(0., uScrollY);
   vec2 v = V.xy;
   v += (tgt - P.xy) * uSpring * (.5 + r) * T.z * uDt;
   vec2 q = P.xy * 1.7;
   vec3 f = flow(q, uTime) + .5 * flow(q * 2.4 + 3., uTime * 1.3);
-  v += f.xy * uTurb * (.3 + r * 1.4) * (1. - .85 * T.z) * uDt;
+  v += f.xy * uTurb * (.3 + r * 1.4) * (1. - .85 * T.z) * T.z * uDt;
   vec2 md = P.xy - uMouse;
   float d2 = dot(md, md);
   float push = uMouseF * exp(-d2 / .035);
-  v += md / (sqrt(d2) + .02) * push * uDt;
+  v += md / (sqrt(d2) + .02) * push * T.z * uDt;
   v *= pow(uDamp, uDt);
   oPos = vec4(P.xy + v * uDt, T.z, 1.);
   oVel = vec4(v, 0., 0.);
@@ -90,8 +91,8 @@ void main(){
   if (d > .5) discard;
   float a = smoothstep(.5, .24, d);
   vec3 col = mix(uInk, uAccent, step(.955, vR));
-  float fade = mix(.12, 1., clamp(vW, 0., 1.));
-  o = vec4(col, a * .9 * fade);
+  float fade = smoothstep(0.08, 0.85, vW);
+  o = vec4(col, a * .92 * fade);
 }`;
 
 function shader(gl, type, source) {
@@ -135,8 +136,8 @@ function cible(gl, side, texPos, texVel) {
   return f;
 }
 
-/* Échantillonne le texte d'une figure `[data-fig]` : points en pixels CSS dans
-   le repère du viewport (x, y) + le rect au moment du relevé. */
+/* Échantillonne le texte d'une figure `[data-fig]` : points en pixels CSS,
+   dans le repère du document (x, y compté depuis le haut du document). */
 function pointsFigure(el) {
   const rect = el.getBoundingClientRect();
   if (rect.width < 4 || rect.height < 4) return null;
@@ -163,14 +164,15 @@ function pointsFigure(el) {
   ctx.fillText(texte, rect.width / 2, (hUtile - (haut + bas)) / 2 + haut);
   const img = ctx.getImageData(0, 0, off.width, off.height).data;
   const pts = [];
+  const docY = rect.top + window.scrollY;
   for (let y = 0; y < off.height; y += 1) {
     for (let x = 0; x < off.width; x += 1) {
       if (img[(y * off.width + x) * 4 + 3] > 120) {
-        pts.push([rect.left + x / dpr, rect.top + y / dpr]);
+        pts.push([rect.left + x / dpr, docY + y / dpr]);
       }
     }
   }
-  return { pts, rect };
+  return pts;
 }
 
 export function SwarmPage() {
@@ -230,8 +232,8 @@ export function SwarmPage() {
       return u;
     };
     const uSim = uni(progSim, [
-      "uPos", "uVel", "uTarget", "uSpring", "uDamp", "uTurb", "uTime",
-      "uMouse", "uMouseF", "uDt", "uDecal",
+      "uPos", "uVel", "uCibleA", "uCibleB", "uSpring", "uDamp", "uTurb",
+      "uTime", "uMouse", "uMouseF", "uDt", "uMix", "uScrollY",
     ]);
     const uRendu = uni(progRendu, ["uPos", "uSide", "uSize", "uAspect", "uInk", "uAccent"]);
 
@@ -239,13 +241,13 @@ export function SwarmPage() {
     let H = Math.max(1, window.innerHeight);
     let aspect = W / H;
 
-    /* État initial : particules éparpillées dans tout l'écran. */
+    /* État initial : particules éparpillées, poids nul (invisibles). */
     const posInit = new Float32Array(N * 4);
     const velInit = new Float32Array(N * 4);
     for (let i = 0; i < N; i += 1) {
       posInit[i * 4] = (Math.random() * 2 - 1) * 1.6;
       posInit[i * 4 + 1] = Math.random() * 2 - 1;
-      posInit[i * 4 + 2] = Math.random() * 0.3; // poussière au départ
+      posInit[i * 4 + 2] = 0;
       posInit[i * 4 + 3] = 1;
       velInit[i * 4 + 1] = 1;
     }
@@ -253,7 +255,8 @@ export function SwarmPage() {
     const posTex = [texture(gl, side, posInit), texture(gl, side, posInit)];
     const velTex = [texture(gl, side, velInit), texture(gl, side, velInit)];
     const cibles = [cible(gl, side, posTex[0], velTex[0]), cible(gl, side, posTex[1], velTex[1])];
-    const cibleTex = texture(gl, side, new Float32Array(N * 4));
+    const texA = texture(gl, side, new Float32Array(N * 4));
+    const texB = texture(gl, side, new Float32Array(N * 4));
     let cur = 0;
 
     let raf = 0;
@@ -264,24 +267,29 @@ export function SwarmPage() {
     let timerResize = 0;
     let vis = true;
 
-    /* Figure active : son élément, son rect au relevé, le scroll du relevé. */
-    let figActive = null;
-    let rect0 = null;
-    let scroll0 = 0;
-
-    const poussiere = (data, i) => {
-      data[i * 4] = (Math.random() * 2 - 1) * aspect;
-      data[i * 4 + 1] = Math.random() * 2 - 1;
-      data[i * 4 + 2] = 0.04 + Math.random() * 0.1;
-      data[i * 4 + 3] = 0; // ne suit pas le scroll : champ ambiant
-    };
+    let figA = null;   // figure au-dessus du centre de l'écran
+    let figB = null;   // figure en dessous
+    let centreA = 0;   // centre document (px) au moment du relevé
+    let centreB = 0;
+    let mix = 0;
+    let posee = null;  // figure dont le texte est masqué
 
     const ordre = new Uint32Array(N);
+    const bruit = () => {
+      for (let i = 0; i < N; i += 1) ordre[i] = i;
+      for (let i = N - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = ordre[i];
+        ordre[i] = ordre[j];
+        ordre[j] = tmp;
+      }
+    };
 
-    const remplirCible = (el) => {
+    /* Texture d'une figure : xy = cible (repère document), z = poids. */
+    const remplir = (el, tex) => {
       const data = new Float32Array(N * 4);
-      const res = el ? pointsFigure(el) : null;
-      let pts = res && res.pts.length ? res.pts : null;
+      const pts0 = el ? pointsFigure(el) : null;
+      let pts = pts0 && pts0.length ? pts0 : null;
       if (pts && pts.length > plafond) {
         const copie = pts.slice();
         for (let i = copie.length - 1; i > 0; i -= 1) {
@@ -290,84 +298,66 @@ export function SwarmPage() {
         }
         pts = copie.slice(0, plafond);
       }
-      for (let i = 0; i < N; i += 1) ordre[i] = i;
-      for (let i = N - 1; i > 0; i -= 1) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const tmp = ordre[i];
-        ordre[i] = ordre[j];
-        ordre[j] = tmp;
-      }
+      bruit();
       const n = pts ? pts.length : 0;
-      for (let k = 0; k < N; k += 1) {
+      for (let k = 0; k < n; k += 1) {
         const i = ordre[k];
-        if (k < n) {
-          data[i * 4] = ((pts[k][0] / W) * 2 - 1) * aspect;
-          data[i * 4 + 1] = 1 - (pts[k][1] / H) * 2;
-          data[i * 4 + 2] = 1;
-          data[i * 4 + 3] = 1; // suit le scroll
-        } else {
-          poussiere(data, i);
-        }
+        data[i * 4] = ((pts[k][0] / W) * 2 - 1) * aspect;
+        // y document normalisé : 1 - 2 * yDoc / H (uScrollY l'amène en viewport)
+        data[i * 4 + 1] = 1 - (pts[k][1] / H) * 2;
+        data[i * 4 + 2] = 1;
+        data[i * 4 + 3] = 1;
       }
-      gl.bindTexture(gl.TEXTURE_2D, cibleTex);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, side, side, 0, gl.RGBA, gl.FLOAT, data);
-      rect0 = res ? res.rect : null;
-      scroll0 = window.scrollY;
     };
 
-    const figures = () => Array.from(document.querySelectorAll("[data-fig]"));
-
-    const choisirFigure = () => {
-      const centre = H / 2;
-      let best = null;
-      let bestD = Infinity;
-      for (const el of figures()) {
+    const mesurer = () => {
+      const figs = [];
+      for (const el of document.querySelectorAll("[data-fig]")) {
         const r = el.getBoundingClientRect();
         if (r.width < 4 || r.height < 4) continue;
-        const c = r.top + r.height / 2;
-        if (c < -H * 0.1 || c > H * 1.1) continue;
-        const d = Math.abs(c - centre);
-        if (d < bestD) {
-          bestD = d;
-          best = el;
-        }
+        figs.push({ el, centre: r.top + window.scrollY + r.height / 2 });
       }
-      return { best, bestD };
-    };
+      if (!figs.length) return;
+      figs.sort((a, b) => a.centre - b.centre);
+      const centreEcran = window.scrollY + window.innerHeight / 2;
+      let idx = 0;
+      for (let i = 0; i < figs.length; i += 1) {
+        if (figs[i].centre <= centreEcran) idx = i;
+      }
+      const a = figs[idx];
+      const b = figs[Math.min(idx + 1, figs.length - 1)];
+      const d = b.centre - a.centre;
+      let p = d > 1 ? (centreEcran - a.centre) / d : 0;
+      // la transition se concentre sur la fin du trajet
+      p = Math.min(1, Math.max(0, (p - 0.1) / 0.8));
 
-    const poser = (el) => {
-      if (figActive && figActive !== el) figActive.classList.remove("fig-portee");
-      figActive = el;
-      if (el) {
-        remplirCible(el);
-        el.classList.add("fig-portee");
-      } else {
-        remplirCible(null);
+      if (a.el !== figA) {
+        figA = a.el;
+        centreA = a.centre;
+        remplir(figA, texA);
       }
-    };
-
-    const rafraichirFigure = () => {
-      const { best, bestD } = choisirFigure();
-      if (!figActive) {
-        if (best) poser(best);
-        return;
+      if (b.el !== figB) {
+        figB = b.el;
+        centreB = b.centre;
+        remplir(figB, texB);
       }
-      const r = figActive.getBoundingClientRect();
-      const horsEcran = r.bottom < -20 || r.top > H + 20;
-      if (best !== figActive) {
-        const dActuelle = Math.abs(r.top + r.height / 2 - H / 2);
-        // hystérésis : on ne change que si la nouvelle est nettement plus centrale
-        if (horsEcran || bestD + H * 0.12 < dActuelle) {
-          poser(best);
-          return;
-        }
+      // le reveal (translateY) décale la figure après le relevé : on la remesure
+      if (figA && Math.abs(a.centre - centreA) > 3) {
+        centreA = a.centre;
+        remplir(figA, texA);
       }
-      // la figure a bougé autrement que par le scroll (reveal, etc.) : on la remesure
-      if (figActive && rect0) {
-        const attenduTop = rect0.top - (window.scrollY - scroll0);
-        if (Math.abs(r.top - attenduTop) > 3) {
-          remplirCible(figActive);
-        }
+      if (figB && Math.abs(b.centre - centreB) > 3) {
+        centreB = b.centre;
+        remplir(figB, texB);
+      }
+      mix = b.el === a.el ? 1 : p;
+      const porteuse = mix < 0.5 ? figA : figB;
+      if (porteuse !== posee) {
+        if (posee) posee.classList.remove("fig-portee");
+        posee = porteuse;
+        if (posee) posee.classList.add("fig-portee");
       }
     };
 
@@ -388,7 +378,7 @@ export function SwarmPage() {
       if (reflet.current) reflet.current.style.opacity = "0";
     };
 
-    const passe = (dt, decal) => {
+    const passe = (dt) => {
       const nxt = 1 - cur;
       gl.bindFramebuffer(gl.FRAMEBUFFER, cibles[nxt]);
       gl.viewport(0, 0, side, side);
@@ -400,16 +390,20 @@ export function SwarmPage() {
       gl.bindTexture(gl.TEXTURE_2D, velTex[cur]);
       gl.uniform1i(uSim.uVel, 1);
       gl.activeTexture(gl.TEXTURE2);
-      gl.bindTexture(gl.TEXTURE_2D, cibleTex);
-      gl.uniform1i(uSim.uTarget, 2);
-      gl.uniform1f(uSim.uSpring, 26);
-      gl.uniform1f(uSim.uDamp, 0.03);
-      gl.uniform1f(uSim.uTurb, 0.065);
+      gl.bindTexture(gl.TEXTURE_2D, texA);
+      gl.uniform1i(uSim.uCibleA, 2);
+      gl.activeTexture(gl.TEXTURE3);
+      gl.bindTexture(gl.TEXTURE_2D, texB);
+      gl.uniform1i(uSim.uCibleB, 3);
+      gl.uniform1f(uSim.uSpring, 42);
+      gl.uniform1f(uSim.uDamp, 0.012);
+      gl.uniform1f(uSim.uTurb, 0.05);
       gl.uniform1f(uSim.uTime, temps);
       gl.uniform1f(uSim.uMouseF, souris.force * 1.8);
       gl.uniform1f(uSim.uDt, dt);
+      gl.uniform1f(uSim.uMix, mix);
+      gl.uniform1f(uSim.uScrollY, (2 * window.scrollY) / H);
       gl.uniform2f(uSim.uMouse, souris.x, souris.y);
-      gl.uniform2f(uSim.uDecal, 0, decal);
       gl.bindVertexArray(vaoPlein);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindVertexArray(null);
@@ -443,9 +437,8 @@ export function SwarmPage() {
       if (!vis || document.hidden) return;
       temps += dt;
       compteur += 1;
-      if (compteur % 12 === 0) rafraichirFigure();
-      const decal = rect0 ? (2 * (window.scrollY - scroll0)) / H : 0;
-      passe(dt, decal);
+      if (compteur % 8 === 0) mesurer();
+      passe(dt);
       rendu();
     };
 
@@ -456,8 +449,8 @@ export function SwarmPage() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
-      if (figActive) remplirCible(figActive);
-      else remplirCible(null);
+      if (figA) remplir(figA, texA);
+      if (figB) remplir(figB, texB);
     };
 
     const demarrer = async () => {
@@ -467,9 +460,7 @@ export function SwarmPage() {
         /* la police par défaut suffit */
       }
       redimensionner();
-      rafraichirFigure();
-      if (!figActive) poser(null);
-      if (racine.current) racine.current.classList.add("swarm-page--actif");
+      mesurer();
       raf = requestAnimationFrame(boucle);
     };
 
@@ -486,8 +477,7 @@ export function SwarmPage() {
 
     const surPerte = () => {
       cancelAnimationFrame(raf);
-      if (figActive) figActive.classList.remove("fig-portee");
-      if (racine.current) racine.current.classList.remove("swarm-page--actif");
+      if (posee) posee.classList.remove("fig-portee");
     };
     canvas.addEventListener("webglcontextlost", surPerte);
 
@@ -505,13 +495,14 @@ export function SwarmPage() {
       document.removeEventListener("pointerleave", surSortie);
       canvas.removeEventListener("webglcontextlost", surPerte);
       if (obs) obs.disconnect();
-      if (figActive) figActive.classList.remove("fig-portee");
+      if (posee) posee.classList.remove("fig-portee");
       try {
         gl.deleteProgram(progSim);
         gl.deleteProgram(progRendu);
         posTex.forEach((t) => gl.deleteTexture(t));
         velTex.forEach((t) => gl.deleteTexture(t));
-        gl.deleteTexture(cibleTex);
+        gl.deleteTexture(texA);
+        gl.deleteTexture(texB);
         cibles.forEach((f) => gl.deleteFramebuffer(f));
         gl.deleteBuffer(bufPlein);
         gl.deleteVertexArray(vaoPlein);
