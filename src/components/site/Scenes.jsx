@@ -97,7 +97,7 @@ export function ScenesSuite() {
               {b.num}
             </span>
             <div className="v3-scene-in">
-              <h2 className="v3-dit sc-titre">
+              <h2 className="v3-dit sc-titre" data-fig>
                 {b.lignes.map(([texte, fin], j) => (
                   <Ligne key={j} i={j} fin={fin}>
                     {texte}

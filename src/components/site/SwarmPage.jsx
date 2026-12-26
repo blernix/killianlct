@@ -325,6 +325,7 @@ export function SwarmPage() {
     let ea = 0;          // scrollY précédent
     let forceSouris = 0; // V
     let build = 0;       // avancée de la construction du mot (0 → 1.2)
+    let attente = 0;     // minuteur de mesure différée (scènes)
     let compteur = 0;
     let vis = true;
     let actifSouris = false;
@@ -372,6 +373,8 @@ export function SwarmPage() {
       let bestScore = 0;
       const centre = H / 2;
       for (const el of document.querySelectorAll("[data-fig]")) {
+        const beat = el.closest("[data-etat]");
+        if (beat && beat.dataset.etat !== "actif") continue;
         const r = el.getBoundingClientRect();
         if (r.height < 2 || r.bottom < 0 || r.top > H) continue;
         const visible = (Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0))
@@ -387,9 +390,17 @@ export function SwarmPage() {
         const cle = cleDe(best);
         if (cle !== figCle) {
           figCle = cle;
-          remplir(figActive);
           Z = 0.005;    // impulsion légère : un frémissement en se reformant
           build = 0;    // le mot s'écrit de gauche à droite
+          if (figActive.closest("[data-etat]")) {
+            // scène : la ligne monte (0,62 s + délai) avant d'être en place
+            const cible = figActive;
+            attente = window.setTimeout(() => {
+              if (figActive === cible) remplir(cible);
+            }, 820);
+          } else {
+            remplir(figActive);
+          }
         } else {
           remplir(figActive);   // même texte : on refait juste la texture
         }
@@ -575,6 +586,7 @@ export function SwarmPage() {
     return () => {
       cancelAnimationFrame(raf);
       window.clearTimeout(timerResize);
+      window.clearTimeout(attente);
       window.removeEventListener("pointermove", surDeplacement);
       window.removeEventListener("resize", surResize);
       window.removeEventListener("scroll", surScroll);
