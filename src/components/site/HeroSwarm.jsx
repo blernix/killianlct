@@ -214,8 +214,8 @@ export function HeroSwarm() {
 
     const coeurs = navigator.hardwareConcurrency || 8;
     const side = Math.min(
-      mobile.matches ? 144 : 208,
-      coeurs <= 4 ? 160 : 999,
+      mobile.matches ? 160 : 256,
+      coeurs <= 4 ? 192 : 999,
     );
     const N = side * side;
 
@@ -288,8 +288,8 @@ export function HeroSwarm() {
           data[i * 4 + 3] = 1;
         }
       } else {
-        // le texte ne dépasse jamais ~62 % des particules : le reste est poussière
-        const plafond = Math.floor(N * 0.62);
+        // le texte prend jusqu'à 80 % des particules ; le reste est poussière
+        const plafond = Math.floor(N * 0.8);
         let pts = res.pts;
         if (pts.length > plafond) {
           const copie = pts.slice();
@@ -318,9 +318,9 @@ export function HeroSwarm() {
             // poussière : cible fixe près du mot, ressort faible
             const gx = ((pts[Math.floor(Math.random() * pts.length)][0] / W) * 2 - 1) * aspect;
             const gy = 1 - (pts[Math.floor(Math.random() * pts.length)][1] / H) * 2;
-            data[i * 4] = gx + (Math.random() * 2 - 1) * 0.38;
-            data[i * 4 + 1] = gy + (Math.random() * 2 - 1) * 0.38;
-            data[i * 4 + 2] = 0.06 + Math.random() * 0.12;
+            data[i * 4] = gx + (Math.random() * 2 - 1) * 0.47;
+            data[i * 4 + 1] = gy + (Math.random() * 2 - 1) * 0.47;
+            data[i * 4 + 2] = 0.05 + Math.random() * 0.1;
           }
           data[i * 4 + 3] = 1;
         }
@@ -367,7 +367,7 @@ export function HeroSwarm() {
       gl.uniform1i(uSim.uTarget, 2);
       gl.uniform1f(uSim.uSpring, 26);
       gl.uniform1f(uSim.uDamp, 0.03);
-      gl.uniform1f(uSim.uTurb, 0.09);
+      gl.uniform1f(uSim.uTurb, 0.065);
       gl.uniform1f(uSim.uTime, temps);
       gl.uniform1f(uSim.uMouseF, souris.force * 1.8);
       gl.uniform1f(uSim.uDt, dt);
