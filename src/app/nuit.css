@@ -206,7 +206,7 @@ a {
 
 /* ------------------------------------------------------------- navigation */
 .nav {
-  background: rgba(11, 12, 11, 0.52);
+  background: rgba(10, 17, 32, 0.52);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
   backdrop-filter: blur(20px) saturate(140%);
   border-bottom: 1px solid rgba(237, 237, 237, 0.14);
@@ -819,7 +819,7 @@ a {
   color: #0e100e;
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: rgba(11, 12, 11, 0.35);
+  text-decoration-color: rgba(10, 17, 32, 0.35);
 }
 .v3-vitrine-lien:hover {
   color: #000;
@@ -833,7 +833,7 @@ a {
   transition: none;
 }
 .v3-vitrine .v3-fenetre--grande:hover {
-  border-color: rgba(11, 12, 11, 0.28);
+  border-color: rgba(10, 17, 32, 0.28);
 }
 .v3-vitrine-ecran {
   position: relative;
@@ -941,7 +941,7 @@ a {
   color: #5a5f56;
 }
 .v3-kicker--sombre::after {
-  background: rgba(11, 12, 11, 0.35);
+  background: rgba(10, 17, 32, 0.35);
 }
 .v3-dit--sombre {
   color: #0e100e;
@@ -957,7 +957,7 @@ a {
 }
 .v3-fenetre {
   display: block;
-  border: 1px solid rgba(11, 12, 11, 0.28);
+  border: 1px solid rgba(10, 17, 32, 0.28);
   border-radius: 6px;
   overflow: hidden;
   background: #fff;
@@ -974,13 +974,13 @@ a {
   height: 30px;
   padding: 0 10px;
   background: #e7e2d6;
-  border-bottom: 1px solid rgba(11, 12, 11, 0.14);
+  border-bottom: 1px solid rgba(10, 17, 32, 0.14);
 }
 .v3-barre i {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(11, 12, 11, 0.28);
+  background: rgba(10, 17, 32, 0.28);
   display: block;
 }
 .v3-url {
@@ -1047,7 +1047,7 @@ a {
 }
 .v3-lien-discret--sombre {
   color: #0e100e;
-  text-decoration-color: rgba(11, 12, 11, 0.35);
+  text-decoration-color: rgba(10, 17, 32, 0.35);
 }
 .v3-lien-discret--sombre:hover {
   color: #000;
@@ -1429,8 +1429,8 @@ a {
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    rgba(11, 12, 11, 0) 25%,
-    rgba(11, 12, 11, 0.94) 86%
+    rgba(10, 17, 32, 0) 25%,
+    rgba(10, 17, 32, 0.94) 86%
   );
   opacity: clamp(0, calc((var(--p, 0) - 0.72) * 4), 1);
 }
@@ -1466,11 +1466,11 @@ a {
    On mappe les jetons de couleur sur la palette Nuit ; l'en-tête du composant
    est masqué, le site a déjà le sien (Nav). */
 .fxh {
-  --color-background: #050505;
+  --color-background: #0a1120;
   --color-foreground: #ededed;
   --color-muted-foreground: rgba(237, 237, 237, 0.6);
   --color-primary: #ededed;
-  --color-primary-foreground: #050505;
+  --color-primary-foreground: #0a1120;
   --fxh-accent: #ededed;
   --fxh-font: var(--font-sans);
 }
@@ -1748,10 +1748,10 @@ a {
   overflow: hidden;
   border-radius: 12px;
   background: #fff;
-  border: 1px solid rgba(11, 12, 11, 0.16);
+  border: 1px solid rgba(10, 17, 32, 0.16);
   box-shadow:
-    0 1px 0 rgba(11, 12, 11, 0.06),
-    0 18px 30px -22px rgba(11, 12, 11, 0.35);
+    0 1px 0 rgba(10, 17, 32, 0.06),
+    0 18px 30px -22px rgba(10, 17, 32, 0.35);
 }
 .v7-barre {
   display: flex;
@@ -1759,13 +1759,13 @@ a {
   gap: 5px;
   padding: 8px 10px;
   background: #eceae2;
-  border-bottom: 1px solid rgba(11, 12, 11, 0.1);
+  border-bottom: 1px solid rgba(10, 17, 32, 0.1);
 }
 .v7-barre i {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: rgba(11, 12, 11, 0.22);
+  background: rgba(10, 17, 32, 0.22);
 }
 .v7-barre span {
   margin-left: 6px;
@@ -1812,14 +1812,14 @@ a {
   color: #0e100e;
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(11, 12, 11, 0.3);
+  text-decoration-color: rgba(10, 17, 32, 0.3);
 }
 .v7-modal {
   position: fixed;
   inset: 0;
   z-index: 90;
   display: flex;
-  background: rgba(11, 12, 11, 0.72);
+  background: rgba(10, 17, 32, 0.72);
   -webkit-backdrop-filter: blur(26px) saturate(125%);
   backdrop-filter: blur(26px) saturate(125%);
   animation: v7-fondu 0.3s ease both;
@@ -1878,7 +1878,7 @@ a {
   height: 44px;
   border-radius: 50%;
   border: 1px solid rgba(237, 237, 237, 0.28);
-  background: rgba(11, 12, 11, 0.7);
+  background: rgba(10, 17, 32, 0.7);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: var(--os);
@@ -2797,45 +2797,60 @@ a {
   }
 }
 
-/* 14. Direction « Machined » — palette (#050505 / #ededed / gris), arcs,
-   filets fins, dernier mot en italique dégradé, curseur anneau. */
+/* 14. Palette bleu nuit (Digital Serenity, 26/12) — remplace Machined :
+   fond #0f172a → #000 → #1e293b, texte froid #f1f5f9 / #cbd5e1 / #94a3b8.
+   Les jetons gardent leurs noms : tout le site suit d'un coup. */
 :root {
-  --noir: #050505;
-  --noir-2: #0f0f10;
-  --noir-3: #161617;
-  --os: #ededed;
-  --os-2: #b9b9be;
-  --os-3: #8a8a8f;
-  --ambre: #ededed;
+  --noir: #0a1120;
+  --noir-2: #0f1a2e;
+  --noir-3: #17243b;
+  --os: #f1f5f9;
+  --os-2: #cbd5e1;
+  --os-3: #94a3b8;
+  --ambre: #f1f5f9;
   --ambre-clair: #ffffff;
-  --trait: rgba(255, 255, 255, 0.14);
-  --trait-fort: rgba(255, 255, 255, 0.4);
-  --trait-clair: rgba(255, 255, 255, 0.06);
-  --papier: #050505;
-  --papier-2: #0f0f10;
-  --papier-3: #161617;
-  --carte: #0f0f10;
-  --card: #0f0f10;
-  --surface: #0c0c0d;
-  --encre: #ededed;
-  --encre-2: #b9b9be;
-  --encre-3: #8a8a8f;
-  --signal: #ededed;
-  --signal-fond: #161617;
-  --line: rgba(255, 255, 255, 0.14);
-  --line-soft: rgba(255, 255, 255, 0.07);
+  --trait: rgba(203, 213, 225, 0.18);
+  --trait-fort: rgba(203, 213, 225, 0.45);
+  --trait-clair: rgba(203, 213, 225, 0.07);
+  --papier: #0a1120;
+  --papier-2: #0f1a2e;
+  --papier-3: #17243b;
+  --carte: #0f1a2e;
+  --card: #0f1a2e;
+  --surface: #0c1526;
+  --encre: #f1f5f9;
+  --encre-2: #cbd5e1;
+  --encre-3: #94a3b8;
+  --signal: #f1f5f9;
+  --signal-fond: #17243b;
+  --line: rgba(203, 213, 225, 0.18);
+  --line-soft: rgba(203, 213, 225, 0.08);
   --rose: #d7a3a3;
-  --cream: #050505;
-  --cream-hi: #ededed;
-  --cream-lo: #0f0f10;
-  --relief: #0f0f10;
-  --relief-clair: #141415;
-  --carte-haut: #151516;
-  --carte-mid: #0f0f10;
-  --carte-bas: #0a0a0b;
-  --nuit: #050505;
-  --nuit-haut: #050505;
-  --nuit-bas: #030303;
+  --cream: #0a1120;
+  --cream-hi: #f1f5f9;
+  --cream-lo: #0f1a2e;
+  --relief: #0f1a2e;
+  --relief-clair: #131f36;
+  --carte-haut: #121d33;
+  --carte-mid: #0f1a2e;
+  --carte-bas: #0a1120;
+  --nuit: #080e1a;
+  --nuit-haut: #0f172a;
+  --nuit-bas: #04070e;
+  /* gris historiques réchauffés → froids */
+  --brown: #cbd5e1;
+  --brown-deep: #f1f5f9;
+  --brown-mid: #a8b4c8;
+  --ink-doux: #dbe3ee;
+  --taupe: #64748b;
+  --sand: #3b4a63;
+  --sur-sombre: #f1f5f9;
+  --sur-sombre-doux: #94a3b8;
+  --sur-sombre-faible: #cbd5e1;
+  --sur-sombre-lien: #f1f5f9;
+  --sur-sombre-appui: #ffffff;
+  --brun-haut: #f1f5f9;
+  --brun-fonce: #f1f5f9;
 }
 .v3-bascule {
   background: transparent;
@@ -2926,10 +2941,10 @@ a {
 
 /* 15. Héros Fracture : tuiles noires, bordure rose (accent Machined), poster sobre. */
 .fxh .fxh-stage {
-  background: #050505;
+  background: #0a1120;
 }
 .fxh .fxh-art {
-  background-color: #0a0a0b !important;
+  background-color: #0a1120 !important;
   background-image:
     radial-gradient(
       115% 145% at 50% 165%,
@@ -2939,10 +2954,10 @@ a {
       rgba(237, 237, 237, 0.1) 66%,
       transparent 78%
     ),
-    linear-gradient(165deg, #101012 0%, #070708 70%) !important;
+    linear-gradient(165deg, #101012 0%, #0a1120 70%) !important;
 }
 .fxh .fxh-tile {
-  background: #0a0a0b;
+  background: #0a1120;
 }
 .fxh .fxh-tile::after {
   content: "";
@@ -3269,7 +3284,7 @@ a {
 .of-right {
   position: relative;
   overflow: hidden;
-  background: #0c0c0d;
+  background: #0c1526;
   border-left: 1px solid var(--trait);
 }
 .of-visu {
@@ -3306,7 +3321,7 @@ a {
   text-align: center;
   background:
     radial-gradient(90% 70% at 50% 115%, rgba(215, 163, 163, 0.16), transparent 62%),
-    linear-gradient(160deg, #111113, #070708 72%);
+    linear-gradient(160deg, #111113, #0a1120 72%);
 }
 .of-ph-num {
   font-family: var(--font-mono);
@@ -3401,7 +3416,7 @@ a {
   padding: calc(var(--u) * 4.5);
   background:
     radial-gradient(90% 70% at 50% 115%, rgba(215, 163, 163, 0.12), transparent 62%),
-    linear-gradient(160deg, #101012, #070708 72%);
+    linear-gradient(160deg, #101012, #0a1120 72%);
   color: var(--os);
   overflow: hidden;
 }
@@ -4142,9 +4157,9 @@ a {
     justify-content: flex-end;
     background: linear-gradient(
       to top,
-      rgba(5, 5, 5, 0.97) 0%,
-      rgba(5, 5, 5, 0.9) 40%,
-      rgba(5, 5, 5, 0) 68%
+      rgba(10, 17, 32, 0.97) 0%,
+      rgba(10, 17, 32, 0.9) 40%,
+      rgba(10, 17, 32, 0) 68%
     );
   }
   .of-eyebrow {
@@ -4339,7 +4354,7 @@ a {
   justify-content: center;
   padding: clamp(28px, 5vh, 64px) 20px clamp(84px, 13vh, 124px);
   overflow: hidden;
-  background: #070708;
+  background: #0a1120;
 }
 .hv-fond {
   position: absolute;
@@ -4354,7 +4369,7 @@ a {
       rgba(237, 237, 237, 0.08) 66.5%,
       transparent 80%
     ),
-    linear-gradient(170deg, #0e0e10 0%, #060607 65%);
+    linear-gradient(170deg, #0f172a 0%, #04070f 65%);
 }
 .hv-fond::before {
   content: "";
@@ -4668,7 +4683,7 @@ a {
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid rgba(237, 237, 237, 0.14);
-  background: #0c0c0d;
+  background: #0c1526;
   box-shadow: 0 34px 70px -34px rgba(0, 0, 0, 0.85);
 }
 .ag-barre {
@@ -5319,7 +5334,7 @@ a {
   right: 0;
   top: -34px;
   height: 34px;
-  background: linear-gradient(to bottom, rgba(11, 12, 11, 0), var(--cream));
+  background: linear-gradient(to bottom, rgba(10, 17, 32, 0), var(--cream));
   pointer-events: none;
 }
 
@@ -5335,4 +5350,204 @@ a {
 html.curseur-perso,
 html.curseur-perso * {
   cursor: none !important;
+}
+
+/* ==========================================================================
+   25. HÉROS BLEU NUIT — Digital Serenity (26/12) + essaim de particules.
+   Le fond en dégradé remplace le noir de Machined ; la grille de 60 px, les
+   lignes de repère qui se tracent, les points, les coins et le halo souris
+   viennent du composant copié Digital Serenity (@minhxthanh, 21st.dev).
+   Le mot de la 2e ligne du titre est tenu par les particules (HeroSwarm).
+   ========================================================================== */
+.hv {
+  background:
+    radial-gradient(120% 85% at 50% 118%, rgba(30, 41, 59, 0.85) 0%, transparent 62%),
+    linear-gradient(135deg, #0f172a 0%, #04070f 48%, #1e293b 100%);
+}
+.hv-fond {
+  background: none;
+}
+.hv-fond::before,
+.hv-fond::after {
+  display: none;
+}
+.hv-grille {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(100, 116, 139, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100, 116, 139, 0.11) 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(92% 82% at 50% 42%, #000 22%, transparent 84%);
+  mask-image: radial-gradient(92% 82% at 50% 42%, #000 22%, transparent 84%);
+}
+.hv-trace {
+  position: absolute;
+  background: rgba(148, 163, 184, 0.3);
+  pointer-events: none;
+}
+.hv-trace--h {
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: hv-trace-x 1.6s cubic-bezier(0.16, 1, 0.3, 1) var(--t, 0.6s) both;
+}
+.hv-trace--v {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: scaleY(0);
+  transform-origin: top center;
+  animation: hv-trace-y 1.6s cubic-bezier(0.16, 1, 0.3, 1) var(--t, 0.8s) both;
+}
+@keyframes hv-trace-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes hv-trace-y {
+  to {
+    transform: scaleY(1);
+  }
+}
+.hv-point {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  opacity: 0;
+  animation: hv-point 4.2s ease-in-out var(--t, 0.8s) infinite both;
+}
+@keyframes hv-point {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  25% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+  }
+  75% {
+    opacity: 0.8;
+    transform: scale(1.3);
+  }
+  100% {
+    opacity: 0.3;
+  }
+}
+.hv-coin {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(203, 213, 225, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  animation: hv-coin-in 1.1s ease-out var(--t, 1.2s) both;
+}
+.hv-coin::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  opacity: 0.4;
+}
+.hv-coin--hg {
+  top: 22px;
+  left: 22px;
+}
+.hv-coin--hd {
+  top: 22px;
+  right: 22px;
+}
+.hv-coin--bg {
+  bottom: 22px;
+  left: 22px;
+}
+.hv-coin--bd {
+  bottom: 22px;
+  right: 22px;
+}
+.hv-coin--hg::after { top: -3px; left: -3px; }
+.hv-coin--hd::after { top: -3px; right: -3px; }
+.hv-coin--bg::after { bottom: -3px; left: -3px; }
+.hv-coin--bd::after { bottom: -3px; right: -3px; }
+@keyframes hv-coin-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hv-swarm {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.hv-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hv-reflet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 384px;
+  height: 384px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(156, 163, 175, 0.13),
+    rgba(107, 114, 128, 0.07) 45%,
+    transparent 70%
+  );
+  filter: blur(36px);
+  opacity: 0;
+  transition: transform 70ms linear, opacity 320ms ease-out;
+  will-change: transform;
+  pointer-events: none;
+}
+.hv-in {
+  z-index: 2;
+}
+.hv-indice {
+  z-index: 2;
+}
+/* Le texte de la ligne cible n'est masqué que lorsque le canvas l'a repris
+   (classe posée par HeroSwarm après le premier rendu). */
+.hv-swarm-actif .hv-ligne--particules .hv-ligne-in {
+  background: none;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.sc-fin {
+  background: linear-gradient(180deg, #94a3b8 0%, #f1f5f9 62%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Le fond bleu nuit du site : le dégradé de Digital Serenity sur html, le body
+   laisse voir (les sections qui posent var(--noir) restent pleines — le hero
+   porte sa propre version du dégradé). */
+html {
+  background: linear-gradient(135deg, #0f172a 0%, #04070f 48%, #1e293b 100%);
+}
+body {
+  background: transparent;
 }
