@@ -1,10 +1,9 @@
 import { Bouton } from "./Bouton";
-import { HeroSwarm } from "./HeroSwarm";
 
 /* Héros « nuit » (Digital Serenity + Murmur) : fond bleu nuit en dégradé,
    grille de 60 px, lignes de repère qui se tracent, coins, halo qui suit la
    souris, et le mot de la seconde ligne — la promesse — tenu par un essaim
-   de particules (HeroSwarm). Le titre reste du texte net : la première ligne
+   de particules (SwarmPage, canvas global). Le titre reste du texte net : la première ligne
    est du texte, la ligne cible porte son texte réel (lecture, SEO) et n'est
    masquée que quand le canvas est prêt. Sans JS, en mouvement réduit ou sans
    WebGL2, le mot s'affiche en texte normal (dégradé .sc-fin). */
@@ -28,8 +27,6 @@ export function Hero({ eyebrow, lignes, sousTitre, primaire, secondaire, indice 
       <span className="hv-coin hv-coin--bg" aria-hidden="true" />
       <span className="hv-coin hv-coin--bd" aria-hidden="true" />
 
-      <HeroSwarm />
-
       <div className="hv-in">
         <p className="hv-sur">{eyebrow}</p>
 
@@ -39,6 +36,7 @@ export function Hero({ eyebrow, lignes, sousTitre, primaire, secondaire, indice 
               className={`hv-ligne${l.fin ? " hv-ligne--particules" : ""}`}
               key={i}
               style={{ "--i": i }}
+              data-fig={l.fin ? "" : undefined}
             >
               <span className={`hv-ligne-in${l.fin ? " sc-fin" : ""}`}>
                 {l.texte}

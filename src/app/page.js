@@ -12,6 +12,7 @@ import { PhraseRemplie } from "@/components/site/PhraseRemplie";
 import { ScenesSuite } from "@/components/site/Scenes";
 import { Hero } from "@/components/site/Hero";
 import { LogosMarquee } from "@/components/site/LogosMarquee";
+import { SwarmPage } from "@/components/site/SwarmPage";
 
 export const metadata = {
   title: site.titre,
@@ -51,6 +52,7 @@ export default function Accueil() {
         </svg>
       </div>
       {/* ------------------------------------------------------------- héros */}
+      <SwarmPage />
       <Hero
         eyebrow="Killian Lecrut — développeur web · Guadeloupe"
         lignes={[
@@ -74,7 +76,12 @@ export default function Accueil() {
         <div className="v3-w">
           <Revele>
             <p className="v3-kicker">Et après le site</p>
-            <h2 className="v3-dit">Après le site, il y a le reste.</h2>
+            <h2 className="v3-dit">
+              Après le site, il y a le{" "}
+              <span className="fig-mot sc-fin" data-fig>
+                reste.
+              </span>
+            </h2>
             <p className="v3-sous">
               Si ça vaut le coup, je branche aussi la fiche Google, les
               réservations en ligne, les relances de rendez-vous ou un agent IA
@@ -111,7 +118,12 @@ export default function Accueil() {
         <div className="v3-w">
           <Revele>
             <p className="v3-kicker v3-kicker--sombre">Réalisations</p>
-            <h2 className="v3-dit v3-dit--sombre">Quelques créations, déjà en ligne.</h2>
+            <h2 className="v3-dit v3-dit--sombre">
+              Quelques créations, déjà{" "}
+              <span className="fig-mot sc-fin" data-fig>
+                en ligne.
+              </span>
+            </h2>
             <p className="v3-sous v3-sous--sombre">
               Cliquez sur une création pour voir sa fiche : ce qu’elle fait, ce
               qu’il y a dedans, et un aperçu en image. Le site lui-même s’ouvre
@@ -214,7 +226,10 @@ export default function Accueil() {
           <Revele>
             <p className="v3-kicker">Mon propre outil</p>
             <h2 className="v3-tib-titre">
-              Pas tout de suite un site ? <span>Ti-Boutik.</span>
+              Pas tout de suite un site ?{" "}
+              <span className="fig-mot sc-fin" data-fig>
+                Ti-Boutik.
+              </span>
             </h2>
             <Revele as="p" delai={110} className="v3-sous">
               Votre boutique en ligne montée en dix minutes : votre catalogue,
@@ -236,7 +251,10 @@ export default function Accueil() {
       <section className="v3-contact" id="contact">
         <div className="v3-w">
           <Revele as="h2" className="v3-dit v3-dit--contact">
-            Parlons de votre projet.
+            Parlons de votre{" "}
+            <span className="fig-mot sc-fin" data-fig>
+              projet.
+            </span>
           </Revele>
           <Revele as="p" delai={110} className="v3-sous">
             Racontez-moi votre activité en deux lignes. Je vous dis ce qui vous

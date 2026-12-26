@@ -5357,7 +5357,7 @@ html.curseur-perso * {
    Le fond en dégradé remplace le noir de Machined ; la grille de 60 px, les
    lignes de repère qui se tracent, les points, les coins et le halo souris
    viennent du composant copié Digital Serenity (@minhxthanh, 21st.dev).
-   Le mot de la 2e ligne du titre est tenu par les particules (HeroSwarm).
+   Le mot de la 2e ligne du titre est tenu par les particules (SwarmPage).
    ========================================================================== */
 .hv {
   background:
@@ -5530,7 +5530,7 @@ html.curseur-perso * {
   z-index: 2;
 }
 /* Le texte de la ligne cible n'est masqué que lorsque le canvas l'a repris
-   (classe posée par HeroSwarm après le premier rendu). */
+   (voir bloc 26 : SwarmPage). */
 .hv-swarm-actif .hv-ligne--particules .hv-ligne-in {
   background: none;
   -webkit-text-fill-color: transparent;
@@ -5550,4 +5550,60 @@ html {
 }
 body {
   background: transparent;
+}
+
+/* ==========================================================================
+   26. PARTICULES SUR TOUT LE SITE (SwarmPage) — un canvas fixe, plein
+   viewport, au-dessus des sections (sous la nav z 50 et l'assistant z 45).
+   Les cibles sont les éléments [data-fig] ; la figure la plus centrale est
+   la cible active et son texte s'efface (fig-portee) quand les particules
+   le portent. Entre deux figures : poussière ambiante.
+   ========================================================================== */
+.swarm-page {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+/* .v3 > *:not(.v3-orbites) pose position:relative + z-index:1 : on reprend
+   la main pour ce calque fixe (même spécificité, plus bas dans la feuille). */
+.v3 > .swarm-page {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+.swarm-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.swarm-reflet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 384px;
+  height: 384px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(156, 163, 175, 0.13),
+    rgba(107, 114, 128, 0.07) 45%,
+    transparent 70%
+  );
+  filter: blur(36px);
+  opacity: 0;
+  transition: transform 70ms linear, opacity 320ms ease-out;
+  will-change: transform;
+  pointer-events: none;
+}
+/* Le texte d'une figure est porté par les particules : le texte réel s'efface
+   (il reste dans le DOM pour la lecture et le référencement). */
+[data-fig].fig-portee,
+[data-fig].fig-portee * {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
 }
