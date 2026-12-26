@@ -159,7 +159,6 @@ export function Nav() {
               width="30"
               height="20"
             />
-            <span className="brand-name">{site.nom}</span>
           </Link>
 
           <nav className="nav-links" aria-label="Navigation principale">
@@ -283,7 +282,6 @@ export function Nav() {
               width="30"
               height="20"
             />
-            <span className="brand-name">{site.nom}</span>
           </span>
           <button
             type="button"
