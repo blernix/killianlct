@@ -32,7 +32,7 @@ export const site = {
   titre:
     "Killian Lecrut — développeur web indépendant en Guadeloupe",
   description:
-    "Sites vitrines, boutiques en ligne, prise de rendez-vous et outils sur mesure pour les artisans, les commerçants et les indépendants. Écrits et codés en Guadeloupe.",
+    "Sites vitrines, boutiques en ligne, outils sur mesure et agents IA pour les artisans, les commerçants et les indépendants. Écrits et codés en Guadeloupe.",
 };
 
 export const navigation = [

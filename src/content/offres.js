@@ -75,12 +75,13 @@ export const offres = [
     prixPrefixe: null,
     prix: "Sur devis",
     accroche:
-      "Un agent IA qui répond à vos clients, prend les demandes et relance.",
+      "Un agent IA qui répond à vos clients, prend les demandes, relance et agit dans vos outils.",
     court: "Réponses, rendez-vous et relances, à toute heure.",
     inclus: [
       "Réponses aux questions fréquentes, sur le site, WhatsApp ou par e-mail",
       "Prise de rendez-vous ou de demande de devis, transmise avec le résumé",
       "Relances et suivis automatiques",
+      "Branché sur vos outils par MCP : il déplace un rendez-vous, publie après votre accord",
       "Ce qu’il peut dire, et ce qu’il laisse : fixé avec vous au départ",
     ],
     exemple: null,

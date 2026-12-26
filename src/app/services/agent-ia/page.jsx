@@ -2,11 +2,13 @@ import { site, lienContact } from "@/content/site";
 import { Revele } from "@/components/site/Revele";
 import { Section } from "@/components/site/Section";
 import { Bouton } from "@/components/site/Bouton";
+import { JsonLd } from "@/components/site/JsonLd";
+import { servicePage, filAriane } from "@/content/donnees-structurees";
 
 export const metadata = {
   title: "Agent IA pour votre entreprise — sur devis",
   description:
-    "Un agent IA branché sur votre activité : il répond à vos clients sur le site, WhatsApp ou par e-mail, prend les demandes et relance. Ce qu’il peut dire est fixé avec vous, sur devis.",
+    "Un agent IA branché sur votre activité et sur vos outils : il répond sur le site, WhatsApp ou par e-mail, prend les demandes, déplace un rendez-vous, publie une fiche. Ce qu’il a le droit de faire est fixé avec vous, sur devis.",
   alternates: { canonical: "/services/agent-ia/" },
 };
 
@@ -38,6 +40,33 @@ const capacites = [
   },
 ];
 
+// Ce que ça donne dans la semaine : la phrase reçue, et le geste qui suit.
+// Aucune scène ne décrit autre chose que ce que l’espace de gestion sait faire
+// quand un agent y est branché (déplacer un rendez-vous, publier après accord,
+// ajouter une fermeture, poser un rendez-vous avec confirmation).
+const cas = [
+  {
+    titre: "« Je ne peux plus jeudi, plutôt vendredi ? »",
+    texte:
+      "Un client écrit sur WhatsApp. L’agent regarde les créneaux libres de votre agenda, déplace le rendez-vous et lui envoie la confirmation. Vous n’avez rien touché.",
+  },
+  {
+    titre: "« Ajoute le nouveau soin sur le site »",
+    texte:
+      "Vous lui donnez le nom, la durée, le prix. Il prépare la prestation ou l’article, vous montre ce qui va être mis en ligne et attend votre oui pour publier.",
+  },
+  {
+    titre: "« Je suis fermé la semaine prochaine »",
+    texte:
+      "Il ajoute la fermeture à vos horaires. Les créneaux de ces jours disparaissent du site : plus personne ne réserve dessus.",
+  },
+  {
+    titre: "« Vous avez de la place vendredi matin ? »",
+    texte:
+      "Un client demande un rendez-vous par message. L’agent propose les créneaux libres, pose le rendez-vous dans l’agenda et envoie la confirmation.",
+  },
+];
+
 const branche = [
   {
     titre: "Votre site",
@@ -58,15 +87,40 @@ const branche = [
   },
 ];
 
+// Les garde-fous de l’accès MCP, vérifiés dans l’espace de gestion : un niveau
+// de droits par agent, un historique des écritures, une clé révocable, et
+// l’accord demandé dans la conversation avant un geste sensible.
+const gardeFous = [
+  "Des droits par agent : lecture seule, brouillons, ou accès complet.",
+  "Chaque écriture laisse une ligne dans l’historique : la date, le geste, ce qui a changé.",
+  "Une clé par agent. Le jour où vous coupez l’accès, la clé ne répond plus.",
+  "Avant un geste sensible, l’agent demande votre accord dans la conversation.",
+];
+
 const demande = [
   "Vos informations à jour : tarifs, horaires, prestations, réponses types",
   "Un numéro WhatsApp — le vôtre, ou un numéro dédié",
+  "L’outil sur lequel l’agent doit agir : votre agenda, votre boîte e-mail, ou l’espace de gestion que je mets en place",
   "Un échange de 30 minutes pour fixer ce qu’il peut dire, et ce qu’il ne dit pas",
 ];
 
 export default function Page() {
   return (
     <>
+      <JsonLd
+        donnees={servicePage({
+          chemin: "/services/agent-ia/",
+          nom: "Agent IA",
+          chapeau: metadata.description,
+        })}
+      />
+      <JsonLd
+        donnees={filAriane([
+          { nom: "Accueil", chemin: "/" },
+          { nom: "Offres", chemin: "/#offres" },
+          { nom: "Agent IA", chemin: "/services/agent-ia/" },
+        ])}
+      />
       <section className="entete-page">
         <div className="wrap">
           <Revele as="p" className="label">
@@ -117,6 +171,27 @@ export default function Page() {
       </Section>
 
       <Section
+        id="cas-concrets"
+        label="Cas concrets"
+        titre={
+          <>
+            Un client écrit,{" "}
+            <span className="serif">l’agent s’en occupe.</span>
+          </>
+        }
+        chapo="Ce qu’on vous écrit, et ce que l’agent fait en retour."
+      >
+        <ul className="trouve">
+          {cas.map((c, i) => (
+            <Revele as="li" key={c.titre} delai={i * 50}>
+              <h3>{c.titre}</h3>
+              <p>{c.texte}</p>
+            </Revele>
+          ))}
+        </ul>
+      </Section>
+
+      <Section
         id="branche"
         label="Comment il est branché"
         titre={
@@ -134,6 +209,55 @@ export default function Page() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section
+        id="mcp"
+        label="Branché sur vos outils"
+        titre={
+          <>
+            Un agent qui agit{" "}
+            <span className="serif">dans vos outils.</span>
+          </>
+        }
+        chapo="Pour répondre aux questions, il lui suffit de ce que vous lui donnez. Pour agir, il lui faut un accès à votre logiciel : c’est le rôle de MCP (Model Context Protocol), un standard ouvert qui relie un assistant IA à un outil. Je l’ai branché sur mon propre espace de gestion."
+      >
+        <ul className="signes">
+          {gardeFous.map((g) => (
+            <li key={g}>{g}</li>
+          ))}
+        </ul>
+        <Revele className="cas" style={{ marginTop: "30px" }}>
+          <p className="cas-contexte">
+            Mon espace de gestion : il tient les rendez-vous, les prestations,
+            les articles et les messages de mon site de prise de rendez-vous.
+          </p>
+          <dl>
+            <div>
+              <dt>Avant</dt>
+              <dd>
+                Chaque modification se faisait écran par écran, à la main : une
+                prestation, un article, un rendez-vous, une fermeture.
+              </dd>
+            </div>
+            <div>
+              <dt>Ce qui a été fait</dt>
+              <dd>
+                Un accès MCP ajouté à l’espace. L’agent y lit et y écrit :
+                prestations, articles, horaires, rendez-vous, réponses aux
+                messages.
+              </dd>
+            </div>
+            <div>
+              <dt>Aujourd’hui</dt>
+              <dd>
+                Un agent branché sur cet accès déplace un rendez-vous, prépare
+                ou publie une fiche, répond à un message. Chaque action reste
+                dans l’historique.
+              </dd>
+            </div>
+          </dl>
+        </Revele>
       </Section>
 
       <Section

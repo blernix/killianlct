@@ -36,6 +36,7 @@ export const personne = {
     "Prise de rendez-vous en ligne",
     "Référencement local",
     "Hébergement de sites",
+    "Agents IA et intégration MCP",
   ],
   sameAs: [site.linkedin, site.malt],
 };
